@@ -119,6 +119,27 @@
         "screenshot": "docs/qa/originals/pocket-hoops-webkit.png"
       },
       "browserChecks": "Four focused live Chromium/WebKit checks passed, including three-miss game over, touch aiming, pause, restart, accessibility, narrow/landscape layouts and reduced motion."
+    },
+    {
+      "slug": "orbit-dodge",
+      "provider": "original",
+      "providerGameId": "orbit-dodge",
+      "origin": "https://games.debrix.io",
+      "status": "passed",
+      "reviewedOn": "2026-11-29",
+      "source": "src/games/dodge/rules.ts",
+      "verifiedCommit": "15df37b",
+      "chromium": {
+        "input": "Native CDP arena touch drag with 4x CPU slowdown",
+        "observation": "Moved the orb, survived visible incoming waves, froze simulation on pause and resumed. Collision ended the run; Play again and parent restart reset it. Stop unloaded the frame, reopening began fresh with empty storage. Mobile frame fit without scrolling, with no page errors or external requests.",
+        "screenshot": "docs/qa/originals/orbit-dodge-chromium.png"
+      },
+      "webkit": {
+        "input": "Native touchscreen directional buttons",
+        "observation": "Moved the orb, survived visible incoming waves, froze simulation on pause and resumed. Collision ended the run; Play again and parent restart reset it. Stop unloaded the frame, reopening began fresh with empty storage. Mobile frame fit without scrolling, with no page errors or external requests.",
+        "screenshot": "docs/qa/originals/orbit-dodge-webkit.png"
+      },
+      "browserChecks": "Four focused HTTPS Chromium/WebKit checks passed for movement, pause and cleared held input, collision/retry, narrow/landscape layouts, accessibility, reduced motion and fresh runs."
     }
   ],
   "catalogRelease": {

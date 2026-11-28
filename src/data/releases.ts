@@ -6,6 +6,7 @@ export const releasedOriginalIds = [
   "pair-garden",
   "arrow-garden",
   "pocket-hoops",
+  "orbit-dodge",
 ];
 
 export const batchTwoIds = [
