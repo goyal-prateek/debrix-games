@@ -1,0 +1,9 @@
+{
+  "provider": "famobi",
+  "providerGameId": "garden-bloom",
+  "sourceUrl": "https://games.famobi.com/match3/garden-bloom?technology=web",
+  "embedUrl": "https://play.famobi.com/garden-bloom",
+  "images": [
+    "https://img.cdn.famobi.com/portal/html5games/images/tmp/GardenBloomTeaser.jpg"
+  ]
+}

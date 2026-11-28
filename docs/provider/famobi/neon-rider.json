@@ -1,0 +1,9 @@
+{
+  "provider": "famobi",
+  "providerGameId": "neon-rider",
+  "sourceUrl": "https://games.famobi.com/racing/neon-rider?technology=web",
+  "embedUrl": "https://play.famobi.com/neon-rider",
+  "images": [
+    "https://img.cdn.famobi.com/portal/html5games/images/tmp/NeonRiderTeaser.jpg"
+  ]
+}

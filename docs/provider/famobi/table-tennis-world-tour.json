@@ -1,0 +1,9 @@
+{
+  "provider": "famobi",
+  "providerGameId": "table-tennis-world-tour",
+  "sourceUrl": "https://games.famobi.com/sports/table-tennis-world-tour?technology=web",
+  "embedUrl": "https://play.famobi.com/table-tennis-world-tour",
+  "images": [
+    "https://img.cdn.famobi.com/portal/html5games/images/tmp/TableTennis_WorldTour_Teaser.jpg"
+  ]
+}

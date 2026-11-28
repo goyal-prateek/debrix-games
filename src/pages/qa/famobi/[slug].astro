@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GamePlayer from '../../../components/GamePlayer';
+import { famobiCandidates } from '../../../data/famobi';
+export function getStaticPaths() { return famobiCandidates.map(game => ({ params: { slug: game.slug }, props: { game } })); }
+const { game } = Astro.props;
+---
+<BaseLayout title={`Provider review: ${game.title}`} noindex>
+  <main id="main" style="max-width:1032px;margin:auto;padding:1rem">
+    <h1>{game.title}</h1><p>Famobi production-origin review. Candidate games are not in the public catalog.</p>
+    <nav aria-label="Review games">{famobiCandidates.map(candidate => <a href={`/qa/famobi/${candidate.slug}/`} style="display:inline-block;padding:.75rem">{candidate.title}</a>)}</nav>
+    <GamePlayer game={game} client:load />
+  </main>
+</BaseLayout>

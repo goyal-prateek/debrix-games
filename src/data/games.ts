@@ -11,7 +11,7 @@ export type Game = {
   title: string;
   categories: CategorySlug[];
   developer: string;
-  provider: 'gamedistribution';
+  provider: 'gamedistribution' | 'famobi';
   providerGameId: string;
   orientation: 'portrait' | 'landscape';
   width: number;

@@ -1,0 +1,9 @@
+{
+  "provider": "famobi",
+  "providerGameId": "tower-smash-level",
+  "sourceUrl": "https://games.famobi.com/skill/tower-smash-level?technology=web",
+  "embedUrl": "https://play.famobi.com/tower-smash-level",
+  "images": [
+    "https://img.cdn.famobi.com/portal/html5games/images/tmp/TowerSmashLevelTeaser.jpg"
+  ]
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Game } from '../data/games';
 import { buildGameUrl } from '../lib/providers/gamedistribution';
+import { buildFamobiUrl } from '../lib/providers/famobi';
 import './GamePlayer.css';
 
 export default function GamePlayer({ game }: { game: Game }) {
@@ -42,7 +43,7 @@ export default function GamePlayer({ game }: { game: Game }) {
   }, [expanded]);
 
   function start() {
-    setSrc(buildGameUrl(game.providerGameId, window.location.href));
+    setSrc(game.provider === 'famobi' ? buildFamobiUrl(game.providerGameId) : buildGameUrl(game.providerGameId, window.location.href));
     setDocumentLoaded(false);
     setSlow(false);
     setMessage('');
