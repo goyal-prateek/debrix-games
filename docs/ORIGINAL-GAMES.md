@@ -34,3 +34,9 @@ All four original titles passed real gameplay at https://games.debrix.io in Chro
 Reduced browsing and player header spacing. Embedded originals omit the duplicate in-game heading, retain accessible controls, and fit their restart controls within the frame at 320px and 390px widths. Scene dimensions stay fixed during play; Perfect Stack still trims block widths as part of its rules. Pair Garden uses equal grid tracks for both face-down and revealed cards.
 
 Merge 2048 uses four equal rows and columns, including empty cells and long numbers. The pure move result identifies merge destinations; only those numbers receive a 180ms transform animation. Reduced-motion preferences disable the effect. Browser regressions assert visible square cells inside the real embedded player as well as the standalone board.
+
+## Sliding and colour transitions
+
+2048 move results retain each source tile and its destination. An aria-hidden overlay moves the original tiles with 120ms CSS transforms over the fixed grid. Animation completion commits the merged board and spawns the next tile, then the destination transitions from its source colour to its new colour over 180ms while the number pops. A guarded fallback settles a move if an animation event is unavailable. No per-frame React updates or animation dependency is used.
+
+During a slide, the latest direction is buffered for the next move. Undo and restart cancel pending movement, pause settles the current move and drops queued input, and reduced motion bypasses the slide and colour effect. Tests sample intermediate positions and colours in Chromium and WebKit, exercise rapid directions, and confirm cancellation and reduced-motion behaviour.

@@ -220,14 +220,12 @@ test("2048 keeps equal square cells and animates only merge destinations", async
   await page.goto("/originals/merge-2048/");
   await expect(page.locator(".merge-tile")).toHaveCount(16);
   const sizes = () =>
-    page
-      .locator(".merge-tile")
-      .evaluateAll((cells) =>
-        cells.map((cell) => ({
-          width: (cell as HTMLElement).offsetWidth,
-          height: (cell as HTMLElement).offsetHeight,
-        })),
-      );
+    page.locator(".merge-tile").evaluateAll((cells) =>
+      cells.map((cell) => ({
+        width: (cell as HTMLElement).offsetWidth,
+        height: (cell as HTMLElement).offsetHeight,
+      })),
+    );
   await expect
     .poll(async () => (await sizes())[0].width)
     .toBeGreaterThanOrEqual(44);
@@ -270,4 +268,136 @@ test("2048 keeps equal square cells and animates only merge destinations", async
       .locator('.merge-tile[data-merged="true"] span')
       .evaluate((el) => getComputedStyle(el).animationName),
   ).toBe("none");
+});
+
+test("2048 slides source tiles before merging and interpolates the next colour", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+  });
+  await page.goto("/originals/merge-2048/");
+  await page.getByRole("button", { name: "Move left", exact: true }).click();
+  const board = page.getByTestId("merge-board");
+  await expect(board).toHaveAttribute("data-sliding", "true");
+  await expect(page.getByTestId("score")).toHaveText("0");
+  await expect(page.locator(".merge-moving")).toHaveCount(2);
+  const positions = await page
+    .locator(".merge-moving")
+    .nth(1)
+    .evaluate((el) => {
+      const animation = el.getAnimations()[0];
+      animation.pause();
+      animation.currentTime = 0;
+      const start = el.getBoundingClientRect().x;
+      animation.currentTime = 60;
+      const middle = el.getBoundingClientRect().x;
+      animation.currentTime = 120;
+      const end = el.getBoundingClientRect().x;
+      return {
+        start,
+        middle,
+        end,
+        distance: (el as HTMLElement).offsetWidth + 8,
+      };
+    });
+  expect(positions.middle).toBeLessThan(positions.start);
+  expect(positions.middle).toBeGreaterThan(positions.end);
+  expect(positions.start - positions.end).toBeCloseTo(positions.distance, 0);
+  await page.clock.runFor(220);
+  await expect(board).toHaveAttribute("data-sliding", "false");
+  await expect(page.getByTestId("score")).toHaveText("4");
+  const colours = await page
+    .locator('.merge-tile[data-merged="true"]')
+    .evaluate((el) => {
+      const animation = el
+        .getAnimations()
+        .find((a) => (a as CSSAnimation).animationName === "merge-color")!;
+      animation.pause();
+      animation.currentTime = 0;
+      const start = getComputedStyle(el).backgroundColor;
+      animation.currentTime = 90;
+      const middle = getComputedStyle(el).backgroundColor;
+      animation.currentTime = 180;
+      return { start, middle, end: getComputedStyle(el).backgroundColor };
+    });
+  expect(colours.start).toBe("rgb(246, 244, 236)");
+  expect(colours.end).toBe("rgb(238, 224, 201)");
+  expect(colours.middle).not.toBe(colours.start);
+  expect(colours.middle).not.toBe(colours.end);
+});
+
+test("2048 buffers rapid directions and cancels pending slides on undo and restart", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+  });
+  await page.goto("/originals/merge-2048/");
+  await page.getByRole("button", { name: "Move left", exact: true }).click();
+  await page.keyboard.press("ArrowDown");
+  await page.clock.runFor(440);
+  await expect(page.getByTestId("score")).toHaveText("4");
+  await expect(
+    page.locator(".merge-board > .merge-tile").nth(12),
+  ).toHaveAttribute("data-value", "4");
+  await expect(
+    page.locator(".merge-board > .merge-tile").nth(13),
+  ).toHaveAttribute("data-value", "2");
+  await page.getByRole("button", { name: "Move right", exact: true }).click();
+  await page.getByRole("button", { name: "Undo move", exact: true }).click();
+  await page.clock.runFor(440);
+  await expect(
+    page.locator(".merge-board > .merge-tile").nth(12),
+  ).toHaveAttribute("data-value", "4");
+  await expect(page.locator(".merge-moving")).toHaveCount(0);
+  await page.getByRole("button", { name: "Move up", exact: true }).click();
+  await page.getByRole("button", { name: "New game", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Start new game", exact: true })
+    .click();
+  await page.clock.runFor(500);
+  await expect(page.getByTestId("score")).toHaveText("0");
+  await expect(
+    page.locator('.merge-board > .merge-tile[data-value="2"]'),
+  ).toHaveCount(2);
+  await expect(page.locator(".merge-moving")).toHaveCount(0);
+});
+
+test("2048 settles an in-flight move when paused or reduced motion is enabled", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+  });
+  await page.goto("/originals/merge-2048/");
+  await page.getByRole("button", { name: "Move left", exact: true }).click();
+  await page.keyboard.press("ArrowDown");
+  await page.getByRole("button", { name: "Pause game", exact: true }).click();
+  await page.clock.runFor(500);
+  await expect(page.getByTestId("score")).toHaveText("4");
+  await expect(
+    page.locator(".merge-board > .merge-tile").first(),
+  ).toHaveAttribute("data-value", "4");
+  await expect(page.locator(".merge-moving")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Resume game", exact: true })
+    .last()
+    .click();
+  await page.getByRole("button", { name: "Move right", exact: true }).click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".merge-moving")).toHaveCount(0);
+  await page.getByRole("button", { name: "Undo move", exact: true }).click();
+  await page.getByRole("button", { name: "Move down", exact: true }).click();
+  await expect(page.locator(".merge-moving")).toHaveCount(0);
+  expect(
+    await page
+      .locator(".merge-tile")
+      .evaluateAll((cells) =>
+        cells.every((c) => c.getAnimations().length === 0),
+      ),
+  ).toBe(true);
 });

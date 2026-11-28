@@ -129,7 +129,7 @@ test('all original players show controls without an inner scroll and keep scene 
       if (slug === 'pocket-snake') { await inner.getByRole('button', { name: 'Start game', exact: true }).click(); await expect(inner.getByTestId('score')).toHaveText('1'); }
       if (slug === 'pair-garden') { await inner.getByRole('button', { name: 'Reveal card 1', exact: true }).click(); await inner.getByRole('button', { name: 'Reveal card 2', exact: true }).click(); }
       if (slug === 'merge-2048') {
-        const cells = await inner.locator('.merge-tile').evaluateAll(tiles => tiles.map(t => ({ width: (t as HTMLElement).offsetWidth, height: (t as HTMLElement).offsetHeight })));
+        const cells = await inner.locator('.merge-board > .merge-tile').evaluateAll(tiles => tiles.map(t => ({ width: (t as HTMLElement).offsetWidth, height: (t as HTMLElement).offsetHeight })));
         expect(cells).toHaveLength(16);
         expect(cells.every(c => c.width >= 44 && Math.abs(c.width - c.height) <= 1)).toBe(true);
         expect(new Set(cells.map(c => c.height)).size).toBeLessThanOrEqual(2);

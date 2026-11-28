@@ -161,6 +161,14 @@
   margin: 16px 0;
 }
 .merge-board {
+  --tile-2: #f6f4ec;
+  --tile-4: #eee0c9;
+  --tile-8: #efaf77;
+  --tile-16: #c95632;
+  --tile-32: #a83b25;
+  --tile-64: #883c32;
+  --tile-high: #e6c56b;
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(4, minmax(0, 1fr));
@@ -176,35 +184,42 @@
   display: grid;
   place-items: center;
   border-radius: 6px;
-  background: var(--game-cell);
+  background: var(--tile-color, var(--game-cell));
+  color: var(--tile-ink, var(--color-foreground));
   font: 800 clamp(18px, 7vmin, 34px) / 1 var(--font-body);
   font-variant-numeric: tabular-nums;
   min-width: 0;
   min-height: 0;
 }
 .merge-tile[data-value="2"] {
-  background: #f6f4ec;
+  --tile-color: var(--tile-2);
 }
 .merge-tile[data-value="4"] {
-  background: #eee0c9;
+  --tile-color: var(--tile-4);
+  --tile-before: var(--tile-2);
 }
 .merge-tile[data-value="8"] {
-  background: #efaf77;
+  --tile-color: var(--tile-8);
+  --tile-before: var(--tile-4);
 }
 .merge-tile[data-value="16"] {
-  background: #c95632;
-  color: var(--game-cream);
+  --tile-color: var(--tile-16);
+  --tile-before: var(--tile-8);
+  --tile-ink: var(--game-cream);
 }
 .merge-tile[data-value="32"] {
-  background: #a83b25;
-  color: var(--game-cream);
+  --tile-color: var(--tile-32);
+  --tile-before: var(--tile-16);
+  --tile-ink: var(--game-cream);
 }
 .merge-tile[data-value="64"] {
-  background: #883c32;
-  color: var(--game-cream);
+  --tile-color: var(--tile-64);
+  --tile-before: var(--tile-32);
+  --tile-ink: var(--game-cream);
 }
 .merge-tile[data-large="true"] {
-  background: #e6c56b;
+  --tile-color: var(--tile-high);
+  --tile-before: var(--tile-high);
   font-size: clamp(14px, 3.5vmin, 24px);
 }
 .original-save-note {
@@ -212,6 +227,57 @@
   text-align: center;
   color: var(--color-muted);
   margin-top: 12px;
+}
+.merge-tile[data-value="32"],
+.merge-tile[data-value="64"] {
+  --tile-before-ink: var(--game-cream);
+}
+.merge-tile[data-value="128"] {
+  --tile-before: var(--tile-64);
+  --tile-before-ink: var(--game-cream);
+}
+.merge-tile[data-merged="true"] {
+  animation: merge-color 180ms ease-out;
+}
+@keyframes merge-color {
+  from {
+    background-color: var(--tile-before);
+    color: var(--tile-before-ink, var(--color-foreground));
+  }
+  to {
+    background-color: var(--tile-color);
+    color: var(--tile-ink, var(--color-foreground));
+  }
+}
+.merge-board[data-sliding="true"] > .merge-tile {
+  background: var(--game-cell);
+  color: transparent;
+  animation: none;
+}
+.merge-motion {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  pointer-events: none;
+}
+.merge-moving {
+  will-change: transform;
+  animation: tile-slide var(--slide-duration) cubic-bezier(0.2, 0.65, 0.3, 1)
+    forwards;
+}
+@keyframes tile-slide {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(
+      calc(var(--dx) * 100% + var(--dx) * 8px),
+      calc(var(--dy) * 100% + var(--dy) * 8px)
+    );
+  }
 }
 .merge-tile[data-digits="5"] {
   font-size: clamp(12px, 2.8vmin, 20px);
@@ -235,6 +301,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .merge-tile,
   .merge-tile > span {
     animation: none !important;
   }

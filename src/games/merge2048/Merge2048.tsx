@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { GameShell, DirectionButtons, usePause } from "../shared/GameShell";
 import {
   canMove,
@@ -8,40 +8,103 @@ import {
   type Direction,
   type Run,
 } from "./rules";
+const SLIDE_MS = 120;
+type ViewRun = Run & { merged?: number[]; turn?: number };
+type Slide = { moves: ReturnType<typeof moveBoard>["moves"]; next: ViewRun };
 export default function Merge2048() {
-  const [state, setState] = useState<
-    (Run & { merged?: number[]; turn?: number }) | null
-  >(null);
+  const [state, setState] = useState<ViewRun | null>(null);
+  const [slide, setSlide] = useState<Slide | null>(null);
+  const current = useRef<ViewRun | null>(null);
+  const active = useRef<Slide | null>(null);
+  const queued = useRef<Direction | null>(null);
   const [paused, setPaused] = usePause();
   const [announcement, setAnnouncement] = useState("");
   const pointer = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => {
-    setState(newGame());
+    updateRun(newGame());
   }, []);
   const won = Boolean(
     state && !state.continued && state.board.some((n) => n >= 2048),
   );
   const over = Boolean(state && !canMove(state.board));
+  function updateRun(next: ViewRun) {
+    current.current = next;
+    setState(next);
+  }
+  function cancelSlide() {
+    active.current = null;
+    queued.current = null;
+    setSlide(null);
+  }
+  function finishSlide(transaction: Slide) {
+    if (active.current !== transaction) return;
+    active.current = null;
+    setSlide(null);
+    updateRun(transaction.next);
+    const direction = queued.current;
+    queued.current = null;
+    if (direction) move(direction);
+  }
   function move(direction: Direction) {
-    if (paused || won || over) return;
-    setState((previous) => {
-      if (!previous) return previous;
-      const result = moveBoard(previous.board, direction);
-      if (!result.changed) return previous;
-      setAnnouncement(
-        result.gained
-          ? `Merged for ${result.gained} points.`
-          : `Moved ${direction}.`,
-      );
-      return {
-        board: spawnTile(result.board),
-        merged: result.merged,
-        turn: (previous.turn ?? 0) + 1,
-        score: previous.score + result.gained,
-        previous: { board: previous.board, score: previous.score },
-        continued: previous.continued,
-      };
-    });
+    const previous = current.current;
+    if (
+      paused ||
+      !previous ||
+      (!previous.continued && previous.board.some((n) => n >= 2048)) ||
+      !canMove(previous.board)
+    )
+      return;
+    if (active.current) {
+      // Keep the latest swipe without building up a lagging queue of moves.
+      queued.current = direction;
+      return;
+    }
+    const result = moveBoard(previous.board, direction);
+    if (!result.changed) return;
+    const next: ViewRun = {
+      board: spawnTile(result.board),
+      merged: result.merged,
+      turn: (previous.turn ?? 0) + 1,
+      score: previous.score + result.gained,
+      previous: { board: previous.board, score: previous.score },
+      continued: previous.continued,
+    };
+    setAnnouncement(
+      result.gained
+        ? `Merged for ${result.gained} points.`
+        : `Moved ${direction}.`,
+    );
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      updateRun(next);
+      return;
+    }
+    const transaction = { moves: result.moves, next };
+    active.current = transaction;
+    setSlide(transaction);
+  }
+  useEffect(() => {
+    if (!slide) return;
+    const finish = () => finishSlide(slide);
+    if (paused) {
+      queued.current = null;
+      finish();
+      return;
+    }
+    const timer = window.setTimeout(finish, SLIDE_MS + 100);
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reduce = () => {
+      if (media.matches) finish();
+    };
+    media.addEventListener("change", reduce);
+    return () => {
+      window.clearTimeout(timer);
+      media.removeEventListener("change", reduce);
+    };
+  }, [slide, paused]);
+  function undo() {
+    const run = active.current?.next ?? current.current;
+    cancelSlide();
+    if (run?.previous) updateRun({ ...run.previous, continued: run.continued });
   }
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -62,7 +125,8 @@ export default function Merge2048() {
   if (!state)
     return <p className="original-save-note">Preparing your board…</p>;
   const reset = () => {
-    setState(newGame());
+    cancelSlide();
+    updateRun(newGame());
     setAnnouncement("New game started.");
   };
   return (
@@ -79,11 +143,8 @@ export default function Merge2048() {
       tools={
         <button
           className="original-button primary"
-          disabled={!state.previous || paused}
-          onClick={() => {
-            if (state.previous)
-              setState({ ...state.previous, continued: state.continued });
-          }}
+          disabled={(!state.previous && !slide) || paused}
+          onClick={undo}
         >
           Undo move
         </button>
@@ -94,6 +155,8 @@ export default function Merge2048() {
         role="group"
         aria-label="2048 board"
         data-testid="merge-board"
+        data-sliding={Boolean(slide)}
+        style={{ "--slide-duration": `${SLIDE_MS}ms` } as CSSProperties}
         onPointerDown={(e) => {
           pointer.current = { x: e.clientX, y: e.clientY };
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -130,6 +193,35 @@ export default function Merge2048() {
             <span>{value || ""}</span>
           </div>
         ))}
+        {slide && (
+          <div
+            className="merge-motion"
+            aria-hidden="true"
+            onAnimationEnd={(event) => {
+              if (event.animationName === "tile-slide") finishSlide(slide);
+            }}
+          >
+            {slide.moves.map(({ from, to, value }) => (
+              <div
+                className="merge-tile merge-moving"
+                key={from}
+                data-value={value}
+                data-large={value >= 128}
+                data-digits={String(value).length}
+                style={
+                  {
+                    gridColumn: (from % 4) + 1,
+                    gridRow: Math.floor(from / 4) + 1,
+                    "--dx": (to % 4) - (from % 4),
+                    "--dy": Math.floor(to / 4) - Math.floor(from / 4),
+                  } as CSSProperties
+                }
+              >
+                <span>{value}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
       <DirectionButtons onMove={move} disabled={paused || won || over} />
       {!paused && (won || over) && (
@@ -143,7 +235,7 @@ export default function Merge2048() {
           {won ? (
             <button
               className="original-button primary"
-              onClick={() => setState({ ...state, continued: true })}
+              onClick={() => updateRun({ ...state, continued: true })}
             >
               Keep playing
             </button>
@@ -153,12 +245,7 @@ export default function Merge2048() {
             </button>
           )}
           {state.previous && (
-            <button
-              className="original-button"
-              onClick={() =>
-                setState({ ...state.previous!, continued: state.continued })
-              }
-            >
+            <button className="original-button" onClick={undo}>
               Undo last move
             </button>
           )}

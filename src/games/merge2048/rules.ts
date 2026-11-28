@@ -6,6 +6,7 @@ export function moveBoard(board: number[], direction: Direction) {
   const output = Array(16).fill(0);
   let gained = 0;
   const mergedCells: number[] = [];
+  const moves: { from: number; to: number; value: number }[] = [];
   for (let line = 0; line < 4; line++) {
     const indices = Array.from({ length: 4 }, (_, i) =>
       direction === "left"
@@ -16,10 +17,14 @@ export function moveBoard(board: number[], direction: Direction) {
             ? i * 4 + line
             : (3 - i) * 4 + line,
     );
-    const values = indices.map((i) => board[i]).filter(Boolean);
+    const tiles = indices.filter((index) => board[index] !== 0);
+    const values = tiles.map((index) => board[index]);
     const merged: number[] = [];
     for (let i = 0; i < values.length; i++) {
+      const to = indices[merged.length];
+      moves.push({ from: tiles[i], to, value: values[i] });
       if (values[i] === values[i + 1]) {
+        moves.push({ from: tiles[i + 1], to, value: values[i + 1] });
         const value = values[i] * 2;
         mergedCells.push(indices[merged.length]);
         merged.push(value);
@@ -33,6 +38,7 @@ export function moveBoard(board: number[], direction: Direction) {
     board: output,
     gained,
     merged: mergedCells,
+    moves,
     changed: output.some((v, i) => v !== board[i]),
   };
 }

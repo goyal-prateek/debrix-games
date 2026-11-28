@@ -56,3 +56,29 @@ test("merge feedback identifies only destination cells in every direction", () =
   assert.deepEqual(moveBoard(vertical, "down").merged, [13]);
   assert.deepEqual(moveBoard(board([2, 4, 0, 0]), "left").merged, []);
 });
+
+test("moves retain every source tile and its destination before a merge", () => {
+  const input = board([2, 2, 4, 4]);
+  assert.deepEqual(moveBoard(input, "left").moves, [
+    { from: 0, to: 0, value: 2 },
+    { from: 1, to: 0, value: 2 },
+    { from: 2, to: 1, value: 4 },
+    { from: 3, to: 1, value: 4 },
+  ]);
+  assert.deepEqual(moveBoard(board([2, 0, 2, 4]), "right").moves, [
+    { from: 3, to: 3, value: 4 },
+    { from: 2, to: 2, value: 2 },
+    { from: 0, to: 2, value: 2 },
+  ]);
+  const vertical = Array(16).fill(0);
+  vertical[0] = vertical[8] = 2;
+  assert.deepEqual(moveBoard(vertical, "down").moves, [
+    { from: 8, to: 12, value: 2 },
+    { from: 0, to: 12, value: 2 },
+  ]);
+  assert.deepEqual(moveBoard(vertical, "up").moves, [
+    { from: 0, to: 0, value: 2 },
+    { from: 8, to: 0, value: 2 },
+  ]);
+  assert.deepEqual(moveBoard(Array(16).fill(0), "left").moves, []);
+});
