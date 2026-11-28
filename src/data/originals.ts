@@ -1,6 +1,28 @@
 import type { Game } from "./games";
 export const originalGames: Game[] = [
   {
+    slug: "pocket-hoops",
+    title: "Pocket Hoops",
+    categories: ["sports"],
+    developer: "Debrix Games",
+    provider: "original",
+    providerGameId: "pocket-hoops",
+    orientation: "portrait",
+    width: 440,
+    height: 700,
+    summary: "A little arc. A lovely swish.",
+    description:
+      "Set a basketball's arc and send it through a small hoop. Drag up from the ball to choose angle and power, or use the aim buttons and Shoot. Rim and backboard rebounds can rescue a shot. Score baskets as the hoop moves between attempts; three misses end your current run.",
+    controls: [
+      "Aim with touch: drag up from the ball to set the opening arc, then release to shoot.",
+      "Aim with buttons: tap Aim left or Aim right, or use the left/right arrow keys.",
+      "Shoot without dragging: tap Shoot, or focus Shoot and press Enter or Space.",
+      "Continue: tap Next shot after a basket or Try again after a miss.",
+      "Pause: tap the pause button to freeze flight. Three misses end the run.",
+    ],
+    tip: "A high arc gives the ball room to fall through the rim from above.",
+  },
+  {
     slug: "arrow-garden",
     title: "Arrow Garden",
     categories: ["puzzle"],

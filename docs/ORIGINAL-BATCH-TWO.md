@@ -24,7 +24,9 @@ Tests: `npm test`, `npm run check`, `npm run build`, and `npm run test:browser` 
 
 ## Checkpoints
 
-- [ ] Arrow Garden designed, implemented, live-reviewed and catalogued.
+- [x] Arrow Garden designed, implemented, live-reviewed and catalogued.
 - [ ] Pocket Hoops designed, implemented, live-reviewed and catalogued.
 - [ ] Orbit Dodge designed, implemented, live-reviewed and catalogued.
 - [ ] Block Grove designed, implemented, live-reviewed and catalogued.
+
+Arrow Garden: candidate commit 128509e passed 29 unit checks and 60 browser checks. Native touch review and six focused live checks passed on games.debrix.io before catalog release ebd98d3 (workflow 46193277542). Public catalog card and real player smoke passed after deployment. Evidence is in docs/qa/originals/verification.json.

@@ -1,0 +1,80 @@
+.hoops-court {
+  display: block;
+  width: min(100%, max(220px, calc(100dvh - 340px)));
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 12px;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+.original-game[data-embedded] .hoops-court {
+  width: min(100%, max(220px, calc(100dvh - 244px)));
+}
+.hoops-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.hoops-controls .original-button {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  font-size: 12px;
+}
+.hoops-controls .primary {
+  flex: 1.4;
+}
+.hoops-net {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+.hoops-scored {
+  animation: hoops-net 220ms ease-out;
+}
+.hoops-plus {
+  animation: hoops-plus 300ms ease-out;
+}
+@keyframes hoops-net {
+  40% {
+    transform: scaleY(1.18);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes hoops-plus {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hoops-scored,
+  .hoops-plus {
+    animation: none;
+  }
+}
+
+.hoops-ball[data-scored] {
+  animation: hoops-through 200ms ease-in forwards;
+}
+@keyframes hoops-through {
+  from {
+    translate: 0 0;
+    opacity: 1;
+  }
+  to {
+    translate: 0 24px;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hoops-ball[data-scored] {
+    animation: none;
+  }
+}
