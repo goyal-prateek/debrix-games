@@ -1,0 +1,134 @@
+{
+  "scope": "Production-origin iframe startup in mobile Chromium and WebKit emulation; not physical devices or completed gameplay.",
+  "iframeUnlockRequired": "https://help.famobi.com/#use-games-in-an-iframe",
+  "results": [
+    {
+      "slug": "garden-bloom",
+      "engine": "chromium",
+      "origin": "https://games.debrix.io",
+      "page": "https://games.debrix.io/qa/famobi/garden-bloom/",
+      "status": "blocked",
+      "httpStatus": 200,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "launchTarget": "_blank",
+      "launchHref": "https://play.famobi.com/garden-bloom/A1000-11",
+      "observation": "Official public URL renders Famobi launch page. Play opens a separate tab; inline gameplay cannot be certified before Famobi unlocks iframe use.",
+      "screenshot": "docs/qa/famobi/garden-bloom-chromium.png"
+    },
+    {
+      "slug": "table-tennis-world-tour",
+      "engine": "chromium",
+      "origin": "https://games.debrix.io",
+      "page": "https://games.debrix.io/qa/famobi/table-tennis-world-tour/",
+      "status": "blocked",
+      "httpStatus": 200,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "launchTarget": "_blank",
+      "launchHref": "https://play.famobi.com/table-tennis-world-tour/A1000-11",
+      "observation": "Official public URL renders Famobi launch page. Play opens a separate tab; inline gameplay cannot be certified before Famobi unlocks iframe use.",
+      "screenshot": "docs/qa/famobi/table-tennis-world-tour-chromium.png"
+    },
+    {
+      "slug": "neon-rider",
+      "engine": "chromium",
+      "origin": "https://games.debrix.io",
+      "page": "https://games.debrix.io/qa/famobi/neon-rider/",
+      "status": "blocked",
+      "httpStatus": 200,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "launchTarget": "_blank",
+      "launchHref": "https://play.famobi.com/neon-rider/A1000-11",
+      "observation": "Official public URL renders Famobi launch page. Play opens a separate tab; inline gameplay cannot be certified before Famobi unlocks iframe use.",
+      "screenshot": "docs/qa/famobi/neon-rider-chromium.png"
+    },
+    {
+      "slug": "tower-smash-level",
+      "engine": "chromium",
+      "origin": "https://games.debrix.io",
+      "page": "https://games.debrix.io/qa/famobi/tower-smash-level/",
+      "status": "blocked",
+      "httpStatus": 200,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "launchTarget": "_blank",
+      "launchHref": "https://play.famobi.com/tower-smash-level/A1000-11",
+      "observation": "Official public URL renders Famobi launch page. Play opens a separate tab; inline gameplay cannot be certified before Famobi unlocks iframe use.",
+      "screenshot": "docs/qa/famobi/tower-smash-level-chromium.png"
+    },
+    {
+      "slug": "garden-bloom",
+      "engine": "webkit",
+      "origin": "https://games.debrix.io",
+      "page": "https://games.debrix.io/qa/famobi/garden-bloom/",
+      "status": "blocked",
+      "httpStatus": 200,
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "launchTarget": "_blank",
+      "launchHref": "https://play.famobi.com/garden-bloom/A1000-11",
+      "observation": "Official public URL renders Famobi launch page. Play opens a separate tab; inline gameplay cannot be certified before Famobi unlocks iframe use.",
+      "screenshot": "docs/qa/famobi/garden-bloom-webkit.png"
+    },
+    {
+      "slug": "table-tennis-world-tour",
+      "engine": "webkit",
+      "origin": "https://games.debrix.io",
+      "page": "https://games.debrix.io/qa/famobi/table-tennis-world-tour/",
+      "status": "blocked",
+      "httpStatus": 200,
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "launchTarget": "_blank",
+      "launchHref": "https://play.famobi.com/table-tennis-world-tour/A1000-11",
+      "observation": "Official public URL renders Famobi launch page. Play opens a separate tab; inline gameplay cannot be certified before Famobi unlocks iframe use.",
+      "screenshot": "docs/qa/famobi/table-tennis-world-tour-webkit.png"
+    },
+    {
+      "slug": "neon-rider",
+      "engine": "webkit",
+      "origin": "https://games.debrix.io",
+      "page": "https://games.debrix.io/qa/famobi/neon-rider/",
+      "status": "blocked",
+      "httpStatus": 200,
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "launchTarget": "_blank",
+      "launchHref": "https://play.famobi.com/neon-rider/A1000-11",
+      "observation": "Official public URL renders Famobi launch page. Play opens a separate tab; inline gameplay cannot be certified before Famobi unlocks iframe use.",
+      "screenshot": "docs/qa/famobi/neon-rider-webkit.png"
+    },
+    {
+      "slug": "tower-smash-level",
+      "engine": "webkit",
+      "origin": "https://games.debrix.io",
+      "page": "https://games.debrix.io/qa/famobi/tower-smash-level/",
+      "status": "blocked",
+      "httpStatus": 200,
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "launchTarget": "_blank",
+      "launchHref": "https://play.famobi.com/tower-smash-level/A1000-11",
+      "observation": "Official public URL renders Famobi launch page. Play opens a separate tab; inline gameplay cannot be certified before Famobi unlocks iframe use.",
+      "screenshot": "docs/qa/famobi/tower-smash-level-webkit.png"
+    }
+  ]
+}

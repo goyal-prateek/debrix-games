@@ -9,7 +9,7 @@ for (const width of [320, 390, 768, 1440]) {
     page.on('pageerror', error => errors.push(error.message));
     for (const path of ['/', '/games/', ...categories.map(c => `/category/${c.slug}/`), ...games.map(g => `/play/${g.slug}/`)]) {
       await page.goto(path);
-      await expect(page).toHaveTitle(/Sidequest/);
+      await expect(page).toHaveTitle(/Debrix Games/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), path).toBeTruthy();
       await expect(page.locator('iframe')).toHaveCount(0);
     }

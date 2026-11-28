@@ -1,4 +1,4 @@
-# Sidequest
+# Debrix Games
 
 A small browser arcade built with Astro, TypeScript, and a React game-player island. The approved editorial design uses shared theme properties, separate browse/play layouts, and original collection artwork. All playable games and thumbnails come from GameDistribution.
 
@@ -24,7 +24,7 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4400
 ```
 
-Browser tests reuse a Sidequest development server at port 4399. Check the page title if another project already occupies that port. Tests run against Chromium and mobile WebKit; live provider testing is described separately in `docs/QA.md`.
+Browser tests reuse a Debrix Games development server at port 4399. Check the page title if another project already occupies that port. Tests run against Chromium and mobile WebKit; live provider testing is described separately in `docs/QA.md`.
 
 ## What is included
 
@@ -67,4 +67,8 @@ Deploy `dist/` to a static host with directory index routing and a real 404 page
 
 Before bringing traffic: confirm GameDistribution publisher/domain setup and applicable ad/consent requirements, add the provider's actual ads.txt entries if required, verify each game on the deployed HTTPS origin and physical iPhone/Android devices, and finalize the site's privacy/contact information. Do not invent ads.txt publisher IDs. Provider ads, SDKs, loading time and availability are outside our direct control.
 
-No Sidequest analytics, account service or backend is included. Game progress belongs to each game and is not synchronized by Sidequest.
+No Debrix Games analytics, account service or backend is included. Game progress belongs to each game and is not synchronized by Debrix Games.
+
+## Current Famobi migration status
+
+The product name is Debrix Games. Four Famobi candidates are available only on isolated `/qa/famobi/` review routes; they are not in the public catalog. Production mobile Chromium and WebKit checks found that public links open a launch page with an external Play link. [Famobi requires individual iframe unlocking](https://help.famobi.com/#use-games-in-an-iframe). Catalog replacement is pending that approval and real inline gameplay tests. See [the prepared support request](docs/FAMOBI-UNLOCK-REQUEST.md) and [review results](docs/qa/famobi/production-review.json).

@@ -1,6 +1,6 @@
-# Sidequest deployment
+# Debrix Games deployment
 
-Repository: https://github.com/goyal-prateek/sidequest (public).
+Repository: https://github.com/goyal-prateek/debrix-games (public).
 Production origin: https://games.debrix.io.
 CloudFront preview: https://d14md33ibk4wra.cloudfront.net.
 
@@ -25,7 +25,7 @@ Configured in Cloudflare: CNAME `games` targets `d14md33ibk4wra.cloudfront.net`,
 
 Repository variables: `AWS_REGION`, `AWS_S3_BUCKET`, `AWS_ROLE_ARN`, `CLOUDFRONT_DISTRIBUTION_ID`, `CLOUDFRONT_DOMAIN`. Values match the resources above. No permanent AWS keys are stored in GitHub.
 
-OIDC trust uses the immutable subject `repo:goyal-prateek@68554362/sidequest@1475823710:ref:refs/heads/main` and audience `sts.amazonaws.com`. Recreating or transferring the repository requires revisiting this policy.
+OIDC trust uses the immutable subject `repo:goyal-prateek@68554362/debrix-games@1475823710:ref:refs/heads/main` and audience `sts.amazonaws.com`. Recreating or transferring the repository requires revisiting this policy.
 
 The deployment script validates its artifact, uploads assets before HTML, syncs documents with deletion, invalidates `/*`, waits for completion, and checks deployed routes and a real 404. Hashed assets remain available for old browser sessions and rollback builds. HTML revalidates; hashed bundles cache for a year; images cache for one day.
 
@@ -48,3 +48,11 @@ The first GitHub Actions deployment succeeded, including quality gates and CDN r
 Live player testing exposed a provider redirect to `html5.api.gamedistribution.com`; both the CloudFront policy and static-host headers now allow that exact provider host alongside `html5.gamedistribution.com`.
 
 **Traffic launch blocker:** Stack Ball and Hexa Honey Sort on the actual production origin render GameDistribution's blocked page with `domain=games.debrix.io&unregistered=true`. Register/approve the domain in the publisher account before promoting the site, then repeat live mobile gameplay checks. Local gameplay evidence and stubbed lifecycle tests do not establish production publisher authorization.
+
+## Famobi review and Debrix Games branding
+
+The product is now named Debrix Games. The GitHub repository is renamed to debrix-games, with matching OIDC trust. AWS resource identifiers retain their original names so infrastructure remains stable; all site branding and workflow display names use Debrix Games.
+
+Four candidate games have isolated, noindex pages under `/qa/famobi/`; they are omitted from the catalog and sitemap and excluded in robots.txt. `docs/qa/famobi/production-review.json` records actual HTTPS-origin mobile Chromium and WebKit startup observations. All four showed Famobi's public launch page with an external Play link, not certified inline gameplay. Famobi's FAQ explicitly requires individual iframe unlocking through support. Do not change guest/affiliate identifiers or embed internal CDN game files to bypass that gate.
+
+The catalog migration remains pending Famobi's approval and successful repeat gameplay checks. A ready-to-send support request is in `docs/FAMOBI-UNLOCK-REQUEST.md`. It has not been sent without the owner's authorization. The current GameDistribution catalog remains blocked on this domain.

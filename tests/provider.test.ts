@@ -5,7 +5,7 @@ import { buildGameUrl } from '../src/lib/providers/gamedistribution.ts';
 const gameId = 'e96e6a02bc864891a5baa6fa26a9caea';
 
 test('embeds the official game and exact page referrer without implying consent', () => {
-  const page = 'https://sidequest.example/play/bubble-shooter-hd-2/?from=puzzle&x=1';
+  const page = 'https://games.debrix.io/play/bubble-shooter-hd-2/?from=puzzle&x=1';
   const url = new URL(buildGameUrl(gameId, page));
   assert.equal(url.origin, 'https://html5.gamedistribution.com');
   assert.equal(url.pathname, `/${gameId}/`);
@@ -15,7 +15,7 @@ test('embeds the official game and exact page referrer without implying consent'
 
 test('rejects malformed game identifiers and unsafe referrers', () => {
   for (const id of ['../escape', 'https://evil.example', '', `${gameId}?x=1`]) {
-    assert.throws(() => buildGameUrl(id, 'https://sidequest.example/'));
+    assert.throws(() => buildGameUrl(id, 'https://games.debrix.io/'));
   }
   for (const page of ['javascript:alert(1)', 'file:///etc/passwd', 'garbage', 'https://user:pass@example.com']) {
     assert.throws(() => buildGameUrl(gameId, page));

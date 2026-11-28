@@ -1,4 +1,4 @@
-# Sidequest v1 verification
+# Debrix Games v1 verification
 
 Verified locally on 28 November 2026. The design was approved by the user before application implementation.
 
@@ -69,7 +69,7 @@ Their metadata is retained for reference, but no route or public artwork ships f
 
 An early browser check could click the server-rendered Play button before its React handler attached. The real control is now disabled until hydration finishes. Subsequent Chromium and WebKit player lifecycle/recovery checks pass.
 
-A preview port initially overlapped another local project. No results from that wrong homepage were used. Final checks assert the Sidequest title and use dedicated ports 4399 (development) and 4400 (production preview).
+A preview port initially overlapped another local project. No results from that wrong homepage were used. Final checks assert the Debrix Games title and use dedicated ports 4399 (development) and 4400 (production preview).
 
 ## Homepage performance sample
 

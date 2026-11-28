@@ -7,7 +7,7 @@ export function getStaticPaths() { return games.map(game => ({ params: { slug: g
 const { game } = Astro.props;
 const related = games.filter(other => other.slug !== game.slug).sort((a,b) => Number(b.categories.some(c => game.categories.includes(c))) - Number(a.categories.some(c => game.categories.includes(c)))).slice(0,4);
 ---
-<PlayLayout title={`Play ${game.title}`} description={`${game.summary} Play ${game.title} free in your browser. Controls, tips, and more games on Sidequest.`}>
+<PlayLayout title={`Play ${game.title}`} description={`${game.summary} Play ${game.title} free in your browser. Controls, tips, and more games on Debrix Games.`}>
   <div class="game-heading"><div><p class="eyebrow">TAKE A LITTLE BREAK</p><h1>{game.title}</h1></div><a class="game-genre" href={`/category/${game.categories[0]}/`}>{categoryTitle(game.categories[0])}</a></div>
   <p class="game-byline">By {game.developer} <span aria-hidden="true">·</span> Provided by <a href={providerSource(game)} target="_blank" rel="noopener noreferrer">GameDistribution</a></p>
   <GamePlayer game={game} client:load />

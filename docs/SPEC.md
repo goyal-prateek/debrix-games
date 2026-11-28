@@ -1,4 +1,4 @@
-# Sidequest v1 — implementation specification
+# Debrix Games v1 — implementation specification
 
 Status: approved by the user and implemented. Initial four games expanded to ten after mobile checks. Four candidates have been excluded across the two batches. See QA.md for evidence and remaining release checks.
 
@@ -6,7 +6,7 @@ Status: approved by the user and implemented. Initial four games expanded to ten
 
 Build a mobile-friendly game discovery portal with Astro, React islands and real GameDistribution embeds. Deliver a homepage, populated category pages and individual playable game pages. Begin with 4–6 verified titles; fewer working games are better than padding the catalog. Account creation, multiplayer services, payments and custom game development are outside v1.
 
-Assumptions: modern desktop and mobile browsers; an English UI; anonymous use; static catalog checked into the repository initially; Sidequest is a replaceable working name. No existing application or Git repository was found at the workspace root during inspection.
+Assumptions: modern desktop and mobile browsers; an English UI; anonymous use; static catalog checked into the repository initially; Debrix Games is a replaceable working name. No existing application or Git repository was found at the workspace root during inspection.
 
 ## Stack and commands
 
@@ -102,6 +102,6 @@ Physical Android and iPhone gameplay remains a separate sign-off if devices are 
 
 ## Open decisions
 
-- Visual direction and working name: approved; using Sidequest.
+- Visual direction and working name: approved; using Debrix Games.
 - Launch domain and hosting target: not selected yet; not required for local UI implementation.
 - Provider publisher account/domain readiness: not yet checked.
