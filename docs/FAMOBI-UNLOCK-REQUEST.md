@@ -1,6 +1,6 @@
 # Famobi iframe unlock request
 
-Status: prepared, not sent. Provider approval is required before replacing the public catalog.
+Status: sent to support@famobi.com from the owner-authorized personal Gmail account on 2026-11-28. Gmail confirmed “Message sent”. Provider approval is required before replacing the public catalog.
 
 To: support@famobi.com
 Subject: Enable Famobi iframe games on games.debrix.io — Debrix Games
