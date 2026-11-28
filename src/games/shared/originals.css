@@ -371,3 +371,35 @@
   margin: 0;
   min-inline-size: 0;
 }
+@media (min-width: 600px) and (max-height: 500px) {
+  .original-game {
+    width: min(100%, 760px);
+    padding: 8px;
+  }
+  .original-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 1.2fr);
+    gap: 8px 16px;
+    align-items: start;
+  }
+  .original-heading,
+  .original-scores,
+  .original-hint,
+  .original-actions {
+    grid-column: 1;
+    margin: 0;
+  }
+  .original-heading h1 {
+    font-size: 30px;
+  }
+  .original-scene {
+    grid-column: 2;
+    grid-row: 1/6;
+  }
+  .original-heading .original-label {
+    margin-bottom: 4px;
+  }
+  .original-hint {
+    text-align: left;
+  }
+}

@@ -23,7 +23,7 @@ export type Game = {
   tip: string;
 };
 
-export const games: Game[] = originalGames.filter(game => game.slug === 'merge-2048');
+export const games: Game[] = originalGames;
 export const categories = categoryDefinitions.filter(category => games.some(game => game.categories.includes(category.slug)));
 
 export const gamesInCategory = (slug: CategorySlug) => games.filter(game => game.categories.includes(slug));

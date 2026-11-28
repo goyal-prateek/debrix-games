@@ -4,9 +4,9 @@ Goal: build and deploy Merge 2048, Perfect Stack, Pocket Snake, and Pair Garden,
 
 ## Design
 
-Keep the existing ivory, ink, burnt orange and condensed editorial typography. Game scenes are code-native shapes, numbers and original SVG illustrations; no borrowed provider art or sounds. A shared player provides click-to-load, expansion and stop. Each game owns its rules, controls, persistence and pause state. Menus and boards use semantic HTML where practical; only continuous scenes need Canvas. No new runtime dependencies.
+Keep the existing ivory, ink, burnt orange and condensed editorial typography. Game scenes are code-native shapes, numbers and original SVG illustrations; no borrowed provider art or sounds. A shared player provides click-to-load, expansion and stop. Each game owns its rules, controls and pause state. Menus and boards use semantic HTML where practical; only continuous scenes need Canvas. No new runtime dependencies.
 
-Merge 2048: a warm ivory square board on a sage tray, generously spaced numbered tiles, orange high-value tiles, score and best above the board. Swipe, arrow keys and visible directional controls. One-step undo; a new run requires confirmation; milestone at 2048 allows continued play. Keep board, score and undo in memory for this run only; refresh or leaving starts fresh. Invalid moves never spawn a tile. Rules are pure TypeScript; UI is separate React.
+Merge 2048: a warm ivory square board on a sage tray, generously spaced numbered tiles, orange high-value tiles, score and highest tile above the board. Swipe, arrow keys and visible directional controls. One-step undo; a new run requires confirmation; milestone at 2048 allows continued play. Keep board, score and undo in memory for this run only; refresh or leaving starts fresh. Invalid moves never spawn a tile. Rules are pure TypeScript; UI is separate React.
 
 Perfect Stack: pale architectural tower on a dark navy scene, moving terracotta slab, a large Drop control, precise overlap/cut rules, current height, pause and restart. Frame timing is capped; background tabs pause rather than advance.
 
@@ -16,7 +16,7 @@ Pair Garden: twelve botanical cards (six original geometric garden symbols), cle
 
 ## Delivery checkpoints
 
-1. Design and implement Merge 2048. Verify merging, directional mapping, no-op moves, score, game over, win, undo and goal behavior with unit tests; verify swipe, controls, pause, restart and restore in Chromium and WebKit.
+1. Design and implement Merge 2048. Verify merging, directional mapping, no-op moves, score, game over, win, undo and goal behavior with unit tests; verify swipe, controls, pause, restart and fresh-run behavior in Chromium and WebKit.
 2. Deploy Merge 2048 alone and replace blocked catalog entries after real-origin checks. Hide categories without working games.
 3. Implement Perfect Stack, then Pocket Snake, then Pair Garden as independent vertical slices. Add rule tests, browser tests and original thumbnails for each; add only reviewed titles to catalog.
 4. Verify all four live players and browsing at 320, 390, 768 and 1440 pixels; no third-party requests from original games. Check live-only scores, keyboard, mobile touch, expand/stop and background pause. Update docs and public deployment.
@@ -24,3 +24,7 @@ Pair Garden: twelve botanical cards (six original geometric garden symbols), cle
 Browser mobile emulation is not physical iPhone/Android verification. No backend, accounts, global leaderboard or advertising in the original games.
 
 The current local AGENTS.md and README prohibit all original-game persistence; those rules supersede earlier save/best ideas. No localStorage, sessionStorage, IndexedDB, cookies or gameplay backend is used.
+
+## Release verification — November 29, 2026
+
+All four original titles passed real gameplay at https://games.debrix.io in Chromium and WebKit mobile emulation before catalog inclusion. Evidence and observations are recorded in `docs/qa/originals/verification.json`. Checks include actual score changes, a full Pair Garden win, empty browser storage, fresh runs after refresh, pause/restart, desktop controls, touch input and player lifecycle. Landscape scenes use a compact two-column arrangement. Search remains inactive until its filtering script attaches, preventing early input from being lost on slow connections. Physical-device testing remains outstanding.

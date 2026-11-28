@@ -100,3 +100,13 @@ test('portal pages pass automated accessibility checks', async ({ page }) => {
     expect(results.violations, path).toEqual([]);
   }
 });
+
+test('search waits for its filtering script before accepting input', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(`${baseURL}/search/?q=snake`);
+  await expect(page.getByRole('searchbox')).toBeDisabled();
+  await page.goto(`${baseURL}/`);
+  await expect(page.getByRole('searchbox')).toBeEnabled();
+  await context.close();
+});

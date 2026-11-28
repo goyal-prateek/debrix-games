@@ -184,3 +184,28 @@ test("game controls stay inactive before JavaScript attaches", async ({
   ).toBeDisabled();
   await context.close();
 });
+
+test("all originals fit a phone rotated to landscape without losing their controls", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  for (const slug of [
+    "merge-2048",
+    "perfect-stack",
+    "pocket-snake",
+    "pair-garden",
+  ]) {
+    await page.goto(`/originals/${slug}/`);
+    await expect(page.locator(".original-scores")).toBeVisible();
+    expect(
+      await page.evaluate(() => ({
+        width: document.documentElement.scrollWidth,
+        height: document.documentElement.scrollHeight,
+      })),
+      slug,
+    ).toEqual({ width: 844, height: 390 });
+    await expect(
+      page.getByRole("button", { name: "New game", exact: true }),
+    ).toBeInViewport();
+  }
+});
