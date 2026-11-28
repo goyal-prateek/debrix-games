@@ -110,10 +110,27 @@
   margin: 12px 0;
 }
 .direction-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(2, 44px);
+  grid-template-areas: "left up right" "left down right";
+  gap: 4px 8px;
+  width: max-content;
+  margin: 12px auto 0;
+}
+.direction-buttons [data-direction="left"] {
+  grid-area: left;
+  align-self: center;
+}
+.direction-buttons [data-direction="up"] {
+  grid-area: up;
+}
+.direction-buttons [data-direction="down"] {
+  grid-area: down;
+}
+.direction-buttons [data-direction="right"] {
+  grid-area: right;
+  align-self: center;
 }
 .direction-buttons button {
   min-width: 48px;
@@ -308,7 +325,7 @@
 }
 
 .merge-board {
-  width: min(100%, max(220px, calc(100dvh - 340px)));
+  width: min(100%, max(220px, calc(100dvh - 388px)));
   margin-inline: auto;
 }
 .stack-scene {
@@ -398,7 +415,7 @@
   min-height: 48px;
 }
 .snake-board {
-  width: min(100%, max(220px, calc(100dvh - 330px)));
+  width: min(100%, max(220px, calc(100dvh - 378px)));
   aspect-ratio: 1;
   margin: auto;
   border: 8px solid var(--game-sage);
@@ -643,7 +660,7 @@
 }
 .original-game[data-embedded] .merge-board,
 .original-game[data-embedded] .snake-board {
-  width: min(100%, max(220px, calc(100dvh - 232px)));
+  width: min(100%, max(220px, calc(100dvh - 280px)));
 }
 .original-game[data-embedded] .stack-scene {
   height: clamp(180px, calc(100dvh - 244px), 390px);
@@ -670,5 +687,26 @@
   .garden-card-front,
   .garden-card-back {
     transition: none;
+  }
+}
+
+/* Keep the keyboard beside the board in a short expanded landscape player. */
+@media (min-width: 600px) and (max-height: 360px) {
+  .original-game:has(.direction-buttons) .original-controls {
+    grid-template-columns: minmax(0, 1fr) 392px;
+    column-gap: 12px;
+  }
+  .original-game:has(.direction-buttons) .original-heading h1 {
+    font-size: 24px;
+  }
+  .original-scene:has(> .direction-buttons),
+  .original-scene > div:has(> .direction-buttons) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .original-scene .direction-buttons {
+    flex-shrink: 0;
+    margin: 0;
   }
 }

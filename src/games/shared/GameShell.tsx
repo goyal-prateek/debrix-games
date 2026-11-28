@@ -178,6 +178,7 @@ export function DirectionButtons({
           disabled={disabled}
           className="original-button"
           aria-label={`Move ${d}`}
+          data-direction={d}
           onClick={() => onMove(d)}
         >
           {["←", "↑", "↓", "→"][i]}

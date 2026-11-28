@@ -34,6 +34,7 @@ export const originalGames: Game[] = [
     orientation: "portrait",
     width: 440,
     height: 700,
+    playerMinHeight: 528,
     summary: "A little room to keep moving.",
     description:
       "Keep an ivory orb safe inside a circular garden. Triangles at the edge warn you before terracotta hazards enter. Drag anywhere in the arena, use arrow keys, or nudge with the directional buttons. Survive for as many seconds as you can; a collision ends the current run.",
@@ -100,6 +101,7 @@ export const originalGames: Game[] = [
     orientation: "portrait",
     width: 440,
     height: 740,
+    playerMinHeight: 528,
     summary: "Small moves. Satisfying numbers.",
     description:
       "Slide numbered tiles around a four-by-four board. Equal tiles merge, new tiles arrive after each valid move, and every merge adds to your score. Aim for 2048, then keep going. Undo one move when you want another look; the run stays live only until you leave or refresh.",
@@ -144,6 +146,7 @@ export const originalGames: Game[] = [
     orientation: "portrait",
     width: 440,
     height: 740,
+    playerMinHeight: 528,
     summary: "A little room to grow.",
     description:
       "Guide a small snake around a garden grid and collect orange fruit. Each fruit grows your snake and adds a point. Turn before reaching a wall, and leave yourself a route around your growing tail. Scores last only for the current run.",
