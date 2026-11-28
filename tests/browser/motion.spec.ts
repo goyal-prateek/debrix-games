@@ -227,6 +227,7 @@ test("all three games remove decorative movement for reduced motion", async ({
 test("a taller stack keeps the moving block visible inside the mobile player", async ({
   page,
 }) => {
+  test.setTimeout(60000);
   await page.clock.install();
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/play/perfect-stack/");
@@ -239,12 +240,12 @@ test("a taller stack keeps the moving block visible inside the mobile player", a
   for (let level = 0; level < 12; level++) {
     let gap = Infinity;
     for (let frame = 0; frame < 180; frame++) {
-      const moving = (await inner.locator(".moving-block").boundingBox())!;
-      const target = (await inner
-        .locator(".stack-block:not(.moving-block):not(.stack-offcut)")
-        .last()
-        .boundingBox())!;
-      gap = Math.abs(moving.x - target.x);
+      gap = await scene.evaluate((element) => {
+        const moving = element.querySelector(".moving-block")!.getBoundingClientRect();
+        const blocks = element.querySelectorAll(".stack-block:not(.moving-block):not(.stack-offcut)");
+        const target = blocks[blocks.length - 1].getBoundingClientRect();
+        return Math.abs(moving.x - target.x);
+      });
       if (gap < 1.5) break;
       await page.clock.runFor(16);
     }

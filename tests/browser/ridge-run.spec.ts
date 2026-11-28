@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import sharp from 'sharp';
 
 test('drives with keyboard, pauses deliberately, confirms restart and loses progress on reload', async ({ page }) => {
   const errors: string[] = [];
@@ -145,15 +146,20 @@ test('reduced motion freezes decorative scenery while the car drives, and pause 
   await page.goto('/originals/ridge-run/');
   await page.getByRole('button', { name: 'Start driving', exact: true }).click();
   const canvas = page.getByRole('img', { name: /Pip, a helmeted driver/ });
-  const bounds = (await canvas.boundingBox())!;
-  const clip = { ...bounds, height: Math.floor(bounds.height * 0.3) };
-  const stillSky = await page.screenshot({ clip });
+  // Canvas screenshots stay valid even when focus/scroll leaves the player offscreen.
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  const sky = async () => {
+    const image = sharp(await canvas.screenshot());
+    const { width, height } = await image.metadata();
+    return image.extract({ left: 0, top: 0, width: width!, height: Math.floor(height! * 0.3) }).png().toBuffer();
+  };
+  const stillSky = await sky();
   await page.keyboard.down('ArrowRight');
   await expect.poll(async () => parseInt(await page.getByTestId('ridge-distance').innerText())).toBeGreaterThan(5);
-  expect((await page.screenshot({ clip })).equals(stillSky)).toBe(true);
+  expect((await sky()).equals(stillSky)).toBe(true);
   await page.keyboard.up('ArrowRight');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect.poll(async () => (await page.screenshot({ clip })).equals(stillSky)).toBe(false);
+  await expect.poll(async () => (await sky()).equals(stillSky)).toBe(false);
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   const paused = await canvas.screenshot();
   await page.waitForTimeout(200);
