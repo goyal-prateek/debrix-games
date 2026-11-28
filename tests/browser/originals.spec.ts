@@ -278,6 +278,11 @@ test("2048 slides source tiles before merging and interpolates the next colour",
     Math.random = () => 0;
   });
   await page.goto("/originals/merge-2048/");
+  // Hold CSS timelines while virtual time drives game timers on slower runners.
+  await page.addStyleTag({
+    content:
+      '.merge-moving, .merge-tile[data-merged="true"], .merge-tile[data-merged="true"] > span { animation-play-state: paused !important; }',
+  });
   await page.getByRole("button", { name: "Move left", exact: true }).click();
   const board = page.getByTestId("merge-board");
   await expect(board).toHaveAttribute("data-sliding", "true");
@@ -336,11 +341,16 @@ test("2048 buffers rapid directions and cancels pending slides on undo and resta
     Math.random = () => 0;
   });
   await page.goto("/originals/merge-2048/");
+  // Hold CSS timelines while virtual time drives game timers on slower runners.
+  await page.addStyleTag({
+    content:
+      '.merge-moving, .merge-tile[data-merged="true"], .merge-tile[data-merged="true"] > span { animation-play-state: paused !important; }',
+  });
   await page.getByRole("button", { name: "Move left", exact: true }).click();
   const firstLayer = await page.locator(".merge-motion").elementHandle();
   await page.keyboard.press("ArrowDown");
   await page.clock.runFor(220);
-  expect(await firstLayer!.evaluate(node => node.isConnected)).toBe(false);
+  expect(await firstLayer!.evaluate((node) => node.isConnected)).toBe(false);
   await page.clock.runFor(220);
   await expect(page.getByTestId("score")).toHaveText("4");
   await expect(
@@ -377,6 +387,11 @@ test("2048 settles an in-flight move when paused or reduced motion is enabled", 
     Math.random = () => 0;
   });
   await page.goto("/originals/merge-2048/");
+  // Hold CSS timelines while virtual time drives game timers on slower runners.
+  await page.addStyleTag({
+    content:
+      '.merge-moving, .merge-tile[data-merged="true"], .merge-tile[data-merged="true"] > span { animation-play-state: paused !important; }',
+  });
   await page.getByRole("button", { name: "Move left", exact: true }).click();
   await page.keyboard.press("ArrowDown");
   await page.getByRole("button", { name: "Pause game", exact: true }).click();

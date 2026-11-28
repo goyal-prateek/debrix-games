@@ -52,8 +52,15 @@ test("snake interpolates movement, celebrates fruit and freezes transitions whil
   await page.clock.install();
   await page.goto("/originals/pocket-snake/");
   await page.getByRole("button", { name: "Start game", exact: true }).click();
-  await page.clock.runFor(180);
   const head = page.locator(".snake-head");
+  expect(
+    await head.evaluate((el) => getComputedStyle(el).transitionDuration),
+  ).toBe("0.16s");
+  // Keep the transition observable under slow CI without changing game timers.
+  await page.addStyleTag({
+    content: ".snake-segment { transition-duration: 2s !important; }",
+  });
+  await page.clock.runFor(180);
   expect(
     await head.evaluate((el) => getComputedStyle(el).transitionProperty),
   ).toContain("transform");
@@ -62,9 +69,9 @@ test("snake interpolates movement, celebrates fruit and freezes transitions whil
     animation.pause();
     animation.currentTime = 0;
     const start = el.getBoundingClientRect().x;
-    animation.currentTime = 80;
+    animation.currentTime = 1000;
     const middle = el.getBoundingClientRect().x;
-    animation.currentTime = 160;
+    animation.currentTime = 2000;
     return { start, middle, end: el.getBoundingClientRect().x };
   });
   expect(movement.middle).toBeGreaterThan(movement.start);
@@ -77,9 +84,6 @@ test("snake interpolates movement, celebrates fruit and freezes transitions whil
       .locator(".snake-bite span")
       .evaluate((el) => getComputedStyle(el).animationName),
   ).toBe("snake-bite");
-  await page.addStyleTag({
-    content: ".snake-segment { transition-duration: 2s !important; }",
-  });
   await page.clock.runFor(180);
   await page.getByRole("button", { name: "Pause game", exact: true }).click();
   const position = await head.boundingBox();
@@ -254,9 +258,14 @@ test("a taller stack keeps the moving block visible inside the mobile player", a
     "true",
   );
   await page.setViewportSize({ width: 844, height: 390 });
-  await expect.poll(async () => {
-    const bounds = (await scene.boundingBox())!;
-    const block = (await inner.locator('.moving-block').boundingBox())!;
-    return block.y >= bounds.y - 1 && block.y + block.height <= bounds.y + bounds.height;
-  }).toBe(true);
+  await expect
+    .poll(async () => {
+      const bounds = (await scene.boundingBox())!;
+      const block = (await inner.locator(".moving-block").boundingBox())!;
+      return (
+        block.y >= bounds.y - 1 &&
+        block.y + block.height <= bounds.y + bounds.height
+      );
+    })
+    .toBe(true);
 });
