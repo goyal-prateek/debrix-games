@@ -342,7 +342,46 @@
 }
 .moving-block {
   background: #ebac72;
-  will-change: left;
+  will-change: transform;
+}
+.stack-landed {
+  animation: stack-land 160ms ease-out;
+}
+.stack-offcut {
+  animation: stack-fall 280ms ease-in forwards;
+  pointer-events: none;
+}
+.stack-blocks[data-camera] {
+  animation: stack-camera 160ms ease-out;
+}
+@keyframes stack-land {
+  0% {
+    transform: translateY(-20px);
+  }
+  75% {
+    transform: translateY(2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes stack-fall {
+  from {
+    transform: translateY(-20px) rotate(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(140px) rotate(12deg);
+    opacity: 0;
+  }
+}
+@keyframes stack-camera {
+  from {
+    transform: translateY(-24px);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 .stack-caption {
   position: absolute;
@@ -381,6 +420,49 @@
   border: 1px solid #e4e8dd;
   border-radius: 4px;
 }
+.snake-segment {
+  left: 0;
+  top: 0;
+}
+.snake-board[data-active] .snake-segment {
+  transition: transform 160ms linear;
+  will-change: transform;
+}
+.snake-bite {
+  left: 0;
+  top: 0;
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+}
+.snake-bite > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--game-orange);
+  border-radius: 50%;
+  animation: snake-bite 220ms ease-out forwards;
+}
+@keyframes snake-bite {
+  from {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@keyframes fruit-appear {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
 .snake-head {
   background: #223226;
 }
@@ -395,6 +477,7 @@
   border-radius: 50%;
 }
 .snake-food {
+  animation: fruit-appear 160ms ease-out;
   background: #bd351a;
   border: 4px solid #e4e8dd;
   border-radius: 50%;
@@ -410,15 +493,47 @@
 }
 .garden-card {
   aspect-ratio: 1;
-  border: 1px solid #aab5a0;
-  background: #d9e0d0;
-  border-radius: 9px;
-  color: #41533c;
-  padding: 8px;
+  border: 0;
+  background: transparent;
+  padding: 0;
   cursor: pointer;
   min-width: 44px;
   min-height: 44px;
-  transition: background 150ms ease-out;
+  perspective: 600px;
+  border-radius: 9px;
+}
+.garden-card-turner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+}
+.garden-card.card-open .garden-card-turner {
+  transform: rotateY(180deg);
+}
+.garden-card-back,
+.garden-card-front {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border: 1px solid #aab5a0;
+  border-radius: 9px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.garden-card-back {
+  background: #d9e0d0;
+  color: #41533c;
+}
+.garden-card-front {
+  background: #fffaf2;
+  color: #364b37;
+  transform: rotateY(180deg);
+  transition: background-color 180ms ease-out;
 }
 .garden-card svg {
   width: 100%;
@@ -426,13 +541,20 @@
   max-height: 72px;
   display: block;
 }
-.garden-card.card-open {
-  background: #fffaf2;
-  color: #364b37;
-}
-.garden-card.card-matched {
+.garden-card.card-matched .garden-card-front {
   background: #eeeadd;
-  opacity: 0.85;
+}
+.garden-card.card-matched .botanical {
+  animation: garden-match 180ms ease-out 180ms both;
+}
+@keyframes garden-match {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
 }
 .garden-card:disabled {
   cursor: default;
@@ -511,4 +633,24 @@
 }
 .original-game[data-embedded] .pairs-board {
   width: min(100%, max(180px, calc((100dvh - 180px) * 0.75)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-landed,
+  .stack-offcut,
+  .stack-blocks[data-camera],
+  .snake-food,
+  .snake-bite > span,
+  .garden-card.card-matched .botanical {
+    animation: none;
+  }
+  .stack-offcut,
+  .snake-bite {
+    display: none;
+  }
+  .snake-board[data-active] .snake-segment,
+  .garden-card-turner,
+  .garden-card-front {
+    transition: none;
+  }
 }

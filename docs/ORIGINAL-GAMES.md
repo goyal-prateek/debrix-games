@@ -40,3 +40,13 @@ Merge 2048 uses four equal rows and columns, including empty cells and long numb
 2048 move results retain each source tile and its destination. An aria-hidden overlay moves the original tiles with 120ms CSS transforms over the fixed grid. Animation completion commits the merged board and spawns the next tile, then the destination transitions from its source colour to its new colour over 180ms while the number pops. A guarded fallback settles a move if an animation event is unavailable. No per-frame React updates or animation dependency is used.
 
 During a slide, the latest direction is buffered for the next move. Undo and restart cancel pending movement, pause settles the current move and drops queued input, and reduced motion bypasses the slide and colour effect. Tests sample intermediate positions and colours in Chromium and WebKit, exercise rapid directions, and confirm cancellation and reduced-motion behaviour.
+
+## Motion for Stack, Snake and Garden
+
+Perfect Stack moves its active block with a compositor transform, settles newly placed blocks, lets trimmed overhang fall away, and eases its tower camera. The number of visible levels adapts to the actual scene height through ResizeObserver; a 12-block mobile run and rotation check prevent the active block from disappearing above a short player. Overhang coordinates come from the tested placement result.
+
+Pocket Snake interpolates each segment with a 160ms transform transition between its existing 180ms logical ticks. Fruit appears with a short scale effect and collection leaves a brief ring. Turning and collision rules remain immediate at their normal tick boundaries.
+
+Pair Garden has separate back/front faces with a 180ms flip and a small delayed match pulse. Buttons retain fixed hit areas and accessible labels; both visual faces are hidden from assistive technology. Functional state updates reject excess reveals; fresh deals remount card faces so a restart cannot briefly expose the new deck.
+
+A shared animation-pause hook freezes active CSS transitions and keyframes at their current time and resumes only those effects. Finished effects are not replayed. Reduced motion removes decorative effects and keeps essential Stack movement. Browser checks cover actual intermediate Snake positions and Garden rotations, pause/resume, restart, fixed scenes and mobile controls. No animation dependency was added.

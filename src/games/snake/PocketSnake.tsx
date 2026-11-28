@@ -1,10 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { DirectionButtons, GameShell, usePause } from "../shared/GameShell";
-import { canTurn, startSnake, stepSnake, type Direction } from "./rules";
+import { useAnimationPause } from "../shared/useAnimationPause";
+import {
+  canTurn,
+  startSnake,
+  stepSnake,
+  type Direction,
+  type Cell,
+} from "./rules";
 export default function PocketSnake() {
   const [state, setState] = useState(startSnake);
   const [started, setStarted] = useState(false);
   const [paused, setPaused] = usePause();
+  const scene = useAnimationPause(paused);
+  const [bite, setBite] = useState<Cell | null>(null);
   const queued = useRef<Direction | null>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
   function turn(direction: Direction) {
@@ -24,7 +33,9 @@ export default function PocketSnake() {
     const timer = setTimeout(() => {
       const direction = queued.current || state.direction;
       queued.current = null;
-      setState(stepSnake(state, direction));
+      const next = stepSnake(state, direction);
+      if (next.score > state.score) setBite(next.body[0]);
+      setState(next);
     }, 180);
     return () => clearTimeout(timer);
   }, [state, started, paused]);
@@ -47,6 +58,7 @@ export default function PocketSnake() {
   function reset() {
     setState(startSnake());
     setStarted(false);
+    setBite(null);
     queued.current = null;
   }
   return (
@@ -64,6 +76,8 @@ export default function PocketSnake() {
     >
       <div
         className="snake-board"
+        ref={scene}
+        data-active={(started && !state.over && !state.won) || undefined}
         data-testid="snake-board"
         role="img"
         aria-label={`Snake at column ${state.body[0].x + 1}, row ${state.body[0].y + 1}. ${state.score} fruit collected.`}
@@ -92,16 +106,28 @@ export default function PocketSnake() {
         {state.body.map((p, i) => (
           <span
             key={i}
-            className={`snake-cell ${i === 0 ? "snake-head" : ""}`}
+            className={`snake-cell snake-segment ${i === 0 ? "snake-head" : ""}`}
             style={{
-              left: `${(p.x / 12) * 100}%`,
-              top: `${(p.y / 12) * 100}%`,
+              transform: `translate(${p.x * 100}%, ${p.y * 100}%)`,
             }}
           />
         ))}
+        {bite && (
+          <span
+            key={`bite-${state.score}`}
+            className="snake-cell snake-bite"
+            aria-hidden="true"
+            style={{
+              transform: `translate(${bite.x * 100}%, ${bite.y * 100}%)`,
+            }}
+          >
+            <span />
+          </span>
+        )}
         {state.food && (
           <span
             className="snake-cell snake-food"
+            key={`fruit-${state.score}`}
             style={{
               left: `${(state.food.x / 12) * 100}%`,
               top: `${(state.food.y / 12) * 100}%`,

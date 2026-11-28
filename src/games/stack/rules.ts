@@ -8,7 +8,14 @@ export function placeBlock(previous: Block, incomingX: number) {
         0,
         Math.min(previous.x + previous.width, incomingX + previous.width) - x,
       );
-  return { x, width, perfect, missed: width <= 0 };
+  const offcut =
+    width > 0 && width < previous.width
+      ? {
+          x: incomingX < x ? incomingX : x + width,
+          width: previous.width - width,
+        }
+      : null;
+  return { x, width, perfect, missed: width <= 0, offcut };
 }
 export function advance(
   x: number,

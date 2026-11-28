@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { GameShell, usePause } from "../shared/GameShell";
+import { useAnimationPause } from "../shared/useAnimationPause";
 import { advance, placeBlock, type Block } from "./rules";
 export default function PerfectStack() {
   const [blocks, setBlocks] = useState<Block[]>([{ x: 60, width: 200 }]);
@@ -7,6 +8,22 @@ export default function PerfectStack() {
   const [over, setOver] = useState(false);
   const [feedback, setFeedback] = useState("Find your rhythm.");
   const [paused, setPaused] = usePause();
+  const scene = useAnimationPause(paused);
+  const [offcut, setOffcut] = useState<(Block & { level: number }) | null>(
+    null,
+  );
+  const [visibleLevels, setVisibleLevels] = useState(3);
+  useEffect(() => {
+    const element = scene.current;
+    if (!element) return;
+    const resize = new ResizeObserver(() =>
+      setVisibleLevels(
+        Math.max(3, Math.min(9, Math.floor((element.clientHeight - 108) / 24))),
+      ),
+    );
+    resize.observe(element);
+    return () => resize.disconnect();
+  }, [scene]);
   const moving = useRef<HTMLDivElement>(null);
   const x = useRef(0);
   const direction = useRef(1);
@@ -28,7 +45,7 @@ export default function PerfectStack() {
       x.current = next.x;
       direction.current = next.direction;
       if (moving.current)
-        moving.current.style.left = `${(next.x / 320) * 100}%`;
+        moving.current.style.transform = `translateX(${(next.x / top.width) * 100}%)`;
       frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
@@ -46,6 +63,9 @@ export default function PerfectStack() {
       setFeedback("A little off the edge.");
       return;
     }
+    setOffcut(
+      result.offcut ? { ...result.offcut, level: blocks.length } : null,
+    );
     setBlocks([...blocks, { x: result.x, width: result.width }]);
     setFeedback(
       result.perfect
@@ -70,6 +90,7 @@ export default function PerfectStack() {
     setStarted(false);
     setOver(false);
     setFeedback("Find your rhythm.");
+    setOffcut(null);
     x.current = 0;
     direction.current = 1;
   }
@@ -88,16 +109,21 @@ export default function PerfectStack() {
     >
       <div
         className="stack-scene"
+        ref={scene}
         role="img"
         aria-label={`Tower with ${score} blocks stacked`}
         data-testid="stack-scene"
       >
         <div className="stack-horizon" />
-        <div className="stack-blocks">
-          {blocks.slice(-9).map((block, i, list) => (
+        <div
+          className="stack-blocks"
+          key={blocks.length}
+          data-camera={blocks.length > visibleLevels || undefined}
+        >
+          {blocks.slice(-visibleLevels).map((block, i, list) => (
             <div
               key={`${blocks.length - list.length + i}`}
-              className="stack-block"
+              className={`stack-block ${score > 0 && i === list.length - 1 ? "stack-landed" : ""}`}
               style={{
                 left: `${(block.x / 320) * 100}%`,
                 width: `${(block.width / 320) * 100}%`,
@@ -106,14 +132,27 @@ export default function PerfectStack() {
               }}
             />
           ))}
+          {offcut && (
+            <div
+              key={`cut-${offcut.level}`}
+              className="stack-block stack-offcut"
+              aria-hidden="true"
+              style={{
+                left: `${(offcut.x / 320) * 100}%`,
+                width: `${(offcut.width / 320) * 100}%`,
+                bottom: `${Math.min(offcut.level, visibleLevels - 1) * 24}px`,
+              }}
+            />
+          )}
           {!over && (
             <div
               ref={moving}
               className="stack-block moving-block"
               style={{
-                left: `${(x.current / 320) * 100}%`,
+                left: 0,
+                transform: `translateX(${(x.current / top.width) * 100}%)`,
                 width: `${(top.width / 320) * 100}%`,
-                bottom: `${Math.min(blocks.length, 9) * 24 + 20}px`,
+                bottom: `${Math.min(blocks.length, visibleLevels) * 24 + 20}px`,
               }}
             />
           )}

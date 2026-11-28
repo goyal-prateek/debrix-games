@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useAnimationPause } from "../shared/useAnimationPause";
 import { GameShell, usePause } from "../shared/GameShell";
 import {
   closeTurn,
@@ -75,7 +76,13 @@ function Botanical({ name }: { name: SymbolName }) {
 export default function PairGarden() {
   const [state, setState] = useState<PairsState | null>(null);
   const [paused, setPaused] = usePause();
+  const scene = useAnimationPause(paused);
+  const [deal, setDeal] = useState(0);
   const complete = state?.matched.length === 12;
+  function reset() {
+    setState(newPairs());
+    setDeal((previous) => previous + 1);
+  }
   useEffect(() => {
     setState(newPairs());
   }, []);
@@ -100,16 +107,16 @@ export default function PairGarden() {
       secondaryLabel="Turns"
       paused={paused}
       onPause={setPaused}
-      onReset={() => setState(newPairs())}
+      onReset={reset}
       hint={`${state.moves} ${state.moves === 1 ? "turn" : "turns"} · Find six matching pairs. Take your time.`}
     >
-      <div className="pairs-board" data-testid="pairs-board">
+      <div className="pairs-board" data-testid="pairs-board" ref={scene}>
         {state.deck.map((name, i) => {
           const matched = state.matched.includes(i),
             open = state.open.includes(i) || matched;
           return (
             <button
-              key={i}
+              key={`${deal}-${i}`}
               className={`garden-card ${open ? "card-open" : ""} ${matched ? "card-matched" : ""}`}
               aria-label={
                 open
@@ -123,20 +130,27 @@ export default function PairGarden() {
                 state.open.includes(i) ||
                 state.open.length === 2
               }
-              onClick={() => setState(flipCard(state, i))}
+              onClick={() =>
+                setState((previous) =>
+                  previous ? flipCard(previous, i) : previous,
+                )
+              }
             >
-              {open ? (
-                <Botanical name={name} />
-              ) : (
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-                  <path
-                    d="M32 47V29M32 34C16 34 16 20 18 16C30 16 34 24 32 34ZM32 29C34 18 42 15 49 17C48 27 40 31 32 29Z"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  />
-                </svg>
-              )}
+              <span className="garden-card-turner" aria-hidden="true">
+                <span className="garden-card-back">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path
+                      d="M32 47V29M32 34C16 34 16 20 18 16C30 16 34 24 32 34ZM32 29C34 18 42 15 49 17C48 27 40 31 32 29Z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                </span>
+                <span className="garden-card-front">
+                  <Botanical name={name} />
+                </span>
+              </span>
             </button>
           );
         })}
@@ -145,10 +159,7 @@ export default function PairGarden() {
         <div className="original-overlay">
           <h2>A garden in good company.</h2>
           <p>All six pairs in {state.moves} turns.</p>
-          <button
-            className="original-button primary"
-            onClick={() => setState(newPairs())}
-          >
+          <button className="original-button primary" onClick={reset}>
             Play again
           </button>
         </div>
