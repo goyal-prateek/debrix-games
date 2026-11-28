@@ -168,3 +168,19 @@ test("pair garden resolves mismatches, finishes a full game and refreshes withou
     .analyze();
   expect(results.violations).toEqual([]);
 });
+
+test("game controls stay inactive before JavaScript attaches", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/originals/perfect-stack/");
+  await expect(
+    page.getByRole("button", { name: "Start stacking", exact: true }),
+  ).toBeDisabled();
+  await page.goto("/originals/pocket-snake/");
+  await expect(
+    page.getByRole("button", { name: "Start game", exact: true }),
+  ).toBeDisabled();
+  await context.close();
+});

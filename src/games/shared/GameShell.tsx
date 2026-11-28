@@ -40,105 +40,124 @@ export function GameShell({
   tools?: ReactNode;
   hint: string;
 }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    setReady(true);
+  }, []);
   const confirm = useRef<HTMLDialogElement>(null);
+  const pausedBeforeParentDialog = useRef<boolean | null>(null);
   useEffect(() => {
     const restart = (event: MessageEvent) => {
       if (
-        event.origin === window.location.origin &&
-        event.source === window.parent &&
-        event.data === "debrix:new-game"
-      ) {
+        event.origin !== window.location.origin ||
+        event.source !== window.parent
+      )
+        return;
+      if (event.data === "debrix:new-game") {
+        pausedBeforeParentDialog.current = null;
         onReset();
         onPause(false);
+      } else if (event.data === "debrix:confirm-restart") {
+        pausedBeforeParentDialog.current = paused;
+        onPause(true);
+      } else if (
+        event.data === "debrix:cancel-restart" &&
+        pausedBeforeParentDialog.current !== null
+      ) {
+        onPause(pausedBeforeParentDialog.current);
+        pausedBeforeParentDialog.current = null;
       }
     };
     window.addEventListener("message", restart);
     return () => window.removeEventListener("message", restart);
-  }, [onReset, onPause]);
+  }, [onReset, onPause, paused]);
   return (
     <main className="original-game">
-      <header className="original-heading">
-        <p className="original-label">DEBRIX ORIGINALS / {number}</p>
-        <h1>{title}</h1>
-        <p>{subtitle}</p>
-      </header>
-      <div className="original-scores">
-        <div>
-          <span>{scoreLabel}</span>
-          <strong data-testid="score">{score.toLocaleString()}</strong>
-        </div>
-        <div>
-          <span>{secondaryLabel}</span>
-          <strong>{secondaryValue.toLocaleString()}</strong>
-        </div>
-        <button
-          className="original-icon-button"
-          onClick={() => onPause(!paused)}
-          aria-label={paused ? "Resume game" : "Pause game"}
-        >
-          {paused ? "▶" : "Ⅱ"}
-        </button>
-      </div>
-      <div className="original-scene">
-        {children}
-        {paused && (
-          <div className="original-overlay">
-            <h2>Take your time.</h2>
-            <p>Your game is paused.</p>
-            <button
-              className="original-button primary"
-              onClick={() => onPause(false)}
-            >
-              Resume game
-            </button>
+      <fieldset className="original-controls" disabled={!ready}>
+        <legend className="sr-only">{title} controls</legend>
+        <header className="original-heading">
+          <p className="original-label">DEBRIX ORIGINALS / {number}</p>
+          <h1>{title}</h1>
+          <p>{subtitle}</p>
+        </header>
+        <div className="original-scores">
+          <div>
+            <span>{scoreLabel}</span>
+            <strong data-testid="score">{score.toLocaleString()}</strong>
           </div>
-        )}
-      </div>
-      <p className="original-hint">{hint}</p>
-      <div className="original-actions">
-        {tools}
-        <button
-          className="original-button"
-          onClick={() => {
-            onPause(true);
-            confirm.current?.showModal();
-          }}
-        >
-          New game
-        </button>
-      </div>
-      <dialog
-        ref={confirm}
-        className="original-dialog"
-        onCancel={() => onPause(false)}
-      >
-        <h2>Start a fresh game?</h2>
-        <p>
-          Your current run will be replaced. Nothing is saved after you leave.
-        </p>
+          <div>
+            <span>{secondaryLabel}</span>
+            <strong>{secondaryValue.toLocaleString()}</strong>
+          </div>
+          <button
+            className="original-icon-button"
+            onClick={() => onPause(!paused)}
+            aria-label={paused ? "Resume game" : "Pause game"}
+          >
+            {paused ? "▶" : "Ⅱ"}
+          </button>
+        </div>
+        <div className="original-scene">
+          {children}
+          {paused && (
+            <div className="original-overlay">
+              <h2>Take your time.</h2>
+              <p>Your game is paused.</p>
+              <button
+                className="original-button primary"
+                onClick={() => onPause(false)}
+              >
+                Resume game
+              </button>
+            </div>
+          )}
+        </div>
+        <p className="original-hint">{hint}</p>
         <div className="original-actions">
+          {tools}
           <button
             className="original-button"
-            autoFocus
             onClick={() => {
-              confirm.current?.close();
-              onPause(false);
+              onPause(true);
+              confirm.current?.showModal();
             }}
           >
-            Keep playing
-          </button>
-          <button
-            className="original-button primary"
-            onClick={() => {
-              confirm.current?.close();
-              onReset();
-              onPause(false);
-            }}
-          >
-            Start new game
+            New game
           </button>
         </div>
-      </dialog>
+        <dialog
+          ref={confirm}
+          className="original-dialog"
+          onCancel={() => onPause(false)}
+        >
+          <h2>Start a fresh game?</h2>
+          <p>
+            Your current run will be replaced. Nothing is saved after you leave.
+          </p>
+          <div className="original-actions">
+            <button
+              className="original-button"
+              autoFocus
+              onClick={() => {
+                confirm.current?.close();
+                onPause(false);
+              }}
+            >
+              Keep playing
+            </button>
+            <button
+              className="original-button primary"
+              onClick={() => {
+                confirm.current?.close();
+                onReset();
+                onPause(false);
+              }}
+            >
+              Start new game
+            </button>
+          </div>
+        </dialog>
+      </fieldset>
     </main>
   );
 }

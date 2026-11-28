@@ -71,7 +71,9 @@ test('player is click-to-load, preserves frame on expand, confirms restart and s
   await page.getByRole('button', { name: 'Close expanded view' }).click();
   await page.getByRole('button', { name: 'Restart', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(inner.getByRole('button', {name:'Move left',exact:true})).toBeDisabled();
   await page.getByRole('button', { name: 'Keep playing' }).click();
+  await expect(inner.getByRole('button', {name:'Move left',exact:true})).toBeEnabled();
   expect(requests).toBe(1);
   await page.getByRole('button', { name: 'Restart', exact: true }).click();
   await page.getByRole('button', { name: 'Restart game', exact: true }).click();

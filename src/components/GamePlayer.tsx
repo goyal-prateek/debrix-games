@@ -33,7 +33,7 @@ export default function GamePlayer({ game }: { game: Game }) {
     document.body.style.overflow = 'hidden';
     expandButton.current?.focus();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setExpanded(false);
+      if (event.key === 'Escape' && !restartDialog.current?.open) setExpanded(false);
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -49,6 +49,16 @@ export default function GamePlayer({ game }: { game: Game }) {
     setSlow(false);
     setMessage('');
     setAttempt(value => value + 1);
+  }
+
+  function requestRestart() {
+    if (game.provider === 'original') iframe.current?.contentWindow?.postMessage('debrix:confirm-restart', window.location.origin);
+    restartDialog.current?.showModal();
+  }
+
+  function cancelRestart() {
+    restartDialog.current?.close();
+    if (game.provider === 'original') iframe.current?.contentWindow?.postMessage('debrix:cancel-restart', window.location.origin);
   }
 
   function restart() {
@@ -88,7 +98,7 @@ export default function GamePlayer({ game }: { game: Game }) {
       </div>
       <div className="player-toolbar">
         <div className="toolbar-actions">
-          <button className="button" disabled={!src} onClick={() => restartDialog.current?.showModal()}><span aria-hidden="true">↻</span> Restart</button>
+          <button className="button" disabled={!src} onClick={requestRestart}><span aria-hidden="true">↻</span> Restart</button>
           <button className="button" disabled={!interactive} ref={expandButton} aria-pressed={expanded} onClick={() => setExpanded(value => !value)}><span aria-hidden="true">⛶</span> {expanded ? 'Close expanded view' : 'Expand'}</button>
           {fullscreenAvailable && <button className="button fullscreen-button" onClick={fullscreen}>Fullscreen</button>}
         </div>
@@ -97,8 +107,8 @@ export default function GamePlayer({ game }: { game: Game }) {
       <div className="player-status" aria-live="polite">
         {message || (src ? documentLoaded ? 'Game opened. Follow the game’s prompts to start.' : 'Opening game…' : 'Press Play when you’re ready.')}
       </div>
-      {src && <details className="player-help"><summary>Nothing happening?</summary><p>{slow ? 'Still waiting? ' : ''}Check the game’s prompts first. A slow connection, content blocker, or provider issue can prevent a game from starting. Try restarting, or pick another game.</p><div><button className="button" onClick={() => restartDialog.current?.showModal()}>Try again</button><a className="text-link" href={src} target="_blank" rel="noopener noreferrer">Open game in a new tab</a></div></details>}
-      <dialog className="restart-dialog" ref={restartDialog} aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>Restarting reloads the game. Unsaved progress in this session may be lost.</p><div><button className="button" autoFocus onClick={() => restartDialog.current?.close()}>Keep playing</button><button className="button button-primary" onClick={restart}>Restart game</button></div></dialog>
+      {src && <details className="player-help"><summary>Nothing happening?</summary><p>{slow ? 'Still waiting? ' : ''}Check the game’s prompts first. A slow connection, content blocker, or provider issue can prevent a game from starting. Try restarting, or pick another game.</p><div><button className="button" onClick={requestRestart}>Try again</button><a className="text-link" href={src} target="_blank" rel="noopener noreferrer">Open game in a new tab</a></div></details>}
+      <dialog className="restart-dialog" ref={restartDialog} onCancel={cancelRestart} aria-labelledby="restart-title"><h2 id="restart-title">Start over?</h2><p>Restarting reloads the game. Unsaved progress in this session may be lost.</p><div><button className="button" autoFocus onClick={cancelRestart}>Keep playing</button><button className="button button-primary" onClick={restart}>Restart game</button></div></dialog>
       <noscript><p>This game needs JavaScript. Enable it in your browser to play.</p></noscript>
     </section>
   );
