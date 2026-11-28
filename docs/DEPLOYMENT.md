@@ -40,3 +40,11 @@ Infrastructure updates use CloudFormation, not manual edits. Use the `personal` 
 ## Launch verification
 
 Verify HTTPS, canonical URLs, sitemap, directory routes, 404 responses, security headers, and a player session on the deployed origin. Provider ads and consent remain inside GameDistribution. Publisher/domain configuration and physical iPhone/Android checks remain part of the traffic-launch checklist in README.
+
+## Observed production verification (2026-11-28)
+
+The first GitHub Actions deployment succeeded, including quality gates and CDN route checks. Public HTTPS, HTTP redirect, canonical origin, sitemap, category/game routes, and genuine missing-page 404 were verified. Anonymous direct S3 access returns 403. The CloudFormation stack reached UPDATE_COMPLETE.
+
+Live player testing exposed a provider redirect to `html5.api.gamedistribution.com`; both the CloudFront policy and static-host headers now allow that exact provider host alongside `html5.gamedistribution.com`.
+
+**Traffic launch blocker:** Stack Ball and Hexa Honey Sort on the actual production origin render GameDistribution's blocked page with `domain=games.debrix.io&unregistered=true`. Register/approve the domain in the publisher account before promoting the site, then repeat live mobile gameplay checks. Local gameplay evidence and stubbed lifecycle tests do not establish production publisher authorization.
