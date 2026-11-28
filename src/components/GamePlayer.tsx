@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Game } from '../data/games';
 import { buildGameUrl } from '../lib/providers/gamedistribution';
 import { buildFamobiUrl } from '../lib/providers/famobi';
+import { buildOriginalUrl } from '../lib/providers/original';
 import './GamePlayer.css';
 
 export default function GamePlayer({ game }: { game: Game }) {
@@ -43,7 +44,7 @@ export default function GamePlayer({ game }: { game: Game }) {
   }, [expanded]);
 
   function start() {
-    setSrc(game.provider === 'famobi' ? buildFamobiUrl(game.providerGameId) : buildGameUrl(game.providerGameId, window.location.href));
+    setSrc(game.provider === 'original' ? buildOriginalUrl(game.providerGameId, window.location.origin) : game.provider === 'famobi' ? buildFamobiUrl(game.providerGameId) : buildGameUrl(game.providerGameId, window.location.href));
     setDocumentLoaded(false);
     setSlow(false);
     setMessage('');
@@ -52,7 +53,10 @@ export default function GamePlayer({ game }: { game: Game }) {
 
   function restart() {
     restartDialog.current?.close();
-    start();
+    if (game.provider === 'original' && iframe.current?.contentWindow) {
+      iframe.current.contentWindow.postMessage('debrix:new-game', window.location.origin);
+      setMessage('A fresh game is ready.');
+    } else start();
   }
 
   async function fullscreen() {
@@ -77,7 +81,7 @@ export default function GamePlayer({ game }: { game: Game }) {
             <img src={`/images/games/${game.slug}.webp`} width="512" height="384" alt="" />
             <div className="poster-content"><span className="poster-kicker">YOUR BREAK STARTS HERE</span><h2>{game.title}</h2>
               <button className="button button-primary play-button" disabled={!interactive} onClick={start}><span aria-hidden="true">▶</span> Play now</button>
-              <p>Free to play · No download<br />Game may include ads.</p>
+              <p>Free to play · No download<br />{game.provider === 'original' ? 'Made by Debrix Games · No ads' : 'Game may include ads.'}</p>
             </div>
           </div>
         )}

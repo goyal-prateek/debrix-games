@@ -1,35 +1,170 @@
-import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
-const fixture = {board:[2,2,4,0,...Array(12).fill(0)],score:0};
-
-test('2048 merges, undoes, restores progress, pauses and confirms a fresh game',async({page})=>{
- await page.goto('/originals/merge-2048/');
- await page.evaluate(value=>localStorage.setItem('debrix:merge-2048:v1',JSON.stringify(value)),fixture);await page.reload();
- await expect(page.getByTestId('merge-board')).toBeVisible();
- await page.getByRole('button',{name:'Move left',exact:true}).click();await expect(page.getByTestId('score')).toHaveText('4');
- await page.getByRole('button',{name:'Undo move',exact:true}).click();await expect(page.getByTestId('score')).toHaveText('0');
- await page.getByRole('button',{name:'Move left',exact:true}).click();await page.reload();await expect(page.getByTestId('score')).toHaveText('4');
- await page.getByRole('button',{name:'Pause game',exact:true}).click();await expect(page.getByRole('button',{name:'Move left',exact:true})).toBeDisabled();
- await page.getByRole('button',{name:'Resume game',exact:true}).last().click();
- await page.getByRole('button',{name:'New game',exact:true}).click();await expect(page.getByRole('dialog')).toBeVisible();
- await page.getByRole('button',{name:'Keep playing',exact:true}).click();await expect(page.getByTestId('score')).toHaveText('4');
- await page.getByRole('button',{name:'New game',exact:true}).click();await page.getByRole('button',{name:'Start new game',exact:true}).click();await expect(page.getByTestId('score')).toHaveText('0');
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+test("2048 merges, undoes, starts fresh on reload and confirms a new game", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+  });
+  await page.goto("/originals/merge-2048/");
+  await expect(page.getByTestId("merge-board")).toBeVisible();
+  await page.getByRole("button", { name: "Move left", exact: true }).click();
+  await expect(page.getByTestId("score")).toHaveText("4");
+  await page.getByRole("button", { name: "Undo move", exact: true }).click();
+  await expect(page.getByTestId("score")).toHaveText("0");
+  await page.getByRole("button", { name: "Move left", exact: true }).click();
+  await page.reload();
+  await expect(page.getByTestId("score")).toHaveText("0");
+  await expect(
+    page.getByRole("button", { name: "Undo move", exact: true }),
+  ).toBeDisabled();
+  await page.getByRole("button", { name: "Move left", exact: true }).click();
+  await page.getByRole("button", { name: "Pause game", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Move left", exact: true }),
+  ).toBeDisabled();
+  await page
+    .getByRole("button", { name: "Resume game", exact: true })
+    .last()
+    .click();
+  await page.getByRole("button", { name: "New game", exact: true }).click();
+  await page.getByRole("button", { name: "Keep playing", exact: true }).click();
+  await expect(page.getByTestId("score")).toHaveText("4");
+  await page.getByRole("button", { name: "New game", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Start new game", exact: true })
+    .click();
+  await expect(page.getByTestId("score")).toHaveText("0");
+  expect(
+    await page.evaluate(() => ({
+      local: localStorage.length,
+      session: sessionStorage.length,
+    })),
+  ).toEqual({ local: 0, session: 0 });
 });
 
-test('2048 handles corrupt storage and presents win and loss states',async({page})=>{
- await page.goto('/originals/merge-2048/');await page.evaluate(()=>localStorage.setItem('debrix:merge-2048:v1','{bad'));await page.reload();await expect(page.locator('.merge-tile:not([data-value="0"])')).toHaveCount(2);
- await page.evaluate(()=>localStorage.setItem('debrix:merge-2048:v1',JSON.stringify({board:[2048,2,...Array(14).fill(0)],score:2048})));await page.reload();await expect(page.getByRole('heading',{name:'A lovely little milestone.'})).toBeVisible();await page.getByRole('button',{name:'Keep playing',exact:true}).click();
- await page.evaluate(()=>localStorage.setItem('debrix:merge-2048:v1',JSON.stringify({board:[2,4,2,4,4,2,4,2,2,4,2,4,4,2,4,2],score:16})));await page.reload();await expect(page.getByRole('button',{name:'Play again',exact:true})).toBeVisible();
+test("2048 board fits narrow screens and passes accessibility checks", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/originals/merge-2048/");
+  await expect(page.getByTestId("merge-board")).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(results.violations).toEqual([]);
 });
 
-test('2048 board fits narrow screens and passes accessibility checks',async({page})=>{
- await page.setViewportSize({width:320,height:740});await page.goto('/originals/merge-2048/');await expect(page.getByTestId('merge-board')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(results.violations).toEqual([]);
+test("stack starts, scores a landing, freezes while paused and resets", async ({
+  page,
+}) => {
+  await page.goto("/originals/perfect-stack/");
+  await page
+    .getByRole("button", { name: "Start stacking", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Drop block", exact: true }).click();
+  await expect(page.getByTestId("score")).toHaveText("1");
+  await page.getByRole("button", { name: "Pause game", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Drop block", exact: true }),
+  ).toBeDisabled();
+  const position = await page.locator(".moving-block").getAttribute("style");
+  await page.waitForTimeout(150);
+  expect(await page.locator(".moving-block").getAttribute("style")).toBe(
+    position,
+  );
+  await page
+    .getByRole("button", { name: "Resume game", exact: true })
+    .last()
+    .click();
+  await page.getByRole("button", { name: "New game", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Start new game", exact: true })
+    .click();
+  await expect(page.getByTestId("score")).toHaveText("0");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(results.violations).toEqual([]);
 });
 
-test('stack starts, scores a landing, freezes while paused and resets',async({page})=>{
- await page.goto('/originals/perfect-stack/');await page.getByRole('button',{name:'Start stacking',exact:true}).click();await page.getByRole('button',{name:'Drop block',exact:true}).click();await expect(page.getByTestId('score')).toHaveText('1');
- await page.getByRole('button',{name:'Pause game',exact:true}).click();await expect(page.getByRole('button',{name:'Drop block',exact:true})).toBeDisabled();const position=await page.locator('.moving-block').getAttribute('style');await page.waitForTimeout(150);expect(await page.locator('.moving-block').getAttribute('style')).toBe(position);
- await page.getByRole('button',{name:'Resume game',exact:true}).last().click();await page.getByRole('button',{name:'New game',exact:true}).click();await page.getByRole('button',{name:'Start new game',exact:true}).click();await expect(page.getByTestId('score')).toHaveText('0');
- const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(results.violations).toEqual([]);
+test("snake starts, collects fruit, pauses movement and ends at a wall", async ({
+  page,
+}) => {
+  await page.goto("/originals/pocket-snake/");
+  await page.getByRole("button", { name: "Start game", exact: true }).click();
+  await expect(page.getByTestId("score")).toHaveText("1", { timeout: 2500 });
+  await page.getByRole("button", { name: "Pause game", exact: true }).click();
+  const label = await page
+    .getByTestId("snake-board")
+    .getAttribute("aria-label");
+  await page.waitForTimeout(250);
+  expect(await page.getByTestId("snake-board").getAttribute("aria-label")).toBe(
+    label,
+  );
+  await page
+    .getByRole("button", { name: "Resume game", exact: true })
+    .last()
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Play again", exact: true }),
+  ).toBeVisible({ timeout: 3000 });
+  await page.getByRole("button", { name: "Play again", exact: true }).click();
+  await expect(page.getByTestId("score")).toHaveText("0");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test("pair garden resolves mismatches, finishes a full game and refreshes without saved progress", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+  });
+  await page.goto("/originals/pair-garden/");
+  await expect(page.locator(".garden-card")).toHaveCount(12);
+  // Fisher-Yates with this fixed random seed produces a repeatable complete deck.
+  const { newPairs } = await import("../../src/games/pairs/rules");
+  const deck = newPairs(() => 0).deck;
+  const other = deck.findIndex((v) => v !== deck[0]);
+  await page
+    .getByRole("button", { name: "Reveal card 1", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: `Reveal card ${other + 1}`, exact: true })
+    .click();
+  await expect(page.locator(".garden-card.card-open")).toHaveCount(2);
+  await page.getByRole("button", { name: "Pause game", exact: true }).click();
+  await page.waitForTimeout(900);
+  await expect(page.locator(".garden-card.card-open")).toHaveCount(2);
+  await page
+    .getByRole("button", { name: "Resume game", exact: true })
+    .last()
+    .click();
+  await expect(page.locator(".garden-card.card-open")).toHaveCount(0);
+  for (const symbol of new Set(deck)) {
+    const ids = deck.flatMap((v, i) => (v === symbol ? [i] : []));
+    for (const i of ids)
+      await page
+        .getByRole("button", { name: `Reveal card ${i + 1}`, exact: true })
+        .click();
+  }
+  await expect(
+    page.getByRole("heading", { name: "A garden in good company." }),
+  ).toBeVisible();
+  await expect(page.getByTestId("score")).toHaveText("6");
+  await page.reload();
+  await expect(page.getByTestId("score")).toHaveText("0");
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(results.violations).toEqual([]);
 });

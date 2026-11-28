@@ -1,0 +1,24 @@
+{
+  "scope": "Live HTTPS origin. Chromium mobile native CDP touch swipe; WebKit mobile native directional-button taps. Not physical-device certification.",
+  "games": [
+    {
+      "slug": "merge-2048",
+      "providerGameId": "merge-2048",
+      "provider": "original",
+      "status": "passed",
+      "reviewedOn": "2026-11-29",
+      "origin": "https://games.debrix.io",
+      "source": "src/games/merge2048/rules.ts",
+      "chromium": {
+        "input": "Native CDP touch swipe",
+        "observation": "Merged seeded 2+2 tiles into 4 on the live origin; score reached 4. No page errors or third-party requests.",
+        "screenshot": "docs/qa/originals/merge-2048-chromium.png"
+      },
+      "webkit": {
+        "input": "Native mobile directional-button tap",
+        "observation": "Merged seeded 2+2 tiles into 4 on the live origin; score reached 4. No page errors or third-party requests.",
+        "screenshot": "docs/qa/originals/merge-2048-webkit.png"
+      }
+    }
+  ]
+}

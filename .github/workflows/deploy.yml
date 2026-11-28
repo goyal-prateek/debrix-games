@@ -101,7 +101,7 @@ jobs:
         run: |
           set -euo pipefail
           base_url="https://${CLOUDFRONT_DOMAIN}"
-          for path in / /games/ /category/puzzle/ /play/stack-ball/; do
+          for path in / /games/ /category/puzzle/ /play/merge-2048/; do
             curl --fail --silent --show-error --retry 3 --retry-delay 2 \
               --output /dev/null "${base_url}${path}"
           done

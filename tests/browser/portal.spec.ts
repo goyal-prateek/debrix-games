@@ -24,9 +24,9 @@ test('categories have matching cards and a card reaches its game', async ({ page
     await expect(page.locator('.category-links [aria-current]')).toHaveText(category.title);
   }
   await page.goto('/games/');
-  await page.locator('.game-card').filter({ hasText: 'Hexa Honey Sort' }).click();
-  await expect(page).toHaveURL(/\/play\/hexa-honey-sort\/$/);
-  await expect(page.locator('h1')).toHaveText('Hexa Honey Sort');
+  await page.locator('.game-card').filter({ hasText: 'Merge 2048' }).click();
+  await expect(page).toHaveURL(/\/play\/merge-2048\/$/);
+  await expect(page.locator('h1')).toHaveText('Merge 2048');
 });
 
 test('mobile menu, search, empty state and unknown routes work', async ({ page }) => {
@@ -35,7 +35,7 @@ test('mobile menu, search, empty state and unknown routes work', async ({ page }
   await page.locator('.mobile-menu summary').click();
   await page.locator('.mobile-menu').getByRole('link', { name: 'Puzzle', exact: true }).click();
   await expect(page).toHaveURL(/\/category\/puzzle\/$/);
-  await page.getByRole('searchbox').fill('HEXA honey');
+  await page.getByRole('searchbox').fill('MERGE 2048');
   await page.getByRole('searchbox').press('Enter');
   await expect(page.locator('#search-results .game-card:visible')).toHaveCount(1);
   await page.getByRole('searchbox').fill('no such game <script>');
@@ -49,20 +49,20 @@ test('mobile menu, search, empty state and unknown routes work', async ({ page }
 
 test('player is click-to-load, preserves frame on expand, confirms restart and stops', async ({ page }) => {
   let requests = 0;
-  // Stub only the external boundary; this test exercises our real player lifecycle.
-  await page.route('https://html5.gamedistribution.com/**', async route => {
-    requests++;
-    await route.fulfill({ contentType: 'text/html', body: '<html><body><button>Test game</button></body></html>' });
-  });
+  await page.addInitScript(() => { Math.random = () => 0; });
+  page.on('request', request => { if (new URL(request.url()).pathname === '/originals/merge-2048/') requests++; });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/play/hexa-honey-sort/');
+  await page.goto('/play/merge-2048/');
   await expect(page.getByRole('button', { name: 'Play now' })).toBeVisible();
   expect(requests).toBe(0);
   await page.getByRole('button', { name: 'Play now' }).click();
   await expect(page.locator('iframe')).toHaveCount(1);
   await expect.poll(() => requests).toBe(1);
   const src = await page.locator('iframe').getAttribute('src');
-  expect(new URL(src!).searchParams.get('gd_sdk_referrer_url')).toBe(page.url());
+  expect(new URL(src!).origin).toBe(new URL(page.url()).origin);
+  const inner = page.frameLocator('iframe');
+  await inner.getByRole('button', {name:'Move left',exact:true}).click();
+  await expect(inner.getByTestId('score')).toHaveText('4');
   const frame = await page.locator('iframe').elementHandle();
   await page.getByRole('button', { name: 'Expand', exact: true }).click();
   await expect(page.locator('.player-expanded')).toBeVisible();
@@ -75,15 +75,16 @@ test('player is click-to-load, preserves frame on expand, confirms restart and s
   expect(requests).toBe(1);
   await page.getByRole('button', { name: 'Restart', exact: true }).click();
   await page.getByRole('button', { name: 'Restart game', exact: true }).click();
-  await expect.poll(() => requests).toBe(2);
+  await expect(inner.getByTestId('score')).toHaveText('0');
+  expect(requests).toBe(1);
   await page.getByRole('button', { name: 'Stop game', exact: true }).click();
   await expect(page.locator('iframe')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Play now' })).toBeVisible();
 });
 
 test('unavailable games keep recovery controls reachable', async ({ page }) => {
-  await page.route('https://html5.gamedistribution.com/**', route => route.abort('failed'));
-  await page.goto('/play/hexa-honey-sort/');
+  await page.route('**/originals/merge-2048/', route => route.abort('failed'));
+  await page.goto('/play/merge-2048/');
   await page.getByRole('button', { name: 'Play now' }).click();
   await page.getByText('Nothing happening?', { exact: true }).click();
   await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
@@ -91,7 +92,7 @@ test('unavailable games keep recovery controls reachable', async ({ page }) => {
 });
 
 test('portal pages pass automated accessibility checks', async ({ page }) => {
-  for (const path of ['/', '/category/puzzle/', '/search/?q=xyz', '/play/hexa-honey-sort/']) {
+  for (const path of ['/', '/category/puzzle/', '/search/?q=xyz', '/play/merge-2048/']) {
     await page.goto(path);
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     expect(results.violations, path).toEqual([]);
