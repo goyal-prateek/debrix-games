@@ -1,0 +1,14 @@
+// Add a title only after its deployed HTTPS gameplay and mobile review pass.
+export const releasedOriginalIds = [
+  "merge-2048",
+  "perfect-stack",
+  "pocket-snake",
+  "pair-garden",
+];
+
+export const batchTwoIds = [
+  "arrow-garden",
+  "pocket-hoops",
+  "orbit-dodge",
+  "block-grove",
+];

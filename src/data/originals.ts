@@ -1,6 +1,28 @@
 import type { Game } from "./games";
 export const originalGames: Game[] = [
   {
+    slug: "arrow-garden",
+    title: "Arrow Garden",
+    categories: ["puzzle"],
+    developer: "Debrix Games",
+    provider: "original",
+    providerGameId: "arrow-garden",
+    orientation: "portrait",
+    width: 440,
+    height: 700,
+    summary: "A little room to leave.",
+    description:
+      "Tap arrow tips to clear a garden of tangled stems. An arrow leaves only when its straight path to the edge is clear. There is no timer or life penalty: find a safe order, use a free hint when you need one, and work through twenty gardens. Your progress lasts only for this run.",
+    controls: [
+      "Clear an arrow: tap its terracotta tip, or focus the tip and press Enter or Space.",
+      "Find a route: arrows can leave only when no other stem blocks the path ahead.",
+      "Get a hint: tap Show a hint to highlight an arrow with a clear exit.",
+      "Continue: clear every arrow, then tap Next garden.",
+      "Pause: tap the pause button. New game starts again at garden one.",
+    ],
+    tip: "Start at the edges and look along each tip's direction before tapping.",
+  },
+  {
     slug: "merge-2048",
     title: "Merge 2048",
     categories: ["puzzle"],

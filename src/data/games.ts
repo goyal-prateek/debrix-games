@@ -1,4 +1,5 @@
 import { originalGames } from './originals.ts';
+import { releasedOriginalIds } from './releases.ts';
 const categoryDefinitions = [
   { slug: 'puzzle', title: 'Puzzle', icon: 'grid', description: 'A little thinking goes a long way. Sort, merge, and match your way to a satisfying win.' },
   { slug: 'arcade', title: 'Arcade', icon: 'bolt', description: 'Simple to start. Hard to put down. Quick reactions and that one-more-go feeling.' },
@@ -23,7 +24,7 @@ export type Game = {
   tip: string;
 };
 
-export const games: Game[] = originalGames;
+export const games: Game[] = originalGames.filter(game => releasedOriginalIds.includes(game.slug));
 export const categories = categoryDefinitions.filter(category => games.some(game => game.categories.includes(category.slug)));
 
 export const gamesInCategory = (slug: CategorySlug) => games.filter(game => game.categories.includes(slug));

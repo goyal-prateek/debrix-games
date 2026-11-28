@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GamePlayer from '../../../components/GamePlayer';
+import { originalGames } from '../../../data/originals';
+import { batchTwoIds } from '../../../data/releases';
+export function getStaticPaths() { return originalGames.filter(game=>batchTwoIds.includes(game.slug)).map(game=>({params:{slug:game.slug},props:{game}})); }
+const { game } = Astro.props;
+---
+<BaseLayout title={`Original review: ${game.title}`} noindex>
+  <main id="main" style="max-width:1032px;margin:auto;padding:1rem"><h1>{game.title}</h1><p>Internal gameplay review. Public availability follows the release checks.</p><GamePlayer game={game} client:load /></main>
+</BaseLayout>
