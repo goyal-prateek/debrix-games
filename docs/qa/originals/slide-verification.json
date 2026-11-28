@@ -1,0 +1,32 @@
+{
+  "reviewedOn": "2026-11-29",
+  "origin": "https://games.debrix.io",
+  "commit": "a76e95f6394620beee97e5a91b9dee3811d1174b",
+  "workflow": "https://github.com/goyal-prateek/debrix-games/actions/runs/46183621737",
+  "workflowResult": "success",
+  "unitChecks": 27,
+  "liveBrowserChecks": 44,
+  "observations": [
+    "Source tiles slide for 120ms before the resulting board and new tile appear.",
+    "Browser tests sample intermediate horizontal positions and source-to-result background colours during the 180ms merge phase in Chromium and WebKit.",
+    "Queued moves receive a fresh animation layer. Rapid direction input, Undo, restart, pause and reduced motion passed regressions.",
+    "Motion uses CSS transforms with no per-frame React state updates; fixed grid cells remain square."
+  ],
+  "mobileReview": [
+    {
+      "engine": "chromium",
+      "input": "Native CDP left and down touch swipes",
+      "conditions": "4x CPU slowdown in Chromium, not a physical-device performance claim",
+      "result": "Both directions applied in order; tiles merged only once, score 4, next board correct; cells stayed square; restart returned to zero; no page errors.",
+      "screenshot": "docs/qa/originals/merge-2048-slide-chromium.png"
+    },
+    {
+      "engine": "webkit",
+      "input": "Native touchscreen direction-button taps",
+      "conditions": "Normal browser emulation",
+      "result": "Both directions applied in order; tiles merged only once, score 4, next board correct; cells stayed square; restart returned to zero; no page errors.",
+      "screenshot": "docs/qa/originals/merge-2048-slide-webkit.png"
+    }
+  ],
+  "limits": "Browser mobile emulation only. CPU slowdown is a laboratory condition, not certification of physical iPhone/Android performance."
+}
