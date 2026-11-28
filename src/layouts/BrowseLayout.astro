@@ -1,0 +1,20 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Brand from '../components/Brand.astro';
+import Navigation from '../components/Navigation.astro';
+import SearchForm from '../components/SearchForm.astro';
+interface Props { title?: string; description?: string; noindex?: boolean; }
+---
+<BaseLayout {...Astro.props}>
+  <div class="browse-shell">
+    <aside class="sidebar"><Brand /><Navigation /><div class="rail-note"><span class="small-asterisk" aria-hidden="true">✳</span><p>A good time.<br />Any time.</p><span>No installs. Just play.</span></div></aside>
+    <div class="browse-body">
+      <header class="browse-header">
+        <div class="mobile-header"><Brand /><details class="mobile-menu"><summary aria-label="Browse categories">☰<span class="sr-only">Menu</span></summary><Navigation /></details></div>
+        <SearchForm /><span class="header-note">YOUR NEXT LITTLE BREAK</span>
+      </header>
+      <main id="main" class="browse-main"><slot /></main>
+      <footer class="site-footer"><Brand /><p>Good games. Zero downloads.</p><a href="/about/">About & privacy</a><span>Made for your little breaks.</span></footer>
+    </div>
+  </div>
+</BaseLayout>

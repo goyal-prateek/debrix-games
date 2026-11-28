@@ -1,0 +1,12 @@
+---
+import { type Game, gamePath, gameImage, categoryTitle } from '../data/games';
+interface Props { game: Game; featured?: boolean; eager?: boolean; }
+const { game, featured = false, eager = false } = Astro.props;
+---
+<a class:list={['game-card', { 'game-card-featured': featured }]} href={gamePath(game)}>
+  <div class="game-art">
+    <img src={gameImage(game)} srcset={`${gameImage(game).replace('.webp', '-small.webp')} 320w, ${gameImage(game)} 512w`} sizes={featured ? '(max-width: 600px) 46vw, 320px' : '(max-width: 600px) 46vw, (max-width: 1100px) 30vw, 260px'} width="512" height="384" alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <span class="card-play" aria-hidden="true">▶</span>
+  </div>
+  <div class="game-card-caption"><div><h3>{game.title}</h3><p>{categoryTitle(game.categories[0])}</p></div>{featured && <span class="card-category">{categoryTitle(game.categories[0])}</span>}</div>
+</a>

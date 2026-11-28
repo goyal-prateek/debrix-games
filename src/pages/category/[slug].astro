@@ -1,0 +1,15 @@
+---
+import BrowseLayout from '../../layouts/BrowseLayout.astro';
+import CategoryLinks from '../../components/CategoryLinks.astro';
+import GameCard from '../../components/GameCard.astro';
+import { categories, gamesInCategory } from '../../data/games';
+export function getStaticPaths() { return categories.map(category => ({ params: { slug: category.slug }, props: { category } })); }
+const { category } = Astro.props;
+const games = gamesInCategory(category.slug);
+---
+<BrowseLayout title={`${category.title} games`} description={category.description}>
+  <a class="breadcrumb" href="/games/">All games /</a>
+  <section class="page-intro"><p class="eyebrow">FIND YOUR THING</p><h1>{category.title} games<span class="title-count">{games.length}</span></h1><p class="intro-description category-description">{category.description}</p></section>
+  <CategoryLinks active={category.slug} />
+  <section class="catalog-section"><h2 class="sr-only">{category.title} games</h2><div class="game-grid">{games.map(game => <GameCard game={game} eager />)}</div></section>
+</BrowseLayout>

@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+---
+<form class="search-form" action="/search/" role="search">
+  <label class="sr-only" for="game-search">Search games</label>
+  <Icon name="search" />
+  <input id="game-search" type="search" name="q" placeholder="Find your next favorite game" maxlength="100" autocomplete="off" />
+  <button type="submit" aria-label="Search games"><span class="search-label">Search</span><Icon name="search" size={18} /></button>
+</form>

@@ -1,0 +1,33 @@
+---
+import BrowseLayout from '../layouts/BrowseLayout.astro';
+import GameCard from '../components/GameCard.astro';
+import { games } from '../data/games';
+---
+<BrowseLayout title="Search games" noindex>
+  <section class="page-intro"><p class="eyebrow">SOMETHING IN MIND?</p><h1>Find your good game.</h1><p class="intro-description" id="search-status" aria-live="polite">Search by game, category, or developer.</p></section>
+  <div class="game-grid" id="search-results">{games.map(game => <div data-game-slug={game.slug}><GameCard game={game} eager /></div>)}</div>
+  <div id="search-empty" class="empty-state" hidden><h2>No games found. Yet.</h2><p>Try “puzzle,” “basketball,” or “racing.” Your next favorite might be a little unexpected.</p><a class="button button-primary" href="/games/">Browse all games</a></div>
+</BrowseLayout>
+<script>
+  import { searchGames } from '../data/games';
+  const field = document.querySelector<HTMLInputElement>('#game-search');
+  const status = document.querySelector('#search-status');
+  const empty = document.querySelector<HTMLElement>('#search-empty');
+  function update() {
+    const query = (field?.value || '').slice(0,100);
+    const matchingSlugs = new Set(searchGames(query).map(game => game.slug));
+    let count = 0;
+    document.querySelectorAll<HTMLElement>('[data-game-slug]').forEach(card => {
+      const matches = matchingSlugs.has(card.dataset.gameSlug || '');
+      card.hidden = !matches;
+      if (matches) count++;
+    });
+    if (status) status.textContent = query.trim() ? `${count} ${count === 1 ? 'game' : 'games'} for “${query.trim()}”` : 'Search by game, category, or developer.';
+    if (empty) empty.hidden = count > 0;
+  }
+  if (field) {
+    field.value = (new URLSearchParams(location.search).get('q') || '').slice(0,100);
+    update();
+    field.addEventListener('input', () => { const url = new URL(location.href); url.searchParams.set('q', field.value); history.replaceState(null,'',url); update(); });
+  }
+</script>

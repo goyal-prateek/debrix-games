@@ -1,0 +1,11 @@
+---
+import { categories } from '../data/games';
+import Icon from './Icon.astro';
+const path = Astro.url.pathname;
+---
+<nav class="main-nav" aria-label="Main navigation">
+  <a href="/" aria-current={path === '/' ? 'page' : undefined}><Icon name="home" />Discover</a>
+  <a href="/games/" aria-current={path === '/games/' ? 'page' : undefined}><Icon name="game" />All games</a>
+  <span class="nav-label">FIND YOUR THING</span>
+  {categories.map(category => <a href={`/category/${category.slug}/`} aria-current={path === `/category/${category.slug}/` ? 'page' : undefined}><Icon name={category.icon} />{category.title}</a>)}
+</nav>

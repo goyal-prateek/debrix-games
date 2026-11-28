@@ -1,0 +1,9 @@
+---
+import { categories } from '../data/games';
+interface Props { active?: string; }
+const { active = 'all' } = Astro.props;
+---
+<nav class="category-links" aria-label="Game categories">
+  <a href="/games/" aria-current={active === 'all' ? 'page' : undefined}>All games</a>
+  {categories.map(category => <a href={`/category/${category.slug}/`} aria-current={active === category.slug ? 'page' : undefined}>{category.title}</a>)}
+</nav>
