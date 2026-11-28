@@ -499,6 +499,9 @@
   cursor: pointer;
   min-width: 44px;
   min-height: 44px;
+  appearance: none;
+  -webkit-appearance: none;
+  overflow: visible;
   perspective: 600px;
   border-radius: 9px;
 }
@@ -507,6 +510,7 @@
   width: 100%;
   height: 100%;
   position: relative;
+  -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
   transition: transform 180ms ease-out;
 }
@@ -524,16 +528,29 @@
   border-radius: 9px;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  pointer-events: none;
 }
 .garden-card-back {
   background: #d9e0d0;
   color: #41533c;
+  visibility: visible;
+  transition: visibility 0s linear 90ms;
 }
 .garden-card-front {
   background: #fffaf2;
   color: #364b37;
   transform: rotateY(180deg);
-  transition: background-color 180ms ease-out;
+  visibility: hidden;
+  transition:
+    background-color 180ms ease-out,
+    visibility 0s linear 90ms;
+}
+/* Explicit visibility protects face-down artwork when WebKit flattens button faces. */
+.garden-card.card-open .garden-card-back {
+  visibility: hidden;
+}
+.garden-card.card-open .garden-card-front {
+  visibility: visible;
 }
 .garden-card svg {
   width: 100%;
@@ -650,7 +667,8 @@
   }
   .snake-board[data-active] .snake-segment,
   .garden-card-turner,
-  .garden-card-front {
+  .garden-card-front,
+  .garden-card-back {
     transition: none;
   }
 }

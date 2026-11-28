@@ -112,6 +112,13 @@ test("garden flips both faces, celebrates matches and resets without revealing t
   await page.goto("/originals/pair-garden/");
   await expect(page.locator(".garden-card-front")).toHaveCount(12);
   await expect(page.locator(".garden-card-back")).toHaveCount(12);
+  expect(
+    await page
+      .locator(".garden-card-front")
+      .evaluateAll((faces) =>
+        faces.every((face) => getComputedStyle(face).visibility === "hidden"),
+      ),
+  ).toBe(true);
   await page.addStyleTag({
     content: ".garden-card-turner { transition-duration: 2s !important; }",
   });
