@@ -26,3 +26,10 @@ test('2048 board fits narrow screens and passes accessibility checks',async({pag
  await page.setViewportSize({width:320,height:740});await page.goto('/originals/merge-2048/');await expect(page.getByTestId('merge-board')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(results.violations).toEqual([]);
 });
+
+test('stack starts, scores a landing, freezes while paused and resets',async({page})=>{
+ await page.goto('/originals/perfect-stack/');await page.getByRole('button',{name:'Start stacking',exact:true}).click();await page.getByRole('button',{name:'Drop block',exact:true}).click();await expect(page.getByTestId('score')).toHaveText('1');
+ await page.getByRole('button',{name:'Pause game',exact:true}).click();await expect(page.getByRole('button',{name:'Drop block',exact:true})).toBeDisabled();const position=await page.locator('.moving-block').getAttribute('style');await page.waitForTimeout(150);expect(await page.locator('.moving-block').getAttribute('style')).toBe(position);
+ await page.getByRole('button',{name:'Resume game',exact:true}).last().click();await page.getByRole('button',{name:'New game',exact:true}).click();await page.getByRole('button',{name:'Start new game',exact:true}).click();await expect(page.getByTestId('score')).toHaveText('0');
+ const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(results.violations).toEqual([]);
+});
