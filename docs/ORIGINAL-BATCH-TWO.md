@@ -26,7 +26,7 @@ Tests: `npm test`, `npm run check`, `npm run build`, and `npm run test:browser` 
 
 - [x] Arrow Garden designed, implemented, live-reviewed and catalogued.
 - [x] Pocket Hoops designed, implemented, live-reviewed and catalogued.
-- [ ] Orbit Dodge designed, implemented, live-reviewed and catalogued.
+- [x] Orbit Dodge designed, implemented, live-reviewed and catalogued.
 - [ ] Block Grove designed, implemented, live-reviewed and catalogued.
 
 Arrow Garden: candidate commit 128509e passed 29 unit checks and 60 browser checks. Native touch review and six focused live checks passed on games.debrix.io before catalog release ebd98d3 (workflow 46193277542). Public catalog card and real player smoke passed after deployment. Evidence is in docs/qa/originals/verification.json.
@@ -50,3 +50,7 @@ Pocket Hoops: public card, Sports category and actual basket scoring passed in C
 Orbit Dodge: candidate workflow 46195163031 succeeded. Native mobile emulation and four focused HTTPS checks passed before catalog inclusion, with actual movement, waves, collision/retry and pause/resume. Evidence is in docs/qa/originals/verification.json. A short 4× CPU Chromium profile measured 152 frame callbacks at 0.7ms p95 (1ms maximum); this is a render-loop sample, not a physical-device frame-rate guarantee.
 
 Block Grove: the inspected SVG/PNG preceded implementation. Pure placement/scoring rules are separate from React input/rendering. The shared player accepts an optional per-game minimum height; Block Grove uses 560px while existing titles retain 480px. Local validation passed 69 unit checks, clean type/build checks and the complete browser suite (107 passed; one existing Chromium-only multitouch check skipped on WebKit). Actual row clear, no-moves game over, precision placement, drag/cancel, keyboard, restart, pause and reduced motion passed in both engines. Live review remains required before catalog release.
+
+Orbit Dodge: public Arcade card, native touchscreen directional movement and survival scoring passed in both engines after workflow 46196018998 succeeded.
+
+Block Grove: candidate bffca27 deployed successfully in workflow 46196018998. Before release, both engines confirmed no catalog card, a 404 public play route and a noindex internal review route. Native touch review cleared a seeded row for 18 points, rejected an overlap, paused/resumed a valid preview, restarted and unloaded the player. A separate normal-random offer run scored, then refresh reset it with empty storage. Six focused live browser checks also passed, including actual no-moves game over and retry. Screenshots were visually inspected. Physical iPhone/Android, prolonged thermal/battery behavior and assistive-technology device testing remain unverified.

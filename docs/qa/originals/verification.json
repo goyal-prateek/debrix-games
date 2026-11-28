@@ -140,6 +140,27 @@
         "screenshot": "docs/qa/originals/orbit-dodge-webkit.png"
       },
       "browserChecks": "Four focused HTTPS Chromium/WebKit checks passed for movement, pause and cleared held input, collision/retry, narrow/landscape layouts, accessibility, reduced motion and fresh runs."
+    },
+    {
+      "slug": "block-grove",
+      "provider": "original",
+      "providerGameId": "block-grove",
+      "origin": "https://games.debrix.io",
+      "status": "passed",
+      "reviewedOn": "2026-11-29",
+      "source": "src/games/grove/rules.ts",
+      "verifiedCommit": "bffca27",
+      "chromium": {
+        "input": "Native CDP shape drag and touchscreen placement controls, 4x CPU slowdown",
+        "observation": "Cleared an actual row with a controlled seed-offer sequence (18 points), placed again and rejected an overlap. Pause disabled placement and resume restored the preview; restart cleared the board and Stop unloaded it. A separate run used normal random offers and scored, then refresh reset it with empty storage. Mobile frame fit without scrolling; no page errors or external requests.",
+        "screenshot": "docs/qa/originals/block-grove-chromium.png"
+      },
+      "webkit": {
+        "input": "Native touchscreen offer, anchor and confirmation controls",
+        "observation": "Cleared an actual row with a controlled seed-offer sequence (18 points), placed again and rejected an overlap. Pause disabled placement and resume restored the preview; restart cleared the board and Stop unloaded it. A separate run used normal random offers and scored, then refresh reset it with empty storage. Mobile frame fit without scrolling; no page errors or external requests.",
+        "screenshot": "docs/qa/originals/block-grove-webkit.png"
+      },
+      "browserChecks": "Six focused HTTPS Chromium/WebKit checks passed: actual row clear, exact score, dealing, no-moves game over/retry, drag/cancel, narrow/expanded/landscape fit, accessibility, keyboard, restart, pause and reduced motion. Candidate was absent from public catalog and /play/block-grove/ returned 404 before release."
     }
   ],
   "catalogRelease": {
