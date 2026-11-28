@@ -51,11 +51,13 @@ test("circle clamp, bounded elapsed time, deterministic waves and finite positio
       x: 160 + Math.cos(i / 20) * 130,
       y: 160 + Math.sin(i / 20) * 130,
     };
-    a = advanceDodge(a, 0.016, target);
-    b = advanceDodge(b, 0.016, target);
+    a = advanceDodge({ ...a, over: false }, 0.016, target);
+    b = advanceDodge({ ...b, over: false }, 0.016, target);
     assert.ok(a.hazards.length <= 12);
     assert.ok(Number.isFinite(a.player.x + a.player.y + a.time));
   }
   assert.deepEqual(a, b);
+  assert.ok(a.time > 50);
+  assert.ok(a.wave > 40);
   assert.equal(advanceDodge(createDodge(), NaN, null).time, 0);
 });
