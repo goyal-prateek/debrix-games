@@ -1,0 +1,67 @@
+{
+  "reviewedOn": "2026-11-29",
+  "origin": "https://games.debrix.io",
+  "commit": "6e63194aed06ad50003597211d2df70e894e3ecd",
+  "workflow": "https://github.com/goyal-prateek/debrix-games/actions/runs/46185543034",
+  "workflowResult": "success",
+  "unitChecks": 27,
+  "liveBrowserChecks": 54,
+  "observations": [
+    "Perfect Stack uses transform-based movement, settling landings, falling overhang and an eased height-aware camera. A 12-block run and rotated viewport keep the active block within the scene.",
+    "Pocket Snake interpolates segment transforms between its existing logical ticks, with fruit arrival and collection feedback. Turning, growth and collisions retain the tested rules.",
+    "Pair Garden flips two separate visual faces, pulses matched symbols, keeps fixed button targets, and resets to hidden faces immediately. Full six-pair completion passed.",
+    "Active transitions and keyframes freeze at their current time on pause. Resume does not replay finished effects. Reduced motion removes decorative effects.",
+    "Browser tests sample actual intermediate Snake positions and Garden rotations. Test-only timeline controls keep those samples deterministic on slower CI runners; they do not ship in the game."
+  ],
+  "mobileReview": [
+    {
+      "engine": "chromium",
+      "slug": "perfect-stack",
+      "input": "Native touchscreen taps",
+      "conditions": "Mobile emulation with 4x CPU slowdown",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed.",
+      "screenshot": "docs/qa/originals/perfect-stack-motion-chromium.png"
+    },
+    {
+      "engine": "chromium",
+      "slug": "pocket-snake",
+      "input": "Native touchscreen taps",
+      "conditions": "Mobile emulation with 4x CPU slowdown",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed. Native Up input changed rows.",
+      "screenshot": "docs/qa/originals/pocket-snake-motion-chromium.png"
+    },
+    {
+      "engine": "chromium",
+      "slug": "pair-garden",
+      "input": "Native touchscreen taps",
+      "conditions": "Mobile emulation with 4x CPU slowdown",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed.",
+      "screenshot": "docs/qa/originals/pair-garden-motion-chromium.png"
+    },
+    {
+      "engine": "webkit",
+      "slug": "perfect-stack",
+      "input": "Native touchscreen taps",
+      "conditions": "Mobile WebKit emulation",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed.",
+      "screenshot": "docs/qa/originals/perfect-stack-motion-webkit.png"
+    },
+    {
+      "engine": "webkit",
+      "slug": "pocket-snake",
+      "input": "Native touchscreen taps",
+      "conditions": "Mobile WebKit emulation",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed. Native Up input changed rows.",
+      "screenshot": "docs/qa/originals/pocket-snake-motion-webkit.png"
+    },
+    {
+      "engine": "webkit",
+      "slug": "pair-garden",
+      "input": "Native touchscreen taps",
+      "conditions": "Mobile WebKit emulation",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed.",
+      "screenshot": "docs/qa/originals/pair-garden-motion-webkit.png"
+    }
+  ],
+  "limits": "Chromium and WebKit mobile emulation, including a Chromium 4x CPU slowdown condition. Not physical iPhone/Android certification or a guaranteed frame rate."
+}
