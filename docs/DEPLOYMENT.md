@@ -17,7 +17,7 @@ The viewer-request function maps directory URLs to Astro index files. Missing UR
 
 ## DNS
 
-In the Cloudflare zone for `debrix.io`, create CNAME `games` targeting `d14md33ibk4wra.cloudfront.net`, DNS only (proxy off). CloudFront already has the `games.debrix.io` alias and matching certificate. The CloudFront preview works independently of this DNS record.
+Configured in Cloudflare: CNAME `games` targets `d14md33ibk4wra.cloudfront.net`, DNS only (proxy off). CloudFront already has the `games.debrix.io` alias and matching certificate. The CloudFront preview works independently of this DNS record.
 
 ## GitHub Actions
 
