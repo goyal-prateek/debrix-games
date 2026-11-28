@@ -1,6 +1,6 @@
 # Ridge Run — proposed game design and implementation plan
 
-Status: evolving design, 2026-11-29. The local prototype at `/originals/ridge-run/` now includes original artwork, endless terrain, fuel, ambient music, lighter airborne handling, suspended bridges and current-run stunt scoring, mobile expanded play and rotation prompts. See `docs/qa/ridge-run/scoring/README.md` for scoring verification and `docs/qa/ridge-run/challenge/README.md` for handling tuning. Mobile layout/fullscreen checks are recorded in `docs/qa/ridge-run/mobile/README.md`. Public release and physical-device QA remain outstanding. The original proposal and fixed-course delivery sequence below are retained for context. Working title, subject to naming checks before release.
+Status: evolving design, 2026-11-29. The local prototype at `/originals/ridge-run/` now includes original artwork, endless terrain, fuel, ambient music, lighter airborne handling, suspended bridges and current-run stunt scoring, mobile expanded play and rotation prompts. See `docs/qa/ridge-run/scoring/README.md` for scoring verification and `docs/qa/ridge-run/challenge/README.md` for handling tuning. Mobile layout/fullscreen checks are recorded in `docs/qa/ridge-run/mobile/README.md`. The direct route is deployed and verified on HTTPS; see `docs/qa/ridge-run/production/README.md`. Catalog listing and physical-device QA remain outstanding. The original proposal and fixed-course delivery sequence below are retained for context. Working title, subject to naming checks before release.
 
 ## Goal and scope
 

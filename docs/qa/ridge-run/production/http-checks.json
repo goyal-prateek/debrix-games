@@ -1,0 +1,33 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "contentType": "text/html",
+    "cache": "Miss from cloudfront"
+  },
+  {
+    "path": "/originals/ridge-run/",
+    "status": 200,
+    "contentType": "text/html",
+    "cache": "Miss from cloudfront",
+    "canonical": "https://games.debrix.io/originals/ridge-run/",
+    "headers": {
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self' https://html5.gamedistribution.com https://html5.api.gamedistribution.com https://play.famobi.com https://games.cdn.famobi.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+      "X-Content-Type-Options": "nosniff",
+      "Strict-Transport-Security": "max-age=31536000"
+    }
+  },
+  {
+    "path": "/licenses/planck.txt",
+    "status": 200,
+    "contentType": "text/plain",
+    "cache": "Miss from cloudfront"
+  },
+  {
+    "path": "/not-a-real-debrix-games-page/",
+    "status": 404,
+    "contentType": "text/html",
+    "cache": "Error from cloudfront"
+  }
+]

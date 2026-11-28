@@ -1,6 +1,6 @@
-# Ridge Run — endless prototype
+# Ridge Run — endless drive
 
-Local prototype route: `/originals/ridge-run/`. Noindex, excluded from the public catalog and sitemap. The current game has lighter airborne handling, more demanding jumps and real suspended bridges, alongside endless terrain, fuel and ambient music. It also awards current-run points for safely landed flips and airtime. Current-run sharing is covered in `sharing/README.md`. Mobile expanded play and rotation prompts are covered in `mobile/README.md`. See `scoring/README.md` for scoring verification, and `challenge/README.md` for handling and bridge tuning. The `endless/README.md`, `visuals/README.md` and original fixed-course evidence below are retained as historical checkpoints. No deployment performed for this task.
+Live direct route: [Ridge Run](https://games.debrix.io/originals/ridge-run/). See `production/README.md` for deployment and live HTTPS verification. Noindex, excluded from the public catalog and sitemap. The current game has lighter airborne handling, more demanding jumps and real suspended bridges, alongside endless terrain, fuel and ambient music. It also awards current-run points for safely landed flips and airtime. Current-run sharing is covered in `sharing/README.md`. Mobile expanded play and rotation prompts are covered in `mobile/README.md`. See `scoring/README.md` for scoring verification, and `challenge/README.md` for handling and bridge tuning. The `endless/README.md`, `visuals/README.md` and original fixed-course evidence below are retained as historical checkpoints. The fixed-course and local prototype records below remain historical checkpoints.
 
 ## Initial fixed-course checkpoint (historical)
 

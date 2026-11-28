@@ -1,0 +1,24 @@
+[
+  {
+    "browser": "chromium",
+    "canonical": "https://games.debrix.io/originals/ridge-run/",
+    "distance": 80,
+    "score": 180,
+    "bonus": 100,
+    "message": "I scored 180 points over 80 m in Ridge Run! Can you beat my run?\nhttps://games.debrix.io/originals/ridge-run/",
+    "errors": [],
+    "restartAndReloadZero": true,
+    "storageEmpty": true
+  },
+  {
+    "browser": "webkit",
+    "canonical": "https://games.debrix.io/originals/ridge-run/",
+    "distance": 80,
+    "score": 180,
+    "bonus": 100,
+    "message": "I scored 180 points over 80 m in Ridge Run! Can you beat my run?\nhttps://games.debrix.io/originals/ridge-run/",
+    "errors": [],
+    "restartAndReloadZero": true,
+    "storageEmpty": true
+  }
+]
