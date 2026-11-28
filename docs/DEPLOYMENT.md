@@ -1,0 +1,42 @@
+# Sidequest deployment
+
+Repository: https://github.com/goyal-prateek/sidequest (public).
+Production origin: https://games.debrix.io.
+CloudFront preview: https://d14md33ibk4wra.cloudfront.net.
+
+## Infrastructure
+
+CloudFormation stack `sidequest`, AWS account `390445022785`, region `ap-south-1`, is defined in `infra/aws/site.yml`. Stack termination protection is enabled; the versioned bucket is retained on stack deletion/replacement.
+
+- S3: `sidequest-390445022785-ap-south-1`, private, public access blocked, encrypted, versioned.
+- CloudFront: `E2LF4GUBHJNONP`, origin access control, HTTPS redirect, compression.
+- Certificate: existing issued `*.debrix.io` ACM certificate in us-east-1. Existing distributions are unchanged.
+- IAM role: `sidequest-github-deploy`, restricted to this bucket and distribution.
+
+The viewer-request function maps directory URLs to Astro index files. Missing URLs serve `/404.html` with HTTP 404. CloudFront applies security headers; S3 does not interpret `public/_headers`.
+
+## DNS
+
+In the Cloudflare zone for `debrix.io`, create CNAME `games` targeting `d14md33ibk4wra.cloudfront.net`, DNS only (proxy off). CloudFront already has the `games.debrix.io` alias and matching certificate. The CloudFront preview works independently of this DNS record.
+
+## GitHub Actions
+
+`.github/workflows/deploy.yml` checks types, unit/infrastructure tests, production dependency audit, build, and Chromium/mobile WebKit browser tests. Only a successful main build can deploy; PRs receive no AWS credentials. The exact verified build is passed as a GitHub artifact (30-day retention).
+
+Repository variables: `AWS_REGION`, `AWS_S3_BUCKET`, `AWS_ROLE_ARN`, `CLOUDFRONT_DISTRIBUTION_ID`, `CLOUDFRONT_DOMAIN`. Values match the resources above. No permanent AWS keys are stored in GitHub.
+
+OIDC trust uses the immutable subject `repo:goyal-prateek@68554362/sidequest@1475823710:ref:refs/heads/main` and audience `sts.amazonaws.com`. Recreating or transferring the repository requires revisiting this policy.
+
+The deployment script validates its artifact, uploads assets before HTML, syncs documents with deletion, invalidates `/*`, waits for completion, and checks deployed routes and a real 404. Hashed assets remain available for old browser sessions and rollback builds. HTML revalidates; hashed bundles cache for a year; images cache for one day.
+
+## Changes and rollback
+
+Push to `main` to deploy automatically, or run the workflow manually on main. Production deployments are serialized. Review Actions results before considering a deployment complete.
+
+To roll back an application change, revert the relevant commit and push to main. The same checks and deployment run again. Previous build artifacts are available for 30 days; S3 versioning also retains prior objects. Do not delete the bucket or reuse the portfolio deployment script against it.
+
+Infrastructure updates use CloudFormation, not manual edits. Use the `personal` AWS profile locally. Prepare a parameter JSON containing the existing certificate ARN and the contents of `infra/cloudfront/directory-index.js` for the template's function-code parameter; inspect the template parameter names before an update. Use a change set to review replacements, especially distribution, bucket, and IAM changes.
+
+## Launch verification
+
+Verify HTTPS, canonical URLs, sitemap, directory routes, 404 responses, security headers, and a player session on the deployed origin. Provider ads and consent remain inside GameDistribution. Publisher/domain configuration and physical iPhone/Android checks remain part of the traffic-launch checklist in README.

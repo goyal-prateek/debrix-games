@@ -55,10 +55,10 @@ The collection's original image is preserved in `docs/design/marble-run-source.p
 
 ## Public launch
 
-This version is running locally, not published. Set the real HTTPS origin **in the build environment**:
+Production is configured for **https://games.debrix.io**. Pushes to `main` run checks and browser tests, then deploy to private S3 and invalidate CloudFront. See [deployment instructions](docs/DEPLOYMENT.md) for infrastructure, DNS, and rollback. The workflow sets the real HTTPS origin **in the build environment**:
 
 ```sh
-SITE_URL=https://your-real-domain.example npm run build
+SITE_URL=https://games.debrix.io npm run build
 ```
 
 This enables canonical URLs and real sitemap entries. Without SITE_URL, the sitemap is an empty valid XML document. `.env.example` documents the setting; the Astro config reads the process environment, so provide it through your host/build command rather than relying on an unconfigured dotenv loader.

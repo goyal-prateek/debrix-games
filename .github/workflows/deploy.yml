@@ -1,0 +1,112 @@
+name: Sidequest CI and deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sidequest-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  SITE_URL: https://games.debrix.io
+
+jobs:
+  quality:
+    name: Check, test, and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check types and Astro pages
+        run: npm run check
+
+      - name: Run unit and infrastructure tests
+        run: npm test
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Build production site
+        run: npm run build
+
+      - name: Install browser test runtimes
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Test desktop and mobile browsing and player behavior
+        run: npm run test:browser
+
+      - name: Upload verified build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: sidequest-dist-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+  deploy:
+    name: Deploy to S3 and CloudFront
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+      AWS_S3_BUCKET: ${{ vars.AWS_S3_BUCKET }}
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+      CLOUDFRONT_DOMAIN: ${{ vars.CLOUDFRONT_DOMAIN }}
+    steps:
+      - name: Check out deployment script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Download verified build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: sidequest-dist-${{ github.sha }}
+          path: verified-dist
+
+      - name: Assume repository-scoped AWS role
+        uses: aws-actions/configure-aws-credentials@61cd5800c18cd650d23785df9484e8ff76655acf # v6
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          role-session-name: sidequest-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Sync site and wait for CloudFront invalidation
+        run: bash scripts/deploy-static.sh verified-dist
+
+      - name: Verify deployed pages and real 404 responses
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_url="https://${CLOUDFRONT_DOMAIN}"
+          for path in / /games/ /category/puzzle/ /play/stack-ball/; do
+            curl --fail --silent --show-error --retry 3 --retry-delay 2 \
+              --output /dev/null "${base_url}${path}"
+          done
+          status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            "${base_url}/not-a-real-sidequest-page/")"
+          test "${status}" = 404
+          printf 'Deployed commit %s to [Sidequest](%s). CDN preview: https://%s\n' \
+            "$GITHUB_SHA" "$SITE_URL" "$CLOUDFRONT_DOMAIN" >> "$GITHUB_STEP_SUMMARY"
