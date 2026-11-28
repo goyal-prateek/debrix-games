@@ -337,8 +337,11 @@ test("2048 buffers rapid directions and cancels pending slides on undo and resta
   });
   await page.goto("/originals/merge-2048/");
   await page.getByRole("button", { name: "Move left", exact: true }).click();
+  const firstLayer = await page.locator(".merge-motion").elementHandle();
   await page.keyboard.press("ArrowDown");
-  await page.clock.runFor(440);
+  await page.clock.runFor(220);
+  expect(await firstLayer!.evaluate(node => node.isConnected)).toBe(false);
+  await page.clock.runFor(220);
   await expect(page.getByTestId("score")).toHaveText("4");
   await expect(
     page.locator(".merge-board > .merge-tile").nth(12),

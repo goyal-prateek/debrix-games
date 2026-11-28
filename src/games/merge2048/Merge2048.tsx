@@ -196,6 +196,7 @@ export default function Merge2048() {
         {slide && (
           <div
             className="merge-motion"
+            key={slide.next.turn}
             aria-hidden="true"
             onAnimationEnd={(event) => {
               if (event.animationName === "tile-slide") finishSlide(slide);
