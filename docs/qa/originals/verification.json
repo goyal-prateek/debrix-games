@@ -77,6 +77,27 @@
         "observation": "Matched a botanical pair with native taps, then completed all six pairs and reached the finish screen. Refresh reset the run to zero. No third-party requests or page errors; browser storage stayed empty.",
         "screenshot": "docs/qa/originals/pair-garden-webkit.png"
       }
+    },
+    {
+      "slug": "arrow-garden",
+      "provider": "original",
+      "providerGameId": "arrow-garden",
+      "origin": "https://games.debrix.io",
+      "status": "passed",
+      "reviewedOn": "2026-11-29",
+      "source": "src/games/arrows/rules.ts",
+      "chromium": {
+        "input": "Native emulated touchscreen taps",
+        "observation": "Blocked exit preserved score; hint highlighted a legal tip; cleared two complete gardens and reached the 6x6 board. Targets stayed at least 44px. Parent restart returned to garden one and score zero; reopening began fresh with empty browser storage. No page errors or third-party requests.",
+        "screenshot": "docs/qa/originals/arrow-garden-chromium.png"
+      },
+      "webkit": {
+        "input": "Native emulated touchscreen taps",
+        "observation": "Blocked exit preserved score; hint highlighted a legal tip; cleared two complete gardens and reached the 6x6 board. Targets stayed at least 44px. Parent restart returned to garden one and score zero; reopening began fresh with empty browser storage. No page errors or third-party requests.",
+        "screenshot": "docs/qa/originals/arrow-garden-webkit.png"
+      },
+      "verifiedCommit": "128509e667f52c7f2191c0ec42991dbc265a0536",
+      "browserChecks": "Six live Chromium/WebKit checks passed, including all twenty gardens, pause/restart, accessibility, narrow layout and empty storage after reload."
     }
   ],
   "catalogRelease": {

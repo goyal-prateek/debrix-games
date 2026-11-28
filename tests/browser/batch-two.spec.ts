@@ -96,7 +96,8 @@ test("Arrow Garden mobile targets, candidate player, accessibility and restart w
   await page.goto("/qa/originals/arrow-garden/");
   await page.getByRole("button", { name: "Play now" }).click();
   const inner = page.frameLocator("iframe");
-  await expect(inner.locator(".original-controls")).toBeEnabled();
+  await expect(inner.getByRole("button", { name: "Show a hint", exact: true })).toBeEnabled();
+  await expect(inner.locator(".original-game")).toHaveAttribute("data-embedded", "true");
   expect(
     await inner
       .locator(".arrow-tip")
