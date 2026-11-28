@@ -5,6 +5,7 @@ export type Run = Snapshot & { previous?: Snapshot; continued?: boolean };
 export function moveBoard(board: number[], direction: Direction) {
   const output = Array(16).fill(0);
   let gained = 0;
+  const mergedCells: number[] = [];
   for (let line = 0; line < 4; line++) {
     const indices = Array.from({ length: 4 }, (_, i) =>
       direction === "left"
@@ -20,6 +21,7 @@ export function moveBoard(board: number[], direction: Direction) {
     for (let i = 0; i < values.length; i++) {
       if (values[i] === values[i + 1]) {
         const value = values[i] * 2;
+        mergedCells.push(indices[merged.length]);
         merged.push(value);
         gained += value;
         i++;
@@ -30,6 +32,7 @@ export function moveBoard(board: number[], direction: Direction) {
   return {
     board: output,
     gained,
+    merged: mergedCells,
     changed: output.some((v, i) => v !== board[i]),
   };
 }

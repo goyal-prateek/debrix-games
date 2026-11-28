@@ -4,7 +4,7 @@
 
 The public catalog now contains Merge 2048, Perfect Stack, Pocket Snake and Pair Garden. The earlier GameDistribution observations below are historical and do not establish current provider availability. Original-game design, release checks and live-domain evidence are documented in [ORIGINAL-GAMES.md](ORIGINAL-GAMES.md) and [the verification manifest](qa/originals/verification.json).
 
-The release passes 25 rule/catalog/infrastructure unit tests and 34 Chromium/WebKit browser checks. Mobile testing uses browser emulation; physical iPhone and Android checks remain outstanding. Original games use memory-only progress and no provider SDKs, advertising or accounts.
+The release passes 26 rule/catalog/infrastructure unit tests and 38 Chromium/WebKit browser checks. Mobile testing uses browser emulation; physical iPhone and Android checks remain outstanding. Original games use memory-only progress and no provider SDKs, advertising or accounts.
 
 ## Historical provider verification
 

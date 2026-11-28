@@ -45,3 +45,14 @@ test("merging two 1024 tiles reaches the goal and awards 2048 points", () => {
   assert.equal(result.board[0], 2048);
   assert.equal(result.gained, 2048);
 });
+
+test("merge feedback identifies only destination cells in every direction", () => {
+  const input = board([2, 2, 4, 4]);
+  assert.deepEqual(moveBoard(input, "left").merged, [0, 1]);
+  assert.deepEqual(moveBoard(input, "right").merged, [3, 2]);
+  const vertical = Array(16).fill(0);
+  vertical[1] = vertical[5] = 1024;
+  assert.deepEqual(moveBoard(vertical, "up").merged, [1]);
+  assert.deepEqual(moveBoard(vertical, "down").merged, [13]);
+  assert.deepEqual(moveBoard(board([2, 4, 0, 0]), "left").merged, []);
+});

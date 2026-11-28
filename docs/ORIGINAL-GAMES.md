@@ -28,3 +28,9 @@ The current local AGENTS.md and README prohibit all original-game persistence; t
 ## Release verification — November 29, 2026
 
 All four original titles passed real gameplay at https://games.debrix.io in Chromium and WebKit mobile emulation before catalog inclusion. Evidence and observations are recorded in `docs/qa/originals/verification.json`. Checks include actual score changes, a full Pair Garden win, empty browser storage, fresh runs after refresh, pause/restart, desktop controls, touch input and player lifecycle. Landscape scenes use a compact two-column arrangement. Search remains inactive until its filtering script attaches, preventing early input from being lost on slow connections. Physical-device testing remains outstanding.
+
+## Layout and merge feedback refinement
+
+Reduced browsing and player header spacing. Embedded originals omit the duplicate in-game heading, retain accessible controls, and fit their restart controls within the frame at 320px and 390px widths. Scene dimensions stay fixed during play; Perfect Stack still trims block widths as part of its rules. Pair Garden uses equal grid tracks for both face-down and revealed cards.
+
+Merge 2048 uses four equal rows and columns, including empty cells and long numbers. The pure move result identifies merge destinations; only those numbers receive a 180ms transform animation. Reduced-motion preferences disable the effect. Browser regressions assert visible square cells inside the real embedded player as well as the standalone board.

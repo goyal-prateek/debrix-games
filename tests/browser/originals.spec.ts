@@ -209,3 +209,65 @@ test("all originals fit a phone rotated to landscape without losing their contro
     ).toBeInViewport();
   }
 });
+
+test("2048 keeps equal square cells and animates only merge destinations", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+  });
+  await page.goto("/originals/merge-2048/");
+  await expect(page.locator(".merge-tile")).toHaveCount(16);
+  const sizes = () =>
+    page
+      .locator(".merge-tile")
+      .evaluateAll((cells) =>
+        cells.map((cell) => ({
+          width: (cell as HTMLElement).offsetWidth,
+          height: (cell as HTMLElement).offsetHeight,
+        })),
+      );
+  await expect
+    .poll(async () => (await sizes())[0].width)
+    .toBeGreaterThanOrEqual(44);
+  const before = await sizes();
+  expect(
+    Math.max(...before.map((s) => s.height)) -
+      Math.min(...before.map((s) => s.height)),
+  ).toBeLessThanOrEqual(1);
+  expect(before.every((s) => Math.abs(s.width - s.height) <= 1)).toBe(true);
+  await page.getByRole("button", { name: "Move left", exact: true }).click();
+  await expect(page.getByTestId("score")).toHaveText("4");
+  await expect(page.locator('.merge-tile[data-merged="true"]')).toHaveCount(1);
+  expect(
+    await page
+      .locator('.merge-tile[data-merged="true"] span')
+      .evaluate((el) => getComputedStyle(el).animationName),
+  ).toBe("merge-pop");
+  await page.locator(".merge-tile").evaluateAll((cells) =>
+    cells.forEach((cell, i) => {
+      const value = ["2", "128", "2048", "131072"][i % 4];
+      if (cell.firstElementChild) cell.firstElementChild.textContent = value;
+      (cell as HTMLElement).dataset.large = String(Number(value) >= 128);
+      (cell as HTMLElement).dataset.digits = String(value.length);
+    }),
+  );
+  expect(await sizes()).toEqual(before);
+  expect(
+    await page
+      .locator(".merge-tile")
+      .evaluateAll((cells) =>
+        cells.every(
+          (c) =>
+            c.scrollWidth <= c.clientWidth && c.scrollHeight <= c.clientHeight,
+        ),
+      ),
+  ).toBe(true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(
+    await page
+      .locator('.merge-tile[data-merged="true"] span')
+      .evaluate((el) => getComputedStyle(el).animationName),
+  ).toBe("none");
+});

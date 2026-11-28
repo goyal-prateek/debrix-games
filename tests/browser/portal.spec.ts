@@ -110,3 +110,39 @@ test('search waits for its filtering script before accepting input', async ({ br
   await expect(page.getByRole('searchbox')).toBeEnabled();
   await context.close();
 });
+
+test('all original players show controls without an inner scroll and keep scene sizes stable', async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const slug of ['merge-2048', 'perfect-stack', 'pocket-snake', 'pair-garden']) {
+      await page.goto(`/play/${slug}/`);
+      expect((await page.locator('.game-stage').boundingBox())!.y).toBeLessThan(165);
+      await page.getByRole('button', { name: 'Play now' }).click();
+      const inner = page.frameLocator('iframe');
+      await expect(inner.locator('.original-controls')).toBeEnabled();
+      await expect(inner.locator('.original-game')).toHaveAttribute('data-embedded', 'true');
+      await expect.poll(() => inner.locator('body').evaluate(el => el.scrollHeight <= innerHeight)).toBe(true);
+      const scene = inner.locator('.merge-board, .stack-scene, .snake-board, .pairs-board');
+      const before = await scene.boundingBox();
+      if (slug === 'merge-2048') await inner.getByRole('button', { name: 'Move left', exact: true }).click();
+      if (slug === 'perfect-stack') { await inner.getByRole('button', { name: 'Start stacking' }).click(); await inner.getByRole('button', { name: 'Drop block', exact: true }).click(); }
+      if (slug === 'pocket-snake') { await inner.getByRole('button', { name: 'Start game', exact: true }).click(); await expect(inner.getByTestId('score')).toHaveText('1'); }
+      if (slug === 'pair-garden') { await inner.getByRole('button', { name: 'Reveal card 1', exact: true }).click(); await inner.getByRole('button', { name: 'Reveal card 2', exact: true }).click(); }
+      if (slug === 'merge-2048') {
+        const cells = await inner.locator('.merge-tile').evaluateAll(tiles => tiles.map(t => ({ width: (t as HTMLElement).offsetWidth, height: (t as HTMLElement).offsetHeight })));
+        expect(cells).toHaveLength(16);
+        expect(cells.every(c => c.width >= 44 && Math.abs(c.width - c.height) <= 1)).toBe(true);
+        expect(new Set(cells.map(c => c.height)).size).toBeLessThanOrEqual(2);
+      }
+      const after = await scene.boundingBox();
+      expect(after!.width).toBe(before!.width);
+      expect(after!.height).toBe(before!.height);
+      if (slug === 'pair-garden') {
+        const sizes = await inner.locator('.garden-card').evaluateAll(cards => cards.map(c => ({ width: (c as HTMLElement).offsetWidth, height: (c as HTMLElement).offsetHeight })));
+        expect(sizes.every(c => Math.abs(c.width - c.height) <= 1)).toBe(true);
+        expect(new Set(sizes.map(c => c.height)).size).toBeLessThanOrEqual(2);
+      }
+      await expect(inner.getByRole('button', { name: 'New game', exact: true })).toBeInViewport();
+    }
+  }
+});

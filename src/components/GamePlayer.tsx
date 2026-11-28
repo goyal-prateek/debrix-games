@@ -81,7 +81,7 @@ export default function GamePlayer({ game }: { game: Game }) {
 
   return (
     <section className={`player ${expanded ? 'player-expanded' : ''}`} ref={player} aria-label={`${game.title} player`}>
-      <div className={`game-stage game-stage-${game.orientation}`} style={{ '--game-ratio': `${game.width} / ${game.height}` } as React.CSSProperties}>
+      <div className={`game-stage game-stage-${game.orientation} ${game.provider === "original" ? "game-stage-original" : ""}`} style={{ '--game-ratio': `${game.width} / ${game.height}` } as React.CSSProperties}>
         {src ? (
           <iframe ref={iframe} key={attempt} src={src} title={`Play ${game.title}`}
             allow="autoplay; fullscreen; gamepad" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"

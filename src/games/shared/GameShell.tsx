@@ -41,7 +41,9 @@ export function GameShell({
   hint: string;
 }) {
   const [ready, setReady] = useState(false);
+  const [embedded, setEmbedded] = useState(false);
   useEffect(() => {
+    setEmbedded(window.parent !== window);
     setReady(true);
   }, []);
   const confirm = useRef<HTMLDialogElement>(null);
@@ -72,7 +74,7 @@ export function GameShell({
     return () => window.removeEventListener("message", restart);
   }, [onReset, onPause, paused]);
   return (
-    <main className="original-game">
+    <main className="original-game" data-embedded={embedded || undefined}>
       <fieldset className="original-controls" disabled={!ready}>
         <legend className="sr-only">{title} controls</legend>
         <header className="original-heading">

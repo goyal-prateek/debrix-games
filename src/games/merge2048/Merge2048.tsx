@@ -9,7 +9,9 @@ import {
   type Run,
 } from "./rules";
 export default function Merge2048() {
-  const [state, setState] = useState<Run | null>(null);
+  const [state, setState] = useState<
+    (Run & { merged?: number[]; turn?: number }) | null
+  >(null);
   const [paused, setPaused] = usePause();
   const [announcement, setAnnouncement] = useState("");
   const pointer = useRef<{ x: number; y: number } | null>(null);
@@ -33,6 +35,8 @@ export default function Merge2048() {
       );
       return {
         board: spawnTile(result.board),
+        merged: result.merged,
+        turn: (previous.turn ?? 0) + 1,
         score: previous.score + result.gained,
         previous: { board: previous.board, score: previous.score },
         continued: previous.continued,
@@ -116,12 +120,14 @@ export default function Merge2048() {
           <div
             role="img"
             className="merge-tile"
-            key={`${i}-${value}`}
+            key={`${i}-${value}-${state.merged?.includes(i) ? state.turn : "still"}`}
             data-value={value}
             data-large={value >= 128}
+            data-digits={String(value).length}
+            data-merged={state.merged?.includes(i) || undefined}
             aria-label={`Row ${Math.floor(i / 4) + 1}, column ${(i % 4) + 1}: ${value || "empty"}`}
           >
-            {value || ""}
+            <span>{value || ""}</span>
           </div>
         ))}
       </div>
