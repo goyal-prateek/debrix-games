@@ -78,5 +78,19 @@
         "screenshot": "docs/qa/originals/pair-garden-webkit.png"
       }
     }
-  ]
+  ],
+  "catalogRelease": {
+    "commit": "199f533f73dfdb3f30201f1c2d1605776f1ce2ae",
+    "workflow": "https://github.com/goyal-prateek/debrix-games/actions/runs/46181359731",
+    "result": "success",
+    "liveBrowserChecks": 34,
+    "ruleCatalogInfrastructureTests": 25,
+    "playerChecks": "All four live /play/ routes: actual score changes, expand, parent restart pauses gameplay, fresh-run restart and stop; desktop Chromium and mobile WebKit emulation. No page errors.",
+    "routing": "Four public games and four sitemap play routes. Internal /originals/ routes excluded from sitemap. Legacy /play/stack-ball/ returns HTTP 404.",
+    "screenshots": [
+      "docs/qa/originals/live-homepage-desktop.png",
+      "docs/qa/originals/live-homepage-mobile.png"
+    ],
+    "limits": "Browser emulation only. Physical iPhone/Android, prolonged thermal and battery behavior remain unverified."
+  }
 }
