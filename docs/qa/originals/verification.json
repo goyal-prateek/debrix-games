@@ -98,6 +98,27 @@
       },
       "verifiedCommit": "128509e667f52c7f2191c0ec42991dbc265a0536",
       "browserChecks": "Six live Chromium/WebKit checks passed, including all twenty gardens, pause/restart, accessibility, narrow layout and empty storage after reload."
+    },
+    {
+      "slug": "pocket-hoops",
+      "provider": "original",
+      "providerGameId": "pocket-hoops",
+      "origin": "https://games.debrix.io",
+      "status": "passed",
+      "reviewedOn": "2026-11-29",
+      "source": "src/games/hoops/rules.ts",
+      "verifiedCommit": "558a7f0",
+      "chromium": {
+        "input": "Native CDP touch aiming plus touchscreen buttons, 4x CPU slowdown",
+        "observation": "Scored two real baskets with different hoop positions; deliberately missed a low shot. Paused flight stayed fixed and resumed. Parent restart cleared score; Stop unloaded the frame; reopening started fresh with empty storage. Frame fit without scrolling; no page errors or external requests.",
+        "screenshot": "docs/qa/originals/pocket-hoops-chromium.png"
+      },
+      "webkit": {
+        "input": "Native touchscreen Aim/Shoot buttons",
+        "observation": "Scored two real baskets with different hoop positions; deliberately missed a low shot. Paused flight stayed fixed and resumed. Parent restart cleared score; Stop unloaded the frame; reopening started fresh with empty storage. Frame fit without scrolling; no page errors or external requests.",
+        "screenshot": "docs/qa/originals/pocket-hoops-webkit.png"
+      },
+      "browserChecks": "Four focused live Chromium/WebKit checks passed, including three-miss game over, touch aiming, pause, restart, accessibility, narrow/landscape layouts and reduced motion."
     }
   ],
   "catalogRelease": {
