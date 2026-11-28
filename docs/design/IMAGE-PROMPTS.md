@@ -10,7 +10,7 @@ Prompt: Create a high fidelity editorial design board for a real browser game po
 
 ## Puzzle collection illustration
 
-Output: `public/images/collections/marble-run.png` once generation completes.
+Source output: `docs/design/marble-run-source.png`. Optimized website outputs: `public/images/collections/marble-run.webp` and `marble-run-small.webp`.
 
 Prompt: Use case: stylized-concept. Asset type: original editorial illustration for the “Find your next rabbit hole” puzzle collection of a browser-game portal named Sidequest. A miniature marble-run sculpture built from warm ivory ceramic channels on terracotta orange geometric architectural plinths. One polished silver marble on an S-shaped ivory track, a small orange sphere on a lower platform. Playful impossible architecture, tactile clay and ceramic materials, crisp natural shadows, collectible designer toy aesthetic. Landscape 3:2 composition, track in the right two thirds, quiet burnt-orange lower-left space for website text. Limited ivory, vermilion, pale peach and silver palette. No writing, lettering, logos, checkerboard flags, UI or border. This is collection artwork, not a screenshot of a specific game. Clear silhouettes at phone sizes.
 

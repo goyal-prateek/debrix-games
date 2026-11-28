@@ -1,0 +1,48 @@
+{
+  "title": "Hexa Honey Sort",
+  "company": "Fantasy Realm",
+  "md5": "4c0f6968cd5a4db1a713445b66e2bd80",
+  "width": 1280,
+  "height": 720,
+  "mobileMode": "Landscape",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "Drag one of the three available stacks onto an empty honeycomb cell. Matching top tiles on neighboring stacks automatically move together. Collect 10 or more identical tiles to clear them and fill the level goal. Place all three stacks to receive a new batch. Complete the target before every board cell becomes occupied. Use boosters when needed.",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "4c0f6968cd5a4db1a713445b66e2bd80-512x384.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "4c0f6968cd5a4db1a713445b66e2bd80-512x512.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "4c0f6968cd5a4db1a713445b66e2bd80-200x120.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "4c0f6968cd5a4db1a713445b66e2bd80-1280x720.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "4c0f6968cd5a4db1a713445b66e2bd80-1280x550.jpg"
+    }
+  ],
+  "description": "Enter a cheerful honey garden in Hexa Honey Sort! Place colorful tile stacks on the honeycomb, connect matching top tiles, and collect groups of 10 or more. Plan each move carefully, trigger satisfying chain reactions, complete collection goals, and keep the hive from running out of space across 90 relaxing puzzle levels.",
+  "categories": [
+    "Casual",
+    "Puzzle"
+  ],
+  "tags": [
+    "colormatch",
+    "hexa",
+    "hexagon",
+    "sorting",
+    "stack"
+  ],
+  "source": "https://gamedistribution.com/games/hexa-honey-sort/"
+}

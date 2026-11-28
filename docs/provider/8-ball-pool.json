@@ -1,0 +1,45 @@
+{
+  "title": "Arkadium's 8 Ball Pool",
+  "company": "Arkadium",
+  "md5": "d02120780e594158ab61869028223cf1",
+  "width": 640,
+  "height": 480,
+  "mobileMode": "Portrait",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "Choose from two challenging game modes against an AI opponent, with several customizable features. Elaborate, rich visuals show your ball\u2019s path and give you a realistic feel for where it\u2019ll end up. The best part: It\u2019s free!",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "d02120780e594158ab61869028223cf1-512x384.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "d02120780e594158ab61869028223cf1-512x512.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "d02120780e594158ab61869028223cf1-1280x720.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "d02120780e594158ab61869028223cf1-1280x550.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "d02120780e594158ab61869028223cf1-200x120.jpg"
+    }
+  ],
+  "description": "Get a cue! Classic billiards is back and better than ever. The best part: It's free! Play multiple rounds to perfect your shots, or challenge yourself to complete a series of increasingly difficult levels. Get ready for a realistic pool experience with every shot you make!",
+  "categories": [
+    "Sports"
+  ],
+  "tags": [
+    "8ball",
+    "classic",
+    "pool"
+  ],
+  "source": "https://gamedistribution.com/games/8-ball-pool/"
+}

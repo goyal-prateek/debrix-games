@@ -1,0 +1,80 @@
+{
+  "lcp": 692,
+  "cls": 0.00284272570908053,
+  "resources": [
+    {
+      "name": "/_astro/Brand.MzPR5FGt.css",
+      "bytes": 3919,
+      "type": "link"
+    },
+    {
+      "name": "/images/collections/marble-run-small.webp",
+      "bytes": 18672,
+      "type": "img"
+    },
+    {
+      "name": "/images/games/hexa-honey-sort-small.webp",
+      "bytes": 34424,
+      "type": "img"
+    },
+    {
+      "name": "/images/games/basketball-stars-small.webp",
+      "bytes": 19412,
+      "type": "img"
+    },
+    {
+      "name": "/_astro/dm-sans-latin-700-normal.DvUfVpUG.woff2",
+      "bytes": 14648,
+      "type": "css"
+    },
+    {
+      "name": "/_astro/barlow-condensed-latin-800-normal.BKzMuPgK.woff2",
+      "bytes": 22764,
+      "type": "css"
+    },
+    {
+      "name": "/_astro/dm-sans-latin-400-normal.CW0RaeGs.woff2",
+      "bytes": 14500,
+      "type": "css"
+    },
+    {
+      "name": "/_astro/barlow-condensed-latin-700-normal.v1xN8_Wq.woff2",
+      "bytes": 22744,
+      "type": "css"
+    },
+    {
+      "name": "/_astro/dm-sans-latin-500-normal.B9HHJjqV.woff2",
+      "bytes": 14604,
+      "type": "css"
+    },
+    {
+      "name": "/images/games/moto-x3m-bike-race-game-small.webp",
+      "bytes": 15054,
+      "type": "img"
+    },
+    {
+      "name": "/images/games/fruity-2048-small.webp",
+      "bytes": 18554,
+      "type": "img"
+    },
+    {
+      "name": "/favicon.svg",
+      "bytes": 526,
+      "type": "other"
+    }
+  ],
+  "viewport": [
+    390,
+    664
+  ],
+  "conditions": {
+    "engine": "installed Chrome",
+    "viewport": "iPhone 13 emulation",
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "cpuSlowdown": 4,
+    "cache": "disabled",
+    "origin": "localhost production preview",
+    "note": "One laboratory sample; not field Core Web Vitals or game FPS."
+  }
+}

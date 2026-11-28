@@ -1,0 +1,47 @@
+{
+  "title": "Moto X3M Bike Race Game",
+  "company": "MadPuffers",
+  "md5": "5b0abd4c0faa4f5eb190a9a16d5a1b4c",
+  "width": 720,
+  "height": 480,
+  "mobileMode": "Landscape",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "Arrows = drive / balanceSpacebar = respawn at last checkpoint",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "5b0abd4c0faa4f5eb190a9a16d5a1b4c-512x384.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "5b0abd4c0faa4f5eb190a9a16d5a1b4c-512x512.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "5b0abd4c0faa4f5eb190a9a16d5a1b4c-1280x720.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "5b0abd4c0faa4f5eb190a9a16d5a1b4c-1280x720.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "5b0abd4c0faa4f5eb190a9a16d5a1b4c-1280x550.jpeg"
+    }
+  ],
+  "description": "Moto X3M is an awesome bike racing game with 25 challenging levels. So grab your motorbike, strap on your helmet and grab some airtime over obstacles and beat the clock on amazing off road circuits. Enjoy Moto X3M!",
+  "categories": [
+    "Racing & Driving"
+  ],
+  "tags": [
+    "biker",
+    "motorcycle",
+    "road",
+    "speed",
+    "sport"
+  ],
+  "source": "https://gamedistribution.com/games/moto-x3m-bike-race-game/"
+}

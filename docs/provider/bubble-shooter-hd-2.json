@@ -1,0 +1,42 @@
+{
+  "title": "Bubble Shooter HD 2",
+  "company": "SOFTGAMES \u2013 Mobile Entertainment Services GmbH",
+  "md5": "e96e6a02bc864891a5baa6fa26a9caea",
+  "width": 800,
+  "height": 600,
+  "mobileMode": "Portrait",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "Pop all bubbles on the board, scoring as many points as possible. Use the mouse or your finger to aim and shoot. Pop two or more bubbles by hitting them with a bubble of the same color. The more bubbles you pop in one shot, the more points you get. Failing to pop any bubbles will earn you a foul. After several fouls, a new line of bubbles will be added to the board as a penalty. Try new winning strategies and become a master!",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "e96e6a02bc864891a5baa6fa26a9caea-512x384.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "e96e6a02bc864891a5baa6fa26a9caea-512x512.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "e96e6a02bc864891a5baa6fa26a9caea-1280x550.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "e96e6a02bc864891a5baa6fa26a9caea-1280x720.jpeg"
+    }
+  ],
+  "description": "Bubble Shooter HD 2 is the long-awaited second sequel to the the legendary Bubble Shooter game. Bubble Shooter HD 2 is a combination of the classic Bubble Shooter gameplay combined with brand new graphics in HD quality and new features such as Stats and Novice, Expert and Master modes. What is the highest score you can achieve? Enjoy Bubble Shooter HD 2 now and make bubbles pop!",
+  "categories": [
+    "Bubble Shooter"
+  ],
+  "tags": [
+    "arcade",
+    "bubble",
+    "matching",
+    "singleplayer"
+  ],
+  "source": "https://gamedistribution.com/games/bubble-shooter-hd-2/"
+}

@@ -1,6 +1,6 @@
 # Sidequest — design direction
 
-Status: proposed for review, before application implementation.
+Status: approved by the user and implemented for v1. Actual catalog and verification results are in SPEC.md and QA.md.
 Working name: Sidequest; domain availability and trademark clearance have not been checked.
 
 ## Product idea

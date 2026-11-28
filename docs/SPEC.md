@@ -1,6 +1,6 @@
 # Sidequest v1 — implementation specification
 
-Status: design/spec review before application coding.
+Status: approved by the user and implemented. Four games retained after live mobile checks; two candidates rejected. See QA.md for evidence and remaining release checks.
 
 ## Objective and scope
 
@@ -102,6 +102,6 @@ Physical Android and iPhone gameplay remains a separate sign-off if devices are 
 
 ## Open decisions
 
-- Visual direction and working name: review the generated design board before application implementation.
+- Visual direction and working name: approved; using Sidequest.
 - Launch domain and hosting target: not selected yet; not required for local UI implementation.
 - Provider publisher account/domain readiness: not yet checked.

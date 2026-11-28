@@ -1,0 +1,46 @@
+{
+  "title": "Basketball Stars",
+  "company": "MadPuffers",
+  "md5": "69d78d071f704fa183d75b4114ae40ec",
+  "width": 920,
+  "height": 480,
+  "mobileMode": "Landscape",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "Arrows = move / jump, Arrow down = block / pump, X = steal / shoot, Z = supershot",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "69d78d071f704fa183d75b4114ae40ec-512x384.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "69d78d071f704fa183d75b4114ae40ec-512x512.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "69d78d071f704fa183d75b4114ae40ec-1280x720.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "69d78d071f704fa183d75b4114ae40ec-1280x550.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "69d78d071f704fa183d75b4114ae40ec-200x120.jpg"
+    }
+  ],
+  "description": "Basketball Stars is a cool 2 player basketball game by MadPuffers. Choose your team and enter a challenging tournament. Control your player to perform awesome dunks and 3 pointers to win the game. Feel free to block and slap your opponent to knock him out and get the ball, and pay attention to the supershot bar on the top of the screen, once it\u2019s fully loaded, you can use the hot special dunk from wherever you are standing, it never fails. Be the best player on the field. Enjoy Basketball Stars!",
+  "categories": [
+    "Basketball"
+  ],
+  "tags": [
+    "ball",
+    "boys",
+    "champion",
+    "sport"
+  ],
+  "source": "https://gamedistribution.com/games/basketball-stars/"
+}

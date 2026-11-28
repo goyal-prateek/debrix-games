@@ -1,0 +1,46 @@
+{
+  "title": "Fruity 2048",
+  "company": "Mad Data",
+  "md5": "cb94f21602c64dff95e347fdac3b0380",
+  "width": 1024,
+  "height": 768,
+  "mobileMode": "Landscape",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "Swipe to move all tiles. Merge two identical fruit tiles to create a bigger fruit. Keep combining matching pairs. When the board fills up, it\u2019s game over.",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "cb94f21602c64dff95e347fdac3b0380-512x384.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "cb94f21602c64dff95e347fdac3b0380-512x512.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "cb94f21602c64dff95e347fdac3b0380-200x120.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "cb94f21602c64dff95e347fdac3b0380-1280x720.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "cb94f21602c64dff95e347fdac3b0380-1280x550.jpg"
+    }
+  ],
+  "description": "Swipe to combine matching fruit tiles and work your way up to 2048! Merge identical pairs into bigger fruits and see if you can reach the watermelon before the board fills up.",
+  "categories": [
+    "Casual",
+    "Puzzle"
+  ],
+  "tags": [
+    "2048",
+    "fruits",
+    "indie"
+  ],
+  "source": "https://gamedistribution.com/games/fruity-2048/"
+}
