@@ -108,7 +108,7 @@ Resources:
             Preload: false
             Override: true
           ContentSecurityPolicy:
-            ContentSecurityPolicy: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://html5.gamedistribution.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+            ContentSecurityPolicy: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://html5.gamedistribution.com https://html5.api.gamedistribution.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
             Override: true
         CustomHeadersConfig:
           Items:
