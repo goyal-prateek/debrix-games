@@ -1,8 +1,8 @@
 {
   "reviewedOn": "2026-11-29",
   "origin": "https://games.debrix.io",
-  "commit": "6e63194aed06ad50003597211d2df70e894e3ecd",
-  "workflow": "https://github.com/goyal-prateek/debrix-games/actions/runs/46185543034",
+  "commit": "95209334952a2964ac684f5e2921e6f5cd277b70",
+  "workflow": "https://github.com/goyal-prateek/debrix-games/actions/runs/46186138695",
   "workflowResult": "success",
   "unitChecks": 27,
   "liveBrowserChecks": 54,
@@ -11,7 +11,8 @@
     "Pocket Snake interpolates segment transforms between its existing logical ticks, with fruit arrival and collection feedback. Turning, growth and collisions retain the tested rules.",
     "Pair Garden flips two separate visual faces, pulses matched symbols, keeps fixed button targets, and resets to hidden faces immediately. Full six-pair completion passed.",
     "Active transitions and keyframes freeze at their current time on pause. Resume does not replay finished effects. Reduced motion removes decorative effects.",
-    "Browser tests sample actual intermediate Snake positions and Garden rotations. Test-only timeline controls keep those samples deterministic on slower CI runners; they do not ship in the game."
+    "Browser tests sample actual intermediate Snake positions and Garden rotations. Test-only timeline controls keep those samples deterministic on slower CI runners; they do not ship in the game.",
+    "Final Chromium and WebKit screenshot review confirms only matched cards show their artwork. Explicit face visibility changes protect hidden cards when WebKit flattens 3D button faces; all 12 fronts are hidden again after restart."
   ],
   "mobileReview": [
     {
