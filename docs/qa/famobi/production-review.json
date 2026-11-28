@@ -130,5 +130,16 @@
       "observation": "Official public URL renders Famobi launch page. Play opens a separate tab; inline gameplay cannot be certified before Famobi unlocks iframe use.",
       "screenshot": "docs/qa/famobi/tower-smash-level-webkit.png"
     }
-  ]
+  ],
+  "desktop": {
+    "page": "https://games.debrix.io/qa/famobi/table-tennis-world-tour/",
+    "engine": "chromium",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "status": "blocked",
+    "observation": "Public URL renders the same external-launch page on desktop. Inline gameplay was not certified.",
+    "screenshot": "docs/qa/famobi/table-tennis-world-tour-desktop.png"
+  }
 }
