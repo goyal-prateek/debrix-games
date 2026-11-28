@@ -1,6 +1,28 @@
 import type { Game } from "./games";
 export const originalGames: Game[] = [
   {
+    slug: "orbit-dodge",
+    title: "Orbit Dodge",
+    categories: ["arcade"],
+    developer: "Debrix Games",
+    provider: "original",
+    providerGameId: "orbit-dodge",
+    orientation: "portrait",
+    width: 440,
+    height: 700,
+    summary: "A little room to keep moving.",
+    description:
+      "Keep an ivory orb safe inside a circular garden. Triangles at the edge warn you before terracotta hazards enter. Drag anywhere in the arena, use arrow keys, or nudge with the directional buttons. Survive for as many seconds as you can; a collision ends the current run.",
+    controls: [
+      "Begin: tap Start dodging.",
+      "Move with touch: hold and drag anywhere in the arena. The orb follows just above your finger; release to stop.",
+      "Move with keys: hold arrow keys, or tap the directional buttons to nudge.",
+      "Stay safe: watch the edge triangles and avoid the incoming dots.",
+      "Pause: tap the pause button. Tap Play again after a collision for a fresh run.",
+    ],
+    tip: "Keep some space around the orb instead of waiting at the edge.",
+  },
+  {
     slug: "pocket-hoops",
     title: "Pocket Hoops",
     categories: ["sports"],

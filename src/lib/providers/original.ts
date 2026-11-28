@@ -5,6 +5,7 @@ const ids = new Set([
   "pair-garden",
   "arrow-garden",
   "pocket-hoops",
+  "orbit-dodge",
 ]);
 export function buildOriginalUrl(id: string, origin: string): string {
   if (!ids.has(id)) throw new Error("Unknown original game");

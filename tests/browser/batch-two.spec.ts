@@ -265,3 +265,106 @@ test("Pocket Hoops touch aiming, narrow frame, restart and accessibility work", 
   await page.reload();
   await expect(page.getByTestId("score")).toHaveText("0");
 });
+
+test("Orbit Dodge moves, freezes on pause, clears held input and retries after collision", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/originals/orbit-dodge/");
+  await page
+    .getByRole("button", { name: "Start dodging", exact: true })
+    .click();
+  const arena = page.locator(".dodge-arena");
+  await page.keyboard.down("ArrowRight");
+  await page.clock.runFor(250);
+  expect(await arena.getAttribute("aria-label")).not.toContain(
+    "Orb at 160, 160",
+  );
+  await page.getByRole("button", { name: "Pause game", exact: true }).click();
+  const position = await arena.getAttribute("aria-label");
+  await page.clock.runFor(1500);
+  expect(await arena.getAttribute("aria-label")).toBe(position);
+  await page
+    .getByRole("button", { name: "Resume game", exact: true })
+    .last()
+    .click();
+  await page.clock.runFor(100);
+  expect((await arena.getAttribute("aria-label"))!.split(". ")[1]).toBe(
+    position!.split(". ")[1],
+  );
+  await page.keyboard.up("ArrowRight");
+  await page.clock.runFor(8000);
+  await expect(
+    page.getByRole("button", { name: "Play again", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Play again", exact: true }).click();
+  await expect(page.getByTestId("score")).toHaveText("0");
+  await expect(arena).toHaveAttribute("aria-label", /Orb at 160, 160/);
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Start dodging", exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => localStorage.length + sessionStorage.length),
+  ).toBe(0);
+});
+
+test("Orbit Dodge fits mobile, accepts arena dragging, parent restart and reduced motion", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/qa/originals/orbit-dodge/");
+  await page.getByRole("button", { name: "Play now" }).click();
+  const inner = page.frameLocator("iframe");
+  await inner
+    .getByRole("button", { name: "Start dodging", exact: true })
+    .click();
+  await expect(inner.locator(".original-game")).toHaveAttribute(
+    "data-embedded",
+    "true",
+  );
+  expect(
+    await inner
+      .locator("body")
+      .evaluate(
+        (el) => el.scrollHeight <= innerHeight && el.scrollWidth <= innerWidth,
+      ),
+  ).toBe(true);
+  const arena = inner.locator(".dodge-arena"),
+    box = (await arena.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.6, {
+    steps: 4,
+  });
+  await expect(arena).not.toHaveAttribute("aria-label", /Orb at 160, 160/);
+  await page.mouse.up();
+  await page.getByRole("button", { name: "Restart", exact: true }).click();
+  await page.getByRole("button", { name: "Restart game", exact: true }).click();
+  await expect(
+    inner.getByRole("button", { name: "Start dodging", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Stop game", exact: true }).click();
+  await expect(page.locator("iframe")).toHaveCount(0);
+  await page.goto("/originals/orbit-dodge/");
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze()
+    ).violations,
+  ).toEqual([]);
+  await page.setViewportSize({ width: 844, height: 390 });
+  expect(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollHeight <= innerHeight &&
+        document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page
+    .getByRole("button", { name: "Start dodging", exact: true })
+    .click();
+  await expect(page.getByTestId("score")).not.toHaveText("0");
+});
