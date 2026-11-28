@@ -27,7 +27,7 @@ Tests: `npm test`, `npm run check`, `npm run build`, and `npm run test:browser` 
 - [x] Arrow Garden designed, implemented, live-reviewed and catalogued.
 - [x] Pocket Hoops designed, implemented, live-reviewed and catalogued.
 - [x] Orbit Dodge designed, implemented, live-reviewed and catalogued.
-- [ ] Block Grove designed, implemented, live-reviewed and catalogued.
+- [x] Block Grove designed, implemented, live-reviewed and catalogued.
 
 Arrow Garden: candidate commit 128509e passed 29 unit checks and 60 browser checks. Native touch review and six focused live checks passed on games.debrix.io before catalog release ebd98d3 (workflow 46193277542). Public catalog card and real player smoke passed after deployment. Evidence is in docs/qa/originals/verification.json.
 
@@ -54,3 +54,17 @@ Block Grove: the inspected SVG/PNG preceded implementation. Pure placement/scori
 Orbit Dodge: public Arcade card, native touchscreen directional movement and survival scoring passed in both engines after workflow 46196018998 succeeded.
 
 Block Grove: candidate bffca27 deployed successfully in workflow 46196018998. Before release, both engines confirmed no catalog card, a 404 public play route and a noindex internal review route. Native touch review cleared a seeded row for 18 points, rejected an overlap, paused/resumed a valid preview, restarted and unloaded the player. A separate normal-random offer run scored, then refresh reset it with empty storage. Six focused live browser checks also passed, including actual no-moves game over and retry. Screenshots were visually inspected. Physical iPhone/Android, prolonged thermal/battery behavior and assistive-technology device testing remain unverified.
+
+## Completed release — 2026-11-29
+
+All four games are public following successful workflow [46196563750](https://github.com/goyal-prateek/debrix-games/actions/runs/46196563750), application commit f9044e8. CI passed type checking, production build, dependency audit, 69 unit/infrastructure checks and 107 browser checks; one existing Chromium-only Ridge Run multitouch check was skipped on WebKit. No batch-two checks were skipped.
+
+After deployment, both mobile browser engines loaded all four real catalog covers, opened each title through its public category card, produced an actual score change, fit the iframe without internal scrolling, restarted to zero and unloaded with Stop. Search found Block Grove, then filtered to Pocket Hoops. No console or page errors were observed. Homepage screenshots were inspected. All four public play routes are in the live sitemap; QA/internal original documents are absent, and a nonexistent HTTPS route returned 404. Each game's live progress remains memory-only. Every released game had passed candidate-domain gameplay before its release-list entry was added.
+
+Live regression commands (with the repository's supported Node version):
+
+```sh
+PLAYWRIGHT_BASE_URL=https://games.debrix.io npm run test:browser -- tests/browser/batch-two.spec.ts tests/browser/grove.spec.ts
+```
+
+Limits: automated browser emulation and native browser touch events, including short Chromium checks under 4× CPU slowdown, are not physical iPhone/Android certification. Physical assistive-technology use, prolonged thermal behavior and battery usage remain unverified.

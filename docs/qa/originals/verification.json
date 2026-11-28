@@ -176,5 +176,40 @@
       "docs/qa/originals/live-homepage-mobile.png"
     ],
     "limits": "Browser emulation only. Physical iPhone/Android, prolonged thermal and battery behavior remain unverified."
+  },
+  "batchTwoRelease": {
+    "reviewedOn": "2026-11-29",
+    "origin": "https://games.debrix.io",
+    "status": "passed",
+    "commit": "f9044e8",
+    "workflow": "https://github.com/goyal-prateek/debrix-games/actions/runs/46196563750",
+    "games": [
+      "arrow-garden",
+      "pocket-hoops",
+      "orbit-dodge",
+      "block-grove"
+    ],
+    "ci": {
+      "unitChecksPassed": 69,
+      "browserChecksPassed": 107,
+      "browserChecksSkipped": 1,
+      "skipReason": "Existing Ridge Run Chromium-only multitouch check does not run on WebKit. No batch-two checks skipped.",
+      "types": "passed",
+      "productionBuild": "passed",
+      "dependencyAudit": "passed"
+    },
+    "publicMobileReview": {
+      "engines": [
+        "chromium",
+        "webkit"
+      ],
+      "checks": "All four covers loaded; public category cards opened working players and actual scores changed. Restart reset to zero and Stop unloaded each iframe. Frames fit without inner scrolling. Search filtered to Block Grove and then Pocket Hoops. No console/page errors.",
+      "screenshots": [
+        "docs/qa/originals/batch-two-home-chromium.png",
+        "docs/qa/originals/batch-two-home-webkit.png"
+      ]
+    },
+    "routing": "All four public play routes appear in the HTTPS sitemap. QA/internal originals excluded; nonexistent HTTPS route returned 404.",
+    "limits": "Mobile browser emulation only, including native browser touch events and short Chromium 4x CPU checks. Physical iPhone/Android, assistive-technology devices, prolonged thermal and battery testing remain unverified."
   }
 }
