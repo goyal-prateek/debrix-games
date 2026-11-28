@@ -1,0 +1,75 @@
+{
+  "reviewedOn": "2026-11-29",
+  "origin": "https://games.debrix.io",
+  "commit": "362d25c8334c7e1a0c00634727ee1f3e558197fa",
+  "workflow": "https://github.com/goyal-prateek/debrix-games/actions/runs/46182644466",
+  "workflowResult": "success",
+  "unitChecks": 26,
+  "liveBrowserChecks": 38,
+  "observations": [
+    "Reduced home and player header spacing; removed duplicate embedded game headings.",
+    "All 16 2048 cells remain visible, square and equal, including empty cells and long values. Only merged destinations animate, with reduced-motion suppression.",
+    "Pair Garden card dimensions remain stable after revealing cards.",
+    "All four game scenes retain their dimensions during play; controls fit without scrolling inside the iframe at 320px and 390px.",
+    "Native mobile-emulated gameplay, pause/resume and parent restart passed in Chromium and WebKit."
+  ],
+  "touchReview": [
+    {
+      "engine": "chromium",
+      "slug": "merge-2048",
+      "input": "Native CDP touch swipe",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed.",
+      "screenshot": "docs/qa/originals/merge-2048-compact-chromium.png"
+    },
+    {
+      "engine": "chromium",
+      "slug": "perfect-stack",
+      "input": "Native touchscreen taps",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed.",
+      "screenshot": "docs/qa/originals/perfect-stack-compact-chromium.png"
+    },
+    {
+      "engine": "chromium",
+      "slug": "pocket-snake",
+      "input": "Native touchscreen taps",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed.",
+      "screenshot": "docs/qa/originals/pocket-snake-compact-chromium.png"
+    },
+    {
+      "engine": "chromium",
+      "slug": "pair-garden",
+      "input": "Native touchscreen taps",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed.",
+      "screenshot": "docs/qa/originals/pair-garden-compact-chromium.png"
+    },
+    {
+      "engine": "webkit",
+      "slug": "merge-2048",
+      "input": "Native touchscreen taps",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed.",
+      "screenshot": "docs/qa/originals/merge-2048-compact-webkit.png"
+    },
+    {
+      "engine": "webkit",
+      "slug": "perfect-stack",
+      "input": "Native touchscreen taps",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed.",
+      "screenshot": "docs/qa/originals/perfect-stack-compact-webkit.png"
+    },
+    {
+      "engine": "webkit",
+      "slug": "pocket-snake",
+      "input": "Native touchscreen taps",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed.",
+      "screenshot": "docs/qa/originals/pocket-snake-compact-webkit.png"
+    },
+    {
+      "engine": "webkit",
+      "slug": "pair-garden",
+      "input": "Native touchscreen taps",
+      "result": "Gameplay score, pause/resume, parent restart, visible controls and no iframe scrolling passed.",
+      "screenshot": "docs/qa/originals/pair-garden-compact-webkit.png"
+    }
+  ],
+  "limits": "Browser emulation only; no physical iPhone or Android testing."
+}
