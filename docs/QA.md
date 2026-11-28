@@ -5,7 +5,7 @@ Verified locally on 28 November 2026. The design was approved by the user before
 ## Automated results
 
 - `npm run check`: zero errors, warnings or hints.
-- `npm test`: four passing tests for provider URL/referrer validation, catalog integrity, local artwork and search behavior.
+- `npm test`: five passing tests for provider URL/referrer validation, catalog integrity, local artwork, search behavior, and matching mobile review evidence.
 - `npm run test:browser`: 18 passing tests, nine each in Chromium and mobile WebKit.
 - `npm run build`: static output generated successfully.
 - Local links/assets in built HTML: no missing targets.
@@ -41,6 +41,30 @@ Evidence is in `docs/qa/`: final homepage screenshots, mobile player poster, mob
 
 Their official metadata remains in `docs/provider/` for investigation. Their routes and public thumbnails are excluded from the build.
 
+## Catalog expansion: six additions
+
+The catalog now contains ten games. New candidates were exercised through temporary development-only trial pages using the real GamePlayer and PlayLayout before being added to the catalog. Trial routes were removed before the production build. Official metadata and artwork were taken from the game pages, not assumed from search results: notably, the current Stack Ball listing uses ID `5e3ad8d8da854ba5985ac78212520238`, which differed from the search endpoint's result.
+
+Added after mobile input checks:
+
+- Garden Tales 4 (Puzzle): swapped a strawberry and flower; three fruit cleared, the target decreased and the tutorial advanced.
+- Stack Ball (Arcade): started, pressed/held and released, broke colored platforms, encountered failure and replayed.
+- Drift Boss (Racing/Arcade): completed the interactive hold/release steering tutorial and entered a normal run; Chromium trial ended with score 35.
+- 8 Ball Pro (Sports): selected Easy, aimed and pulled/released the power slider; the Chromium trial broke the rack and changed turns. WebKit checks covered menu taps and cue aiming.
+- Soccer Random (Sports/Arcade): entered a one-player match, used the touch jump/kick area and reached a match result.
+- Moto X3M Pool Party (Racing): selected level one, held the touch throttle, advanced through the course and reached a crash/retry state.
+
+Primary gesture checks used native emulated touch through Chromium's input protocol, including drags and holds. WebKit used native touchscreen taps; continuous touch gestures were additionally simulated by dispatching touch events to the real game canvas because this WebKit automation interface exposes taps but not a native touch-drag operation. Those synthetic events exercise handlers but are not equivalent to trusted physical-device input. The review manifest states the per-game observation and verification scope, rather than claiming every operation passed natively in both engines.
+
+All six also reopened from their actual production-preview catalog pages and reached the provider's Play screen. This final route check is distinct from the earlier gameplay checks and is not treated as proof of gameplay by itself.
+
+Two more candidates excluded:
+
+- Block Puzzle Jewel: a trial touch placement cleared a tutorial row, but the canvas used top-level viewport dimensions inside the smaller embed and tutorial/menu interaction was unreliable. It was not promoted despite the provider's mobile flag.
+- Color Tunnel 2: the portrait embed clipped the game, and touch steering could not be verified reliably, including an expanded-view trial. It was not promoted.
+
+Their metadata is retained for reference, but no route or public artwork ships for either candidate. The larger catalog passes the same 18 Chromium/mobile-WebKit portal tests at 320, 390, 768 and 1440px widths. Individual operation bullets are included for every new title. Review records and screenshots are in `docs/qa/catalog-mobile-verification.json` and `docs/qa/expansion/`.
+
 ## Startup reliability correction
 
 An early browser check could click the server-rendered Play button before its React handler attached. The real control is now disabled until hydration finishes. Subsequent Chromium and WebKit player lifecycle/recovery checks pass.
@@ -48,6 +72,8 @@ An early browser check could click the server-rendered Play button before its Re
 A preview port initially overlapped another local project. No results from that wrong homepage were used. Final checks assert the Sidequest title and use dedicated ports 4399 (development) and 4400 (production preview).
 
 ## Homepage performance sample
+
+This historical sample was captured with the original four-game catalog, before the six-game expansion. It is not a new measurement of the ten-game catalog.
 
 Production preview on localhost, fresh Chrome mobile context, 390px viewport, cache disabled, 150ms emulated latency, 200,000 bytes/sec download and 4× CPU slowdown:
 

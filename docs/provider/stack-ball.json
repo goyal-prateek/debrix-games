@@ -1,0 +1,33 @@
+{
+  "title": "Stack Ball",
+  "company": "Online Games io",
+  "md5": "5e3ad8d8da854ba5985ac78212520238",
+  "width": 460,
+  "height": 720,
+  "mobileMode": "Landscape",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "\u2022 Use mouse to play",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "5e3ad8d8da854ba5985ac78212520238-512x384.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "5e3ad8d8da854ba5985ac78212520238-512x512.jpeg"
+    }
+  ],
+  "description": "Welcome back to another addictive Helix game! All you have to do is to bring down the ball without falling on the black tiles. ",
+  "categories": [
+    "Casual"
+  ],
+  "tags": [
+    "ball",
+    "stack",
+    "stackball"
+  ],
+  "source": "https://gamedistribution.com/games/stack-ball/"
+}

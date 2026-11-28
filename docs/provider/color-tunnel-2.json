@@ -1,0 +1,32 @@
+{
+  "title": "Color Tunnel 2",
+  "company": "Royale Gamers",
+  "md5": "55d85c0725454435a580d77e735ae53a",
+  "width": 960,
+  "height": 600,
+  "mobileMode": "Landscape",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "Left & Right arrow keys",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "55d85c0725454435a580d77e735ae53a-512x512.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "55d85c0725454435a580d77e735ae53a-512x384.jpeg"
+    }
+  ],
+  "description": "Sequel of superhit hypercasual game \"Color Tunnel\".\n\nColor Tunnel 2 is a fast-paced dodging game inspired by Slope and Run 3. You are moving in a tunnel full of color at a blazing speed and need to avoid obstacles in different shapes. \n\nYou need to be very agile and precise to see the position of the incoming obstacle and quickly shift your position away to avoid it. Stay focused and break your record\n",
+  "categories": [
+    "Agility"
+  ],
+  "tags": [
+    "3d",
+    "run"
+  ],
+  "source": "https://gamedistribution.com/games/color-tunnel-2/"
+}

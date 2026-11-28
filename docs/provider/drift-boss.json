@@ -1,0 +1,48 @@
+{
+  "title": "Drift Boss",
+  "company": "MarketJS",
+  "md5": "0a8b51e5eaee42e7b4db83ca00afc92e",
+  "width": 1280,
+  "height": 720,
+  "mobileMode": "Portrait",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "Become the ultimate Drift Boss in this adrenaline-fueled game of precision and anticipation.",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "0a8b51e5eaee42e7b4db83ca00afc92e-1280x720.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "0a8b51e5eaee42e7b4db83ca00afc92e-1280x550.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "0a8b51e5eaee42e7b4db83ca00afc92e-512x512.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "0a8b51e5eaee42e7b4db83ca00afc92e-512x384.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "0a8b51e5eaee42e7b4db83ca00afc92e-200x120.jpg"
+    }
+  ],
+  "description": "In Drift Boss, master the art of controlled chaos as your car hurtles towards the top left corner, requiring your precise clicks or taps to execute perfect drifts to the top right. Anticipate tight spots, earn daily rewards, unlock new car skins through lootboxes, and gear up for the upcoming Easter holidays with an exclusive skin pack.",
+  "categories": [
+    "Casual",
+    "Racing & Driving"
+  ],
+  "tags": [
+    "3d",
+    "car",
+    "drift",
+    "endless",
+    "halloween"
+  ],
+  "source": "https://gamedistribution.com/games/drift-boss/"
+}

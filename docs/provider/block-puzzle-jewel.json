@@ -1,0 +1,33 @@
+{
+  "title": "Block Puzzle Jewel ",
+  "company": "AGED STUDIO LIMITED",
+  "md5": "415961cf27fb44759c184d150b301f54",
+  "width": 800,
+  "height": 600,
+  "mobileMode": "Portrait",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "1. Drag the gem squares into the 9x9 grid\n2. Fill up a row, a column or a grid to eliminate the gems\n3. Eliminate more than one row, column or 3x3 squares at a time\uff0cyou can get more points\n4. When you encounter unsuitable gems, you can put them into the storage grid\n5. When there is no more space to fill the gems, the game is over",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "415961cf27fb44759c184d150b301f54-512x384.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "415961cf27fb44759c184d150b301f54-512x512.jpeg"
+    }
+  ],
+  "description": "This is a fun and simple puzzle gem puzzle game that combines Sudoku and Tetris in one. The game is simple to control and for the most important point is, once you play it, you will love it instantly.\nChallenging block-filling game with brain teasers can sharpen your mind and improve your logical thinking ability, while relieving you the stress of life also making you feel happy.",
+  "categories": [
+    "Puzzle"
+  ],
+  "tags": [
+    "block",
+    "highscore",
+    "tetris"
+  ],
+  "source": "https://gamedistribution.com/games/block-puzzle-jewel/"
+}

@@ -29,7 +29,7 @@ Browser tests reuse a Sidequest development server at port 4399. Check the page 
 ## What is included
 
 - Homepage, all-games page, four category routes, shareable search and empty states.
-- Four real games: Hexa Honey Sort, Basketball Stars, Moto X3M Bike Race Game, Fruity 2048.
+- Ten real games: Hexa Honey Sort, Basketball Stars, Moto X3M Bike Race Game, Fruity 2048, Garden Tales 4, Stack Ball, Drift Boss, 8 Ball Pro, Soccer Random, and Moto X3M Pool Party.
 - Game descriptions, instructions, developer credits and relevant recommendations.
 - Click-to-load player, stable iframe identity, restart confirmation, stop, expanded view, native fullscreen where supported and manual recovery.
 - Static browsing pages without React hydration; only the player loads React. Search has a small route-specific script.
@@ -37,7 +37,7 @@ Browser tests reuse a Sidequest development server at port 4399. Check the page 
 
 ## Extend the catalog
 
-Edit `src/data/games.ts`. It drives routes, category contents, counts, recommendations, search and the sitemap. Obtain the exact game ID, attribution, dimensions and artwork from the official provider listing; retain that source in `docs/provider/`. Test an actual round on mobile before adding a game. The provider's mobile compatibility flag alone is insufficient.
+Edit `src/data/games.ts`. It drives routes, category contents, counts, recommendations, search and the sitemap. Obtain the exact game ID, attribution, dimensions and artwork from the official provider listing; retain that source in `docs/provider/`. Test an actual round on mobile before adding a game. The provider's mobile compatibility flag alone is insufficient. Record the reviewed provider ID, observations, scope and screenshots in `docs/qa/catalog-mobile-verification.json`; the catalog test rejects missing reviews, mismatched IDs and missing evidence files. This guard preserves the review record; it cannot replace live testing.
 
 Create 512×384 and 320×240 WebP thumbnails at `public/images/games/<slug>.webp` and `<slug>-small.webp`. Use the provider's artwork; do not substitute generated art for a game preview. The original collection artwork is separate and links to a category.
 

@@ -1,0 +1,47 @@
+{
+  "title": "Garden Tales 4",
+  "company": "SOFTGAMES \u2013 Mobile Entertainment Services GmbH",
+  "md5": "e27f5122f42b44239f4bb2a90feeed06",
+  "width": 800,
+  "height": 600,
+  "mobileMode": "Portrait",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "Use touch controls or the mouse to swap and match fruits, flowers and plants. Combine at least 3 plants of the same kind to make them disappear. Climb your way up the saga map to increasingly more challenging levels. Use boosters to help you out. Complete Daily Missions and Daily Challenge to earn additional coins and other gifts. Play the best Match 3 Game of all time and enjoy endless hours of fun!",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "e27f5122f42b44239f4bb2a90feeed06-512x384.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "e27f5122f42b44239f4bb2a90feeed06-512x512.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "e27f5122f42b44239f4bb2a90feeed06-1280x720.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "e27f5122f42b44239f4bb2a90feeed06-1280x550.jpg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "e27f5122f42b44239f4bb2a90feeed06-200x120.jpg"
+    }
+  ],
+  "description": "Garden Tales 4 is one of the most anticipated Match 3 releases of the year. This long-awaited 4th sequel boasts 4,000+ incredible levels full of fun and adventure! Your longtime friend gnome Willy needs your help with collecting flowers, fruits and mushrooms in his magical garden. The more flowers and fruits of the same kind you combine, the cooler the extras you get in the game. Turn on the famous catchy soundtrack and dive into this magical adventure in the best Match 3 game there is!",
+  "categories": [
+    "Match-3"
+  ],
+  "tags": [
+    "garden",
+    "levels",
+    "match3",
+    "matching",
+    "singleplayer"
+  ],
+  "source": "https://gamedistribution.com/games/garden-tales-4/"
+}

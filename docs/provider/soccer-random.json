@@ -1,0 +1,42 @@
+{
+  "title": "Soccer Random",
+  "company": "RHM Interactive",
+  "md5": "308d826f20034d7b972f25258c8d0a44",
+  "width": 900,
+  "height": 600,
+  "mobileMode": "Portrait",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "Game Controls:\nPlayer 1: \"W\"\nPlayer 2: \"UP ARROW KEY\"\n\nYou can play the game by touch controls on mobile devices or tablets.",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "308d826f20034d7b972f25258c8d0a44-512x384.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "308d826f20034d7b972f25258c8d0a44-512x512.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "308d826f20034d7b972f25258c8d0a44-1280x720.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "308d826f20034d7b972f25258c8d0a44-1280x550.jpeg"
+    }
+  ],
+  "description": "Football is here with its most funny and random way. In Soccer Random game, try to score a goal by using only one key with different variations from each other! Sometimes you will play on a iced field or you will play on a beach. The goal of the game is, to score five goals and win the game even the balls, players or goal posts change! You can play Soccer Random game either against CPU or against a friend in 2 player gaming mode! Let the soccer match begin!",
+  "categories": [
+    "Football"
+  ],
+  "tags": [
+    "2players",
+    "ball",
+    "physics",
+    "sport"
+  ],
+  "source": "https://gamedistribution.com/games/soccer-random/"
+}

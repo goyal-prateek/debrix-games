@@ -1,0 +1,43 @@
+{
+  "title": "Moto X3M Pool Party",
+  "company": "MadPuffers",
+  "md5": "f804d079d19f44d3b951ead4588e974a",
+  "width": 720,
+  "height": 480,
+  "mobileMode": "Landscape",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "User arrow keys to control",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "f804d079d19f44d3b951ead4588e974a-512x384.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "f804d079d19f44d3b951ead4588e974a-512x512.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "f804d079d19f44d3b951ead4588e974a-1280x720.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "f804d079d19f44d3b951ead4588e974a-1280x550.jpeg"
+    }
+  ],
+  "description": "Moto X3M is an ultimate online bike racing game, which is very suitable for players who love extreme sports. With the different levels in challenges, the extremely dangerous but no less attractive high speed, the game will blow you away with its exciting features. It can help you to have interesting relax time. Welcome to the special \"Pool Party\" version of this awesome bike stunt game.  Have fun with Moto X3M 5 Pool Party!",
+  "categories": [
+    "Racing & Driving"
+  ],
+  "tags": [
+    "dirtbike",
+    "motor",
+    "motorbike",
+    "motorcycle",
+    "stunts"
+  ],
+  "source": "https://gamedistribution.com/games/moto-x3m-pool-party/"
+}

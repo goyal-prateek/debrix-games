@@ -1,0 +1,185 @@
+{
+  "scope": "Basic startup and input acceptance, not long-session performance, FPS or production-domain certification",
+  "games": [
+    {
+      "slug": "hexa-honey-sort",
+      "providerGameId": "4c0f6968cd5a4db1a713445b66e2bd80",
+      "status": "passed",
+      "reviewedOn": "2026-11-28",
+      "scope": "Browser mobile emulation, not physical-device certification",
+      "source": "docs/provider/hexa-honey-sort.json",
+      "chromium": {
+        "input": "Emulated mobile touch",
+        "observation": "Dragged a stack onto a cell.",
+        "screenshot": "docs/qa/hexa-honey-sort-mobile-gameplay.png"
+      },
+      "webkit": {
+        "input": "Mobile WebKit emulation; native menu taps",
+        "observation": "Entered a level and rendered its board.",
+        "screenshot": "docs/qa/hexa-honey-sort-webkit-mobile.png"
+      }
+    },
+    {
+      "slug": "basketball-stars",
+      "providerGameId": "69d78d071f704fa183d75b4114ae40ec",
+      "status": "passed",
+      "reviewedOn": "2026-11-28",
+      "scope": "Browser mobile emulation, not physical-device certification",
+      "source": "docs/provider/basketball-stars.json",
+      "chromium": {
+        "input": "Emulated mobile touch",
+        "observation": "Used mobile movement and shot controls in a match.",
+        "screenshot": "docs/qa/basketball-stars-mobile-gameplay.png"
+      },
+      "webkit": {
+        "input": "Mobile WebKit emulation; native menu taps",
+        "observation": "Entered a quick match using native touch taps.",
+        "screenshot": "docs/qa/basketball-stars-webkit-mobile.png"
+      }
+    },
+    {
+      "slug": "moto-x3m-bike-race-game",
+      "providerGameId": "5b0abd4c0faa4f5eb190a9a16d5a1b4c",
+      "status": "passed",
+      "reviewedOn": "2026-11-28",
+      "scope": "Browser mobile emulation, not physical-device certification",
+      "source": "docs/provider/moto-x3m-bike-race-game.json",
+      "chromium": {
+        "input": "Emulated mobile touch",
+        "observation": "Held the throttle and moved the bike along the course.",
+        "screenshot": "docs/qa/moto-x3m-bike-race-game-mobile-gameplay.png"
+      },
+      "webkit": {
+        "input": "Mobile WebKit emulation; native menu taps",
+        "observation": "Entered and rendered level one.",
+        "screenshot": "docs/qa/moto-x3m-bike-race-game-webkit-mobile.png"
+      }
+    },
+    {
+      "slug": "fruity-2048",
+      "providerGameId": "cb94f21602c64dff95e347fdac3b0380",
+      "status": "passed",
+      "reviewedOn": "2026-11-28",
+      "scope": "Browser mobile emulation, not physical-device certification",
+      "source": "docs/provider/fruity-2048.json",
+      "chromium": {
+        "input": "Emulated mobile touch",
+        "observation": "Swiped tiles; board shifted and a new fruit appeared.",
+        "screenshot": "docs/qa/fruity-2048-mobile-gameplay.png"
+      },
+      "webkit": {
+        "input": "Mobile WebKit emulation; native menu taps",
+        "observation": "Entered and rendered the board.",
+        "screenshot": "docs/qa/fruity-2048-webkit-mobile.png"
+      }
+    },
+    {
+      "slug": "garden-tales-4",
+      "providerGameId": "e27f5122f42b44239f4bb2a90feeed06",
+      "status": "passed",
+      "reviewedOn": "2026-11-28",
+      "scope": "Browser mobile emulation, not physical-device certification",
+      "source": "docs/provider/garden-tales-4.json",
+      "chromium": {
+        "input": "Emulated mobile touch",
+        "observation": "Swapped strawberry and flower; target fell from 11 to 8 and score reached 222.",
+        "screenshot": "docs/qa/expansion/garden-tales-4-chromium.png"
+      },
+      "webkit": {
+        "input": "Mobile viewport; native taps and synthetic touch events for drag/hold where needed",
+        "observation": "Synthetic touch swap cleared the opening match and advanced the tutorial.",
+        "screenshot": "docs/qa/expansion/garden-tales-4-webkit.png"
+      }
+    },
+    {
+      "slug": "stack-ball",
+      "providerGameId": "5e3ad8d8da854ba5985ac78212520238",
+      "status": "passed",
+      "reviewedOn": "2026-11-28",
+      "scope": "Browser mobile emulation, not physical-device certification",
+      "source": "docs/provider/stack-ball.json",
+      "chromium": {
+        "input": "Emulated mobile touch",
+        "observation": "Started a round; held and released to break platforms, observed failure and replay, then additional platform progress.",
+        "screenshot": "docs/qa/expansion/stack-ball-chromium.png"
+      },
+      "webkit": {
+        "input": "Mobile viewport; native taps and synthetic touch events for drag/hold where needed",
+        "observation": "Native tap started a round; synthetic press/hold reacted on the colored platform stack.",
+        "screenshot": "docs/qa/expansion/stack-ball-webkit.png"
+      }
+    },
+    {
+      "slug": "drift-boss",
+      "providerGameId": "0a8b51e5eaee42e7b4db83ca00afc92e",
+      "status": "passed",
+      "reviewedOn": "2026-11-28",
+      "scope": "Browser mobile emulation, not physical-device certification",
+      "source": "docs/provider/drift-boss.json",
+      "chromium": {
+        "input": "Emulated mobile touch",
+        "observation": "Held/released through tutorial; completed tutorial and reached a normal run ending at score 35.",
+        "screenshot": "docs/qa/expansion/drift-boss-chromium.png"
+      },
+      "webkit": {
+        "input": "Mobile viewport; native taps and synthetic touch events for drag/hold where needed",
+        "observation": "Synthetic touch holds completed the interactive steering tutorial; native tap continued.",
+        "screenshot": "docs/qa/expansion/drift-boss-webkit.png"
+      }
+    },
+    {
+      "slug": "8-ball-pro",
+      "providerGameId": "20fa5406b00643128250478502fa5453",
+      "status": "passed",
+      "reviewedOn": "2026-11-28",
+      "scope": "Browser mobile emulation, not physical-device certification",
+      "source": "docs/provider/8-ball-pro.json",
+      "chromium": {
+        "input": "Emulated mobile touch",
+        "observation": "Selected Easy, skipped tutorial, aimed and pulled power slider; balls scattered and turn changed.",
+        "screenshot": "docs/qa/expansion/8-ball-pro-chromium.png"
+      },
+      "webkit": {
+        "input": "Mobile viewport; native taps and synthetic touch events for drag/hold where needed",
+        "observation": "Native taps entered Easy match; synthetic touch input changed cue aim. A full native touch drag is not available in this WebKit harness.",
+        "screenshot": "docs/qa/expansion/8-ball-pro-webkit.png"
+      }
+    },
+    {
+      "slug": "soccer-random",
+      "providerGameId": "308d826f20034d7b972f25258c8d0a44",
+      "status": "passed",
+      "reviewedOn": "2026-11-28",
+      "scope": "Browser mobile emulation, not physical-device certification",
+      "source": "docs/provider/soccer-random.json",
+      "chromium": {
+        "input": "Emulated mobile touch",
+        "observation": "Started one-player match; held playing area, teams jumped/kicked and a match result appeared.",
+        "screenshot": "docs/qa/expansion/soccer-random-chromium.png"
+      },
+      "webkit": {
+        "input": "Mobile viewport; native taps and synthetic touch events for drag/hold where needed",
+        "observation": "Native taps entered a match; synthetic hold exercised the touch jump control.",
+        "screenshot": "docs/qa/expansion/soccer-random-webkit.png"
+      }
+    },
+    {
+      "slug": "moto-x3m-pool-party",
+      "providerGameId": "f804d079d19f44d3b951ead4588e974a",
+      "status": "passed",
+      "reviewedOn": "2026-11-28",
+      "scope": "Browser mobile emulation, not physical-device certification",
+      "source": "docs/provider/moto-x3m-pool-party.json",
+      "chromium": {
+        "input": "Emulated mobile touch",
+        "observation": "Entered level one; held throttle, bike moved through the course, timer advanced and crash/retry prompt appeared.",
+        "screenshot": "docs/qa/expansion/moto-x3m-pool-party-chromium.png"
+      },
+      "webkit": {
+        "input": "Mobile viewport; native taps and synthetic touch events for drag/hold where needed",
+        "observation": "Native taps entered level one; synthetic throttle hold moved bike into course; elapsed time and retry prompt appeared.",
+        "screenshot": "docs/qa/expansion/moto-x3m-pool-party-webkit.png"
+      }
+    }
+  ]
+}

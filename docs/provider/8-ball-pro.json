@@ -1,0 +1,41 @@
+{
+  "title": "8 Ball Pro",
+  "company": "Code This Lab srl",
+  "md5": "20fa5406b00643128250478502fa5453",
+  "width": 1920,
+  "height": 1080,
+  "mobileMode": "Landscape",
+  "mobile": [
+    "ForIOS",
+    "ForAndroid"
+  ],
+  "instruction": "Click drag and release to launch the ball.\nOn mobile drag your finger to rotate the stick, then click drag and release to launch the ball.",
+  "assets": [
+    {
+      "__typename": "AssetType",
+      "name": "20fa5406b00643128250478502fa5453-512x384.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "20fa5406b00643128250478502fa5453-512x512.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "20fa5406b00643128250478502fa5453-1280x550.jpeg"
+    },
+    {
+      "__typename": "AssetType",
+      "name": "20fa5406b00643128250478502fa5453-1280x720.jpeg"
+    }
+  ],
+  "description": "Are you a true fan of Pool games? Test your 8 Ball Pool skills with this Pro version. Challenge the computer or a friend and try to be the first to sink all of your balls and then the black 8 ball",
+  "categories": [
+    "Sports"
+  ],
+  "tags": [
+    "8ball",
+    "challenge",
+    "pool"
+  ],
+  "source": "https://gamedistribution.com/games/8-ball-pro/"
+}

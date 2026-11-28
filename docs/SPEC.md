@@ -1,6 +1,6 @@
 # Sidequest v1 — implementation specification
 
-Status: approved by the user and implemented. Four games retained after live mobile checks; two candidates rejected. See QA.md for evidence and remaining release checks.
+Status: approved by the user and implemented. Initial four games expanded to ten after mobile checks. Four candidates have been excluded across the two batches. See QA.md for evidence and remaining release checks.
 
 ## Objective and scope
 

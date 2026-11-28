@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { games, categories, gamesInCategory, searchGames, gameImage } from '../src/data/games.ts';
 
 test('every game has a unique safe route, provider ID, local image and populated category', () => {
@@ -21,4 +21,20 @@ test('search is case-insensitive, supports multiple words, and handles no matche
   assert.equal(searchGames('impossible title here').length, 0);
   assert.equal(searchGames('').length, games.length);
   assert.ok(searchGames('puzzle').every(game => game.categories.includes('puzzle')));
+});
+
+test('catalog games have a matching mobile review, provider source, and evidence from both engines', () => {
+  const review = JSON.parse(readFileSync('docs/qa/catalog-mobile-verification.json', 'utf8'));
+  for (const game of games) {
+    const entry = review.games.find((item: { slug: string }) => item.slug === game.slug);
+    assert.ok(entry, `Missing mobile review: ${game.slug}`);
+    assert.equal(entry.status, 'passed', `Mobile review did not pass: ${game.slug}`);
+    assert.equal(entry.providerGameId, game.providerGameId, `Review is for a different game: ${game.slug}`);
+    assert.ok(existsSync(entry.source), `Missing official source: ${game.slug}`);
+    assert.equal(JSON.parse(readFileSync(entry.source, 'utf8')).md5, game.providerGameId, `Provider listing is for a different game: ${game.slug}`);
+    for (const engine of ['chromium', 'webkit']) {
+      assert.ok(entry[engine].observation, `Missing ${engine} observation: ${game.slug}`);
+      assert.ok(existsSync(entry[engine].screenshot), `Missing ${engine} evidence: ${game.slug}`);
+    }
+  }
 });
