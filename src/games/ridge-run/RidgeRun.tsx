@@ -1,0 +1,210 @@
+import { useEffect, useRef, useState } from 'react';
+import { createSimulation, stepSimulation, roadHeightAt, STEP, type DriveInput, type Simulation } from './physics';
+import { awardLabel, AIRTIME_RATE, FLIP_POINTS, STUNT_POPUP_SECONDS } from './scoring';
+import { createAmbientMusic } from './music';
+import { drawScene, readPalette } from './render';
+import { usePlayScreen } from './usePlayScreen';
+import { ScoreShare } from './ScoreShare';
+import './ridge-run.tokens.css';
+import './ridge-run.css';
+
+type Mode = 'ready' | 'driving' | 'paused' | 'crashed' | 'fuelout' | 'error';
+type Pedal = keyof DriveInput;
+
+function readHud(sim: Simulation | null) {
+  return { distance: sim?.distance ?? 0, speed: Math.round(Math.abs(sim?.chassis.getLinearVelocity().x ?? 0) * 3.6),
+    grounded: sim?.grounded ?? true, fuel: Math.ceil(sim?.fuel ?? 100), pickupCount: sim?.pickupCount ?? 0,
+    pickupFlash: (sim?.pickupFlash ?? 0) > 0, score: sim?.score ?? 0, award: sim?.stunts.award ?? null };
+}
+
+export default function RidgeRun() {
+  const music = useRef<ReturnType<typeof createAmbientMusic> | null>(null);
+  const musicEnabledRef = useRef(true);
+  const [musicEnabled, setMusicEnabled] = useState(true);
+  const [audioUnavailable, setAudioUnavailable] = useState(false);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const simulation = useRef<Simulation | null>(null);
+  const modeRef = useRef<Mode>('ready');
+  const held = useRef(new Map<string, Pedal>());
+  const dialog = useRef<HTMLDialogElement>(null);
+  const overlayButton = useRef<HTMLButtonElement>(null);
+  const [mode, setMode] = useState<Mode>('ready');
+  const [loaded, setLoaded] = useState(false);
+  const [pedals, setPedals] = useState<DriveInput>({ gas: false, brake: false });
+  const [hud, setHud] = useState(() => readHud(null));
+  const input = (): DriveInput => ({ gas: [...held.current.values()].includes('gas'), brake: [...held.current.values()].includes('brake') });
+  function clearInputs() { held.current.clear(); setPedals(input()); }
+  function syncMusic(playing: boolean) {
+    if (!playing || !musicEnabledRef.current) { music.current?.pause(); return; }
+    try {
+      music.current ??= createAmbientMusic();
+      void music.current.play().catch(() => {
+        musicEnabledRef.current = false; setMusicEnabled(false); setAudioUnavailable(true); music.current?.pause();
+      });
+    } catch {
+      musicEnabledRef.current = false; setMusicEnabled(false); setAudioUnavailable(true);
+    }
+  }
+  function changeMode(next: Mode) {
+    syncMusic(next === 'driving');
+    modeRef.current = next; setMode(next); clearInputs();
+    const sim = simulation.current;
+    if (sim) setHud(readHud(sim));
+  }
+  function pause() { if (modeRef.current === 'driving') changeMode('paused'); }
+  const playScreen = usePlayScreen(pause);
+  function reset() {
+    simulation.current = createSimulation();
+    changeMode('ready');
+  }
+  function pedal(source: string, value?: Pedal) {
+    if (value && modeRef.current === 'driving') held.current.set(source, value);
+    else held.current.delete(source);
+    setPedals(input());
+  }
+
+  useEffect(() => {
+    if (mode !== 'driving') overlayButton.current?.focus({ preventScroll: true });
+  }, [mode, loaded]);
+
+  useEffect(() => {
+    simulation.current = createSimulation();
+    setLoaded(true);
+    const palette = readPalette(canvas.current!);
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0; let last = 0; let accumulator = 0; let lastHud = 0;
+    let currentSim = simulation.current;
+    const camera = { x: 3, y: 1, span: 10, widthSpan: canvas.current!.clientWidth < 600 ? 19 : 25 };
+    function animate(now: number) {
+      const sim = simulation.current!;
+      if (currentSim !== sim) { currentSim = sim; camera.x = 3; camera.y = 1; camera.span = 10; camera.widthSpan = canvas.current!.clientWidth < 600 ? 19 : 25; accumulator = 0; }
+      const elapsed = last ? (now - last) / 1000 : 0;
+      last = now;
+      if (modeRef.current === 'driving') {
+        if (elapsed > 0.25) { pause(); accumulator = 0; }
+        else {
+          accumulator += Math.min(elapsed, STEP * 5);
+          while (accumulator >= STEP && modeRef.current === 'driving') {
+            stepSimulation(sim, input()); accumulator -= STEP;
+            if (sim.status !== 'driving') changeMode(sim.status);
+          }
+          const p = { x: sim.chassis.getPosition().x + sim.origin, y: sim.chassis.getPosition().y };
+          const blend = 1 - Math.exp(-elapsed * 5);
+          camera.x += (p.x + Math.max(0, sim.chassis.getLinearVelocity().x) * 0.15 - camera.x) * blend;
+          const road = roadHeightAt(sim, p.x);
+          camera.y += (Math.min(p.y, road + 2.3) - camera.y) * blend;
+          const span = 10 + Math.min(8, Math.max(0, p.y - road - 2) * 1.3);
+          camera.span += (span - camera.span) * blend;
+          const bridgeAhead = [...sim.chunks.values()].some(chunk => chunk.bridge && chunk.bridge.start < p.x + 22 && chunk.bridge.end > p.x - 5);
+          const widthSpan = (canvas.current!.clientWidth < 600 ? 19 : 25) + (bridgeAhead ? 10 : 0);
+          camera.widthSpan += (widthSpan - camera.widthSpan) * blend;
+        }
+      } else accumulator = 0;
+      if (canvas.current) drawScene(canvas.current, sim, camera, modeRef.current === 'driving' ? accumulator / STEP : 1, palette, motionPreference.matches);
+      if (now - lastHud > 100) {
+        setHud(readHud(sim));
+        lastHud = now;
+      }
+      frame = requestAnimationFrame(animate);
+    }
+    function keydown(event: KeyboardEvent) {
+      if (event.metaKey || event.ctrlKey || event.altKey || document.querySelector('.ridge-prototype dialog[open]')) return;
+      const target = event.target as HTMLElement;
+      const value = ['ArrowRight', 'KeyD'].includes(event.code) ? 'gas'
+        : ['ArrowLeft', 'KeyA'].includes(event.code) ? 'brake'
+        : ['Space', 'Enter'].includes(event.code) ? target.dataset.pedal as Pedal | undefined : undefined;
+      if (value && modeRef.current === 'driving') { event.preventDefault(); pedal(event.code, value); }
+      if (['KeyP', 'Escape'].includes(event.code) && !event.repeat) {
+        if (modeRef.current === 'driving') { event.preventDefault(); pause(); }
+      }
+    }
+    const keyup = (event: KeyboardEvent) => pedal(event.code);
+    const hide = () => { if (document.hidden) { pause(); music.current?.pause(true); } };
+    const blur = () => { clearInputs(); pause(); };
+    const leave = () => { blur(); music.current?.dispose(); music.current = null; };
+    const restored = (event: PageTransitionEvent) => { if (event.persisted) reset(); };
+    window.addEventListener('keydown', keydown); window.addEventListener('keyup', keyup);
+    window.addEventListener('blur', blur); window.addEventListener('pagehide', leave);
+    window.addEventListener('pageshow', restored); document.addEventListener('visibilitychange', hide);
+    frame = requestAnimationFrame(animate);
+    return () => {
+      cancelAnimationFrame(frame); held.current.clear(); simulation.current = null; music.current?.dispose(); music.current = null;
+      window.removeEventListener('keydown', keydown); window.removeEventListener('keyup', keyup);
+      window.removeEventListener('blur', blur); window.removeEventListener('pagehide', leave);
+      window.removeEventListener('pageshow', restored); document.removeEventListener('visibilitychange', hide);
+    };
+  }, []);
+
+  const heading = { ready: 'Take it for a drive.', paused: 'Brakes on. Take a breath.', crashed: 'A rough landing.',
+    fuelout: 'Out of fuel. A good little run.', error: 'The simulation stopped.', driving: '' }[mode];
+  return <main ref={playScreen.container} id="main" className="ridge-prototype" data-expanded={playScreen.expanded}>
+    <header className="ridge-heading"><a href="/">DEBRIX GAMES</a><span>COUNTRYSIDE / ENDLESS</span>
+      <h1>Ridge Run</h1><p>A little buggy. A big sky. One more hill.</p></header>
+    <div className="ridge-screen-tools">
+      <p className="ridge-expand-hint">Expand the game and rotate your phone sideways for a wider view.</p>
+      <p className="ridge-rotate-hint">Rotate your phone sideways for a wider view.</p>
+      <button disabled={!loaded} onClick={() => void playScreen.toggle()}>{playScreen.expanded ? 'Exit expanded view' : 'Expand game'}</button>
+    </div>
+    <section className="ridge-player" aria-label="Ridge Run endless drive" data-mode={mode}>
+      <div className="ridge-hud">
+        <div><span>Distance</span><strong data-testid="ridge-distance">{hud.distance < 10000 ? `${hud.distance} m` : `${(hud.distance / 1000).toFixed(1)} km`}</strong></div>
+        <div className="ridge-score" data-boost={!!hud.award}><span title="Current run: distance plus landed stunt bonuses">Score</span><strong data-testid="ridge-score">{hud.score.toLocaleString()}</strong></div>
+        <div className="ridge-speed"><span>Speed</span><strong>{hud.speed} km/h</strong></div>
+        <div className="ridge-fuel" data-low-fuel={hud.fuel <= 25}><span>Fuel</span><strong data-testid="ridge-fuel">{hud.fuel}%</strong>
+          <span className="ridge-fuel-bar" aria-hidden="true"><span style={{ width: `${hud.fuel}%` }} /></span></div>
+        <span className="ridge-contact">{hud.grounded ? 'Tires on ground' : 'Airborne'}</span>
+        <button disabled={mode !== 'driving' && mode !== 'paused'} onClick={() => mode === 'paused' ? changeMode('driving') : pause()}>{mode === 'paused' ? 'Resume' : 'Pause'}</button>
+      </div>
+      <div className="ridge-stage">
+        <canvas ref={canvas} aria-label="Pip, a helmeted driver in a terracotta buggy, crossing a sandy road with sage mountains and pine trees behind" role="img" />
+        {hud.award && <div key={hud.award.id} className="ridge-stunt-popup" data-testid="landing-popup" role="status" aria-atomic="true"
+          style={{ animationDuration: `${STUNT_POPUP_SECONDS}s` }}>
+          <span className="ridge-stunt-title">Landed!</span><strong>+{hud.award.points.toLocaleString()}</strong><span>{awardLabel(hud.award)}</span>
+        </div>}
+        {mode !== 'driving' && <div className="ridge-overlay"><div className="ridge-overlay-panel"><div role="status"><h2>{heading}</h2>
+          <p>{mode === 'ready' ? 'Find your rhythm. Grab fuel. Keep rolling.'
+            : mode === 'paused' ? 'Your current run is paused. Resume when you’re ready.'
+            : mode === 'error' ? 'Start a fresh run to try again.' : `${hud.score.toLocaleString()} points · ${hud.distance} m this run. Try a different pace on the next attempt.`}</p></div>
+          <button ref={overlayButton} disabled={!loaded} className="ridge-primary" onClick={() => {
+            if (mode === 'paused' || mode === 'ready') changeMode('driving');
+            else { reset(); changeMode('driving'); }
+          }}>{mode === 'ready' ? 'Start driving' : mode === 'paused' ? 'Resume driving' : 'Try again'}</button>
+        </div></div>}
+      </div>
+      <div className="ridge-pedals">{(['brake', 'gas'] as const).map(value => <button key={value}
+        data-pedal={value} aria-pressed={pedals[value]} disabled={mode !== 'driving'}
+        onClick={event => { if (event.detail === 0) {
+          const source = `assist:${value}`;
+          pedal(source, held.current.has(source) ? undefined : value);
+        } }}
+        onContextMenu={event => event.preventDefault()}
+        onPointerDown={event => { if (event.button !== 0) return; event.currentTarget.setPointerCapture(event.pointerId); pedal(`pointer:${event.pointerId}`, value); }}
+        onPointerUp={event => pedal(`pointer:${event.pointerId}`)}
+        onPointerCancel={event => pedal(`pointer:${event.pointerId}`)}
+        onLostPointerCapture={event => pedal(`pointer:${event.pointerId}`)}
+        onBlur={() => { for (const [source, active] of held.current) if (active === value && !source.startsWith('pointer:')) held.current.delete(source); setPedals(input()); }}>
+        <strong>{value === 'gas' ? 'Gas' : 'Brake'}</strong><span>{value === 'gas' ? '→ / D · nose up in air' : '← / A · nose down in air'}</span>
+      </button>)}</div>
+    </section>
+    <div className="ridge-run-feedback" role="status">{hud.fuel === 0 && mode === 'driving' ? 'Tank empty — coast to fuel if you can.'
+      : hud.pickupFlash ? '+24 fuel. Keep rolling.' : hud.fuel <= 25 && mode === 'driving' ? 'Fuel is running low. Look for the fuel cans.' : ''}</div>
+    <div className="ridge-footer"><p>Live run only. Refresh or leave to start fresh.</p><div className="ridge-run-tools"><button disabled={!loaded} aria-label={musicEnabled ? 'Mute music' : 'Enable music'} aria-pressed={musicEnabled}
+      onClick={() => { musicEnabledRef.current = !musicEnabledRef.current; setMusicEnabled(musicEnabledRef.current); setAudioUnavailable(false); syncMusic(modeRef.current === 'driving'); }}>
+      Music {musicEnabled ? 'on' : 'off'}</button><button disabled={mode === 'ready'} onClick={() => {
+      if (mode === 'driving' || mode === 'paused') { pause(); dialog.current?.showModal(); }
+      else reset();
+    }}>Restart run</button><ScoreShare disabled={!loaded || mode === 'ready'} pause={pause} scene={canvas}
+      getRun={() => ({ score: simulation.current?.score ?? 0, distance: simulation.current?.distance ?? 0 })} /></div></div>
+    {audioUnavailable && <p role="status">Music is unavailable right now. You can keep driving.</p>}
+    <section className="ridge-instructions"><h2>How to play</h2><ul>
+      <li>Hold Gas or → / D to accelerate. Release to coast.</li><li>Hold Brake or ← / A to slow down. Both pedals together brake.</li>
+      <li>In the air, Gas lifts the nose; Brake lowers it. Both together give neutral balance input.</li>
+      <li>Each metre earns 1 point. Land on both wheels to bank {AIRTIME_RATE} points per second airborne and {FLIP_POINTS} per full flip.</li>
+      <li>Drive through fuel cans to refill. An empty tank cuts the engine; you can still coast and brake.</li>
+      <li>Release Gas before a crest. Use the pedals in the air to rotate and land on your wheels.</li><li>Slow down for hanging bridges. An upside-down landing or a fall into the ravine ends the run.</li><li>Press P or Escape to pause. Select Resume to continue.</li>
+    </ul><p>Ramps, rolling hills and suspended bridges reward pacing and airborne balance. Soft music starts with your drive; use Music to mute it.</p></section>
+    <dialog ref={dialog} onCancel={() => changeMode('paused')}><h2>Start a fresh run?</h2><p>Your current distance will be cleared.</p>
+      <div className="ridge-dialog-actions"><button autoFocus onClick={() => { dialog.current?.close(); changeMode('paused'); }}>Keep paused</button>
+        <button className="ridge-primary" onClick={() => { dialog.current?.close(); reset(); }}>Start fresh</button></div></dialog>
+  </main>;
+}

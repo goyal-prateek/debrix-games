@@ -1,0 +1,21 @@
+.ridge-prototype {
+  --ridge-sky: #e6eee8;
+  --ridge-cloud: #fffaf0;
+  --ridge-sun: #ebcb85;
+  --ridge-distant: #c4d4cc;
+  --ridge-ridge: #a4bbb0;
+  --ridge-hill: #849e88;
+  --ridge-tree: #607f69;
+  --ridge-ground: #be9674;
+  --ridge-strata: #a98264;
+  --ridge-road: #f4dfb8;
+  --ridge-grass: #71845b;
+  --ridge-ink: #30372e;
+  --ridge-car: #c64f34;
+  --ridge-trim: #fff0d0;
+  --ridge-glass: #c3dcd5;
+  --ridge-metal: #95a59c;
+  --ridge-tire: #2e352e;
+  --ridge-skin: #e4b182;
+  --ridge-helmet: #e1ad46;
+}
