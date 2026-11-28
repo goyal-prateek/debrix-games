@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { originalGames } from '../src/data/originals.ts';
 import { games, categories, gamesInCategory, searchGames, gameImage } from '../src/data/games.ts';
 
 test('every game has a unique safe route, provider ID, local image and populated category', () => {
@@ -38,5 +39,14 @@ test('catalog games have a matching mobile review, provider source, and evidence
       assert.ok(entry[engine].observation, `Missing ${engine} observation: ${game.slug}`);
       assert.ok(existsSync(entry[engine].screenshot), `Missing ${engine} evidence: ${game.slug}`);
     }
+  }
+});
+
+test('candidate originals have their full-size and mobile covers before release', () => {
+  for (const game of originalGames) {
+    const image = gameImage(game);
+    assert.ok(existsSync(`public${image}`), `Missing candidate cover: ${game.slug}`);
+    assert.ok(existsSync(`public${image.replace('.webp', '-small.webp')}`), `Missing mobile cover: ${game.slug}`);
+    assert.ok(existsSync(`src/pages/originals/${game.slug}.astro`), `Missing candidate document: ${game.slug}`);
   }
 });

@@ -18,6 +18,7 @@ export type Game = {
   orientation: 'portrait' | 'landscape';
   width: number;
   height: number;
+  playerMinHeight?: number;
   summary: string;
   description: string;
   controls: string[];

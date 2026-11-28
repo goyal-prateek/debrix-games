@@ -1,6 +1,30 @@
 import type { Game } from "./games";
 export const originalGames: Game[] = [
   {
+    slug: "block-grove",
+    title: "Block Grove",
+    categories: ["puzzle"],
+    developer: "Debrix Games",
+    provider: "original",
+    providerGameId: "block-grove",
+    orientation: "portrait",
+    width: 440,
+    height: 740,
+    playerMinHeight: 560,
+    summary: "A little space. A satisfying clear.",
+    description:
+      "Fit three offered shapes into an eight-by-eight grove. Complete rows or columns to clear them together, creating room for the next set. Each placed cell earns one point and each full line adds ten. Pieces keep their orientation; the run ends when none of your remaining shapes fits.",
+    controls: [
+      "Select: tap one of the three shape offers.",
+      "Preview: tap an anchor cell, then tap Place piece to confirm a valid footprint.",
+      "Drag instead: drag a shape onto the board. Its anchor sits just above your finger; release to place.",
+      "Use a keyboard: focus the board, move the preview with arrow keys and press Enter to place. Escape cancels the preview.",
+      "Clear lines: fill any row or column. Use all three shapes to deal the next set.",
+      "Pause: tap the pause button. Play again starts a fresh board after no moves remain.",
+    ],
+    tip: "Leave room for wide pieces; a small gap can be harder to fill than an open corner.",
+  },
+  {
     slug: "orbit-dodge",
     title: "Orbit Dodge",
     categories: ["arcade"],

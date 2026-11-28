@@ -25,8 +25,28 @@ Tests: `npm test`, `npm run check`, `npm run build`, and `npm run test:browser` 
 ## Checkpoints
 
 - [x] Arrow Garden designed, implemented, live-reviewed and catalogued.
-- [ ] Pocket Hoops designed, implemented, live-reviewed and catalogued.
+- [x] Pocket Hoops designed, implemented, live-reviewed and catalogued.
 - [ ] Orbit Dodge designed, implemented, live-reviewed and catalogued.
 - [ ] Block Grove designed, implemented, live-reviewed and catalogued.
 
 Arrow Garden: candidate commit 128509e passed 29 unit checks and 60 browser checks. Native touch review and six focused live checks passed on games.debrix.io before catalog release ebd98d3 (workflow 46193277542). Public catalog card and real player smoke passed after deployment. Evidence is in docs/qa/originals/verification.json.
+
+## Orbit Dodge design and local verification
+
+The design in `docs/design/batch-two/orbit-dodge.svg` was inspected before its rules/component were written. The entire arena accepts dragging; the orb follows 24 screen pixels above a touch, avoiding finger occlusion. Direction buttons nudge; held arrow keys move continuously. Input clears on pause, blur, release and cancellation. Deterministic waves warn for 650ms at the rim before entering. Collision checks sweep relative movement in substeps, preventing a fast orb from skipping through a hazard. Canvas drawing uses capped pixel density and a bounded hazard list. Reduced motion keeps essential movement and static warnings; no camera shake or flashing.
+
+Candidate 1519ac5 passed 64 unit checks, 68 browser checks, Astro type checking and production build locally. These counts include the existing library; focused Orbit Dodge coverage runs in both Chromium and mobile WebKit. Live review and catalog inclusion remain separate checkpoints.
+
+## Block Grove placement design
+
+The inspected board/control design is `docs/design/batch-two/block-grove.svg`. The 8×8 grid uses fixed fractions in both axes and never reflows when filled or cleared. Select a 44px-or-larger offer, tap an anchor and inspect the preview, then use Place piece. The board cells are intentionally finer than 44px on narrow screens; placement always has a large explicit confirmation control. Keyboard users move one focused anchor with arrow keys and commit with Enter. No implicit rotation. Dragging is optional: the anchor footprint sits 32 screen pixels above the finger, with pointer capture and cancellation. A tap on an offer cannot accidentally place it.
+
+Ready: three offers, blank board, zero score. Selected: an outlined offer and valid/invalid footprint, with a textual fit message. Invalid: no state or score change, retain selection and allow another anchor. Successful placement: use exactly one offer, award one point per cell, then ten points per completed line. Simultaneous full rows and columns use one cleared-cell union. Clearing: fade old tiles over a logically cleared board for 140ms; input remains responsive. Pause freezes decorative feedback and disables placement. Reduced motion hides clearing ghosts. No moves: only when none of the remaining offers fits anywhere, show immediate Play again. After all three offers are used, deal the next three before testing available moves.
+
+The player can request 560px of vertical space for Block Grove so the board, tray, message and large confirmation controls fit without an internal scrollbar. Other titles retain the default player height. Landscape uses the shared two-column control/scene layout. Verify a real row clear, an invalid placement, dealing, game over, retry and canceled drag; check live touch input on both engines before catalog inclusion.
+
+Pocket Hoops: public card, Sports category and actual basket scoring passed in Chromium and WebKit after successful workflow 46194935376. Live review evidence is in docs/qa/originals/verification.json.
+
+Orbit Dodge: candidate workflow 46195163031 succeeded. Native mobile emulation and four focused HTTPS checks passed before catalog inclusion, with actual movement, waves, collision/retry and pause/resume. Evidence is in docs/qa/originals/verification.json. A short 4× CPU Chromium profile measured 152 frame callbacks at 0.7ms p95 (1ms maximum); this is a render-loop sample, not a physical-device frame-rate guarantee.
+
+Block Grove: the inspected SVG/PNG preceded implementation. Pure placement/scoring rules are separate from React input/rendering. The shared player accepts an optional per-game minimum height; Block Grove uses 560px while existing titles retain 480px. Local validation passed 69 unit checks, clean type/build checks and the complete browser suite (107 passed; one existing Chromium-only multitouch check skipped on WebKit). Actual row clear, no-moves game over, precision placement, drag/cancel, keyboard, restart, pause and reduced motion passed in both engines. Live review remains required before catalog release.

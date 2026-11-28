@@ -1,0 +1,149 @@
+.grove-scene {
+  width: min(100%, max(220px, calc(100dvh - 370px)));
+  margin: auto;
+}
+.original-game[data-embedded] .grove-scene {
+  width: min(100%, max(160px, calc(100dvh - 256px)));
+}
+.grove-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  padding: 5px;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: var(--game-sage);
+  touch-action: none;
+}
+.grove-row {
+  display: contents;
+}
+.grove-cell,
+.grove-ghost {
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 3px;
+  background: #d9e0d0;
+  padding: 0;
+  appearance: none;
+}
+.grove-cell {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.grove-cell[data-value="1"],
+.grove-ghost[data-value="1"] {
+  background: #bd6a47;
+}
+.grove-cell[data-value="2"],
+.grove-ghost[data-value="2"] {
+  background: #596e50;
+}
+.grove-cell[data-value="3"],
+.grove-ghost[data-value="3"] {
+  background: #dfb261;
+}
+.grove-cell[data-value="4"],
+.grove-ghost[data-value="4"] {
+  background: #718e91;
+}
+.grove-cell[data-preview="valid"] {
+  background: #596e50;
+  box-shadow: inset 0 0 0 2px #fffaf2;
+}
+.grove-cell[data-preview="invalid"] {
+  background: repeating-linear-gradient(45deg, #bd351a 0 3px, #fffaf2 3px 6px);
+}
+.grove-cell:focus-visible {
+  outline: 2px solid #202c31;
+  outline-offset: 1px;
+  z-index: 1;
+}
+.grove-clears {
+  position: absolute;
+  inset: 5px;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  pointer-events: none;
+}
+.grove-ghost {
+  animation: grove-clear 140ms ease-out forwards;
+}
+@keyframes grove-clear {
+  to {
+    transform: scale(0.65);
+    opacity: 0;
+  }
+}
+.grove-offers {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.grove-offer {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface);
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+.grove-offer svg {
+  width: 64px;
+  max-width: 100%;
+  height: 48px;
+  display: block;
+  margin: auto;
+  fill: #bd6a47;
+}
+.grove-offer[aria-pressed="true"] {
+  background: #d9e0d0;
+  border: 2px solid #596e50;
+}
+.grove-offer[aria-pressed="true"] svg {
+  fill: #364b37;
+}
+.grove-offer:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.grove-offer:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .grove-ghost {
+    display: none;
+  }
+}
+@media (min-width: 600px) and (max-height: 500px) {
+  .grove-scene,
+  .original-game[data-embedded] .grove-scene {
+    width: min(100%, max(160px, calc(100dvh - 100px)));
+  }
+}
+.grove-cell[data-placed] {
+  animation: grove-place 120ms ease-out;
+}
+@keyframes grove-place {
+  from {
+    transform: scale(0.85);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grove-cell[data-placed] {
+    animation: none;
+  }
+}
