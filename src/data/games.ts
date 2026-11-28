@@ -18,7 +18,7 @@ export type Game = {
   height: number;
   summary: string;
   description: string;
-  controls: string;
+  controls: string[];
   tip: string;
 };
 
@@ -29,7 +29,11 @@ export const games: Game[] = [
     orientation: 'landscape', width: 1280, height: 720,
     summary: 'Bring a little order to the honeycomb.',
     description: 'Place colorful stacks on a honeycomb board and watch matching tiles find each other. Groups of ten or more clear away and move you toward the level goal. With only so many empty spaces, a thoughtful placement can set up a satisfying chain.',
-    controls: 'Drag a stack onto an empty cell. Neighboring stacks with matching top tiles combine automatically.',
+    controls: [
+      'Place a stack: drag it onto an empty honeycomb cell.',
+      'Combine tiles: place matching colors next to each other. They merge automatically.',
+      'Clear a stack: collect 10 or more matching tiles together.',
+    ],
     tip: 'Keep a few cells open. Space is just as useful as a big matching stack.',
   },
   {
@@ -38,7 +42,14 @@ export const games: Game[] = [
     orientation: 'landscape', width: 920, height: 480,
     summary: 'Big heads. Bigger three-pointers.',
     description: 'Pick a team and take to the court for quick basketball matches. Balance attacking runs with blocks and steals, and save your special shot for the right moment. A good choice when your break needs a little more competition.',
-    controls: 'Desktop: arrow keys to move and jump, Down to block, X to shoot or steal, Z for a supershot. On mobile, use the on-screen controls.',
+    controls: [
+      'Move: press the Left or Right Arrow key.',
+      'Jump: press the Up Arrow key.',
+      'Block or fake a shot: press the Down Arrow key.',
+      'Shoot or steal: press X.',
+      'Use a supershot: press Z when it is charged.',
+      'On mobile: tap the on-screen movement and action buttons.',
+    ],
     tip: 'Playing on a phone? Turn it sideways or use Expand for more room around the court.',
   },
   {
@@ -47,7 +58,13 @@ export const games: Game[] = [
     orientation: 'landscape', width: 720, height: 480,
     summary: 'A few flips. A few spectacular landings.',
     description: 'Race a stunt bike through obstacle courses built for daring jumps and quick retries. Balance in the air, learn the hazards, and try to shave a little time off your run. Checkpoints keep the next attempt close at hand.',
-    controls: 'Desktop: arrow keys to accelerate, brake, and balance; Space to respawn. On mobile, use the game’s touch buttons.',
+    controls: [
+      'Accelerate: hold the Up Arrow key.',
+      'Brake: press the Down Arrow key.',
+      'Balance the bike: press the Left or Right Arrow key.',
+      'Restart at the last checkpoint: press Space.',
+      'On mobile: use the on-screen throttle, brake, and balance buttons.',
+    ],
     tip: 'Ease off before landing. A controlled landing often beats one extra flip.',
   },
   {
@@ -57,7 +74,11 @@ export const games: Game[] = [
     orientation: 'portrait', width: 1024, height: 768,
     summary: 'Same clever puzzle. Freshly squeezed.',
     description: 'Slide the board to bring matching fruit together. Each pair becomes a bigger fruit, creating a bright twist on the classic merging puzzle. Plan a few moves ahead: the round ends when the board fills and no useful moves remain.',
-    controls: 'Swipe to move the tiles. Matching fruit merge when they meet. Use the game’s keyboard controls on desktop.',
+    controls: [
+      'Move the tiles: swipe up, down, left, or right.',
+      'Merge fruit: slide two identical fruit tiles into each other.',
+      'Keep playing: leave space for new tiles. A full board with no moves ends the round.',
+    ],
     tip: 'Pick a corner for your biggest fruit and build the rest of your board around it.',
   },
 ];

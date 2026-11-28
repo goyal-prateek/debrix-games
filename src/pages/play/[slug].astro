@@ -11,7 +11,7 @@ const related = games.filter(other => other.slug !== game.slug).sort((a,b) => Nu
   <div class="game-heading"><div><p class="eyebrow">TAKE A LITTLE BREAK</p><h1>{game.title}</h1></div><a class="game-genre" href={`/category/${game.categories[0]}/`}>{categoryTitle(game.categories[0])}</a></div>
   <p class="game-byline">By {game.developer} <span aria-hidden="true">·</span> Provided by <a href={providerSource(game)} target="_blank" rel="noopener noreferrer">GameDistribution</a></p>
   <GamePlayer game={game} client:load />
-  <div class="game-information"><section><h2>A little about the game</h2><p>{game.description}</p></section><section><h2>How to play</h2><p>{game.controls}</p><p class="game-tip"><strong>A little tip</strong>{game.tip}</p></section></div>
+  <div class="game-information"><section><h2>A little about the game</h2><p>{game.description}</p></section><section><h2>How to play</h2><ul class="game-controls">{game.controls.map(control => <li>{control}</li>)}</ul><p class="game-tip"><strong>A little tip</strong>{game.tip}</p></section></div>
   <section class="catalog-section"><div class="section-header"><h2>Your next good game</h2><a class="text-link" href="/games/">Browse all games</a></div><div class="game-grid">{related.map(other => <GameCard game={other} />)}</div></section>
 </PlayLayout>
 <style>
@@ -25,6 +25,8 @@ const related = games.filter(other => other.slug !== game.slug).sort((a,b) => Nu
   .game-information { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; border-top: 1px solid var(--color-border); padding-top: 1.5rem; }
   .game-information h2 { font-size: 1.75rem; margin-bottom: .75rem; }
   .game-information p { color: var(--color-muted); font-size: .9375rem; }
+  .game-controls { margin: 0; padding-left: 1.25rem; color: var(--color-muted); font-size: .9375rem; }
+  .game-controls li + li { margin-top: .5rem; }
   .game-tip { margin-top: 1rem; border-left: 2px solid var(--color-accent); padding-left: 1rem; }
   .game-tip strong { display: block; font-size: .75rem; color: var(--color-foreground); margin-bottom: .25rem; }
   @media (max-width: 600px) { .game-heading { align-items: start; } .game-heading .eyebrow { font-size: .625rem; } .game-genre { font-size: .75rem; padding-inline: .625rem; } .game-information { grid-template-columns: 1fr; gap: 1.5rem; } }
