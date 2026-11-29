@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, useImperativeHandle, type Ref, type RefObject } from 'react';
 import { createScoreCard, createScoreShare } from './share';
 
 type Run = { score: number; distance: number };
 type Snapshot = Run & ReturnType<typeof createScoreShare>;
-export function ScoreShare({ disabled, pause, getRun, scene }: {
+export type ScoreShareHandle = { open: () => void };
+export function ScoreShare({ disabled, pause, getRun, scene, ref, hideTrigger = false }: {
+  ref?: Ref<ScoreShareHandle>; hideTrigger?: boolean;
   disabled: boolean; pause: () => void; getRun: () => Run; scene: RefObject<HTMLCanvasElement | null>;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -31,13 +33,16 @@ export function ScoreShare({ disabled, pause, getRun, scene }: {
       if (!(error instanceof Error && error.name === 'AbortError')) setStatus('Sharing unavailable. Try WhatsApp, copy, or save the image.');
     } finally { setBusy(false); }
   }
+  function open() {
+    if (disabled) return;
+    pause(); const run = getRun();
+    const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href || location.href;
+    setSnapshot({ ...run, ...createScoreShare(run.score, run.distance, url) });
+    setImage(null); setStatus(''); dialog.current?.showModal();
+  }
+  useImperativeHandle(ref, () => ({ open }));
   return <>
-    <button disabled={disabled} onClick={() => {
-      pause(); const run = getRun();
-      const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href || location.href;
-      setSnapshot({ ...run, ...createScoreShare(run.score, run.distance, url) });
-      setImage(null); setStatus(''); dialog.current?.showModal();
-    }}>Share score</button>
+    {!hideTrigger && <button disabled={disabled} onClick={open}>Share score</button>}
     <dialog className="ridge-share-dialog" ref={dialog} aria-labelledby="ridge-share-title" onClose={() => { setSnapshot(null); setImage(null); setStatus(''); }}>
       <h2 id="ridge-share-title">Share your run</h2>
       <label htmlFor="ridge-share-message">Score and game link</label>

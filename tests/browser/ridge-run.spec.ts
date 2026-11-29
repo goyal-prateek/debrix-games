@@ -41,7 +41,7 @@ test('drives with keyboard, pauses deliberately, confirms restart and loses prog
 
 test('two touch pedals can be held and cancelled independently', async ({ browser, browserName, baseURL }) => {
   test.skip(browserName !== 'chromium', 'Native multi-touch injection uses Chromium CDP; WebKit pointer handling is covered separately.');
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const context = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true });
   const page = await context.newPage();
   await page.goto(`${baseURL}/originals/ridge-run/`);
   await page.getByRole('button', { name: 'Expand game', exact: true }).click();
@@ -216,8 +216,8 @@ test('audio failure leaves the endless game playable', async ({ page }) => {
 test('an empty tank ends a stationary run and retry resets fuel and distance', async ({ page }) => {
   await page.clock.install();
   await page.goto('/originals/ridge-run/');
-  await page.getByRole('button', { name: 'Mute music' }).click();
   await page.getByRole('button', { name: 'Start driving', exact: true }).click();
+  await page.getByRole('button', { name: 'Mute music' }).click();
   await page.clock.runFor(80000);
   await expect(page.getByRole('heading', { name: 'Out of fuel. A good little run.' })).toBeVisible();
   await expect(page.getByTestId('ridge-fuel')).toHaveText('0%');
@@ -330,8 +330,8 @@ test('expanded play works when native fullscreen is unavailable or rejected', as
   await page.getByRole('button', { name: 'Expand game', exact: true }).click();
   await expect(page.locator('.ridge-prototype')).toHaveAttribute('data-expanded', 'true');
   await expect(page.getByRole('button', { name: 'Start driving', exact: true })).toBeVisible();
-  const gas = (await page.locator('[data-pedal="gas"]').boundingBox())!;
-  expect(gas.y + gas.height).toBeLessThanOrEqual(740);
+  const start = (await page.getByRole('button', { name: 'Start driving', exact: true }).boundingBox())!;
+  expect(start.y + start.height).toBeLessThanOrEqual(740);
   const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(result.violations).toEqual([]);
   await page.getByRole('button', { name: 'Exit expanded view', exact: true }).click();
@@ -375,7 +375,7 @@ test('share score pauses and snapshots the live run, copies its link, and clears
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text: string) => { (window as any).__copiedScore = text; } } });
   });
   await page.goto('/originals/ridge-run/?score=999999#old-run');
-  await expect(page.getByRole('button', { name: 'Share score', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Share score', exact: true, includeHidden: true })).toBeDisabled();
   await page.getByRole('button', { name: 'Start driving', exact: true }).click();
   await page.keyboard.down('ArrowRight');
   await expect.poll(async () => parseInt(await page.getByTestId('ridge-distance').innerText())).toBeGreaterThan(2);
@@ -402,7 +402,7 @@ test('share score pauses and snapshots the live run, copies its link, and clears
   await page.getByRole('button', { name: 'Restart run', exact: true }).click();
   await page.getByRole('button', { name: 'Start fresh' }).click();
   await expect(page.getByTestId('ridge-score')).toHaveText('0');
-  await expect(page.getByRole('button', { name: 'Share score', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Share score', exact: true, includeHidden: true })).toBeDisabled();
 });
 
 test('native share includes score and URL, handles cancellation, and can share the PNG card', async ({ page }) => {
@@ -480,4 +480,77 @@ test('blocked clipboard leaves a selectable score message and expanded landscape
   await expect(dialog).not.toBeVisible();
   await expect(page.locator('.ridge-prototype')).toHaveAttribute('data-expanded', 'true');
   await expect(page.getByRole('button', { name: 'Resume driving', exact: true })).toBeVisible();
+});
+
+test('mobile setup offers expansion and rotation before Start, and the result offers sharing beside retry', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/originals/ridge-run/');
+  const setup = page.getByRole('region', { name: 'Get ready to drive' });
+  await expect(setup).toBeVisible();
+  await expect(setup.getByRole('button', { name: 'Expand game', exact: true })).toBeVisible();
+  await expect(setup).toContainText('rotate your phone sideways');
+  const expand = (await setup.getByRole('button', { name: 'Expand game', exact: true }).boundingBox())!;
+  const start = (await setup.getByRole('button', { name: 'Start driving', exact: true }).boundingBox())!;
+  expect(expand.y + expand.height).toBeLessThanOrEqual(start.y);
+  await page.clock.install();
+  await setup.getByRole('button', { name: 'Start driving', exact: true }).click();
+  await page.getByRole('button', { name: 'Mute music' }).click();
+  await page.clock.runFor(80000);
+  const result = page.locator('.ridge-overlay-panel');
+  await expect(result.getByRole('button', { name: 'Try again', exact: true })).toBeVisible();
+  await expect(result.getByRole('button', { name: 'Share score', exact: true })).toBeVisible();
+  await result.getByRole('button', { name: 'Share score', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Share your run' })).toBeVisible();
+  expect(await page.getByRole('textbox', { name: 'Score and game link' }).inputValue()).toContain('I scored 0 points');
+});
+
+test('mobile Touch Events hold both pedals and release or cancel each finger independently', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/originals/ridge-run/');
+  await page.getByRole('button', { name: 'Start driving', exact: true }).click();
+  const touch = async (type: string, pedal: string, identifier: number) => page.evaluate(({ type, pedal, identifier }) => {
+    const target = document.querySelector(`[data-pedal="${pedal}"]`)!;
+    const event = new Event(type, { bubbles: true, cancelable: true });
+    Object.defineProperty(event, 'changedTouches', { value: [{ identifier, target }] });
+    return !target.dispatchEvent(event);
+  }, { type, pedal, identifier });
+  expect(await touch('touchstart', 'gas', 41)).toBe(true);
+  expect(await touch('touchstart', 'brake', 42)).toBe(true);
+  await expect(page.locator('[data-pedal="gas"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-pedal="brake"]')).toHaveAttribute('aria-pressed', 'true');
+  await touch('touchend', 'gas', 41);
+  await expect(page.locator('[data-pedal="gas"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('[data-pedal="brake"]')).toHaveAttribute('aria-pressed', 'true');
+  await touch('touchcancel', 'brake', 42);
+  await expect(page.locator('[data-pedal="brake"]')).toHaveAttribute('aria-pressed', 'false');
+  await touch('touchstart', 'gas', 43);
+  await page.keyboard.press('p');
+  await expect(page.locator('[data-pedal="gas"]')).toHaveAttribute('aria-pressed', 'false');
+});
+
+
+test('small portrait gameplay keeps both mobile pedals visible and touch focus does not release another finger', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/originals/ridge-run/');
+  const start = (await page.getByRole('button', { name: 'Start driving', exact: true }).boundingBox())!;
+  expect(start.y + start.height).toBeLessThanOrEqual(568);
+  await page.getByRole('button', { name: 'Start driving', exact: true }).click();
+  for (const pedal of ['gas', 'brake']) {
+    const button = page.locator(`[data-pedal="${pedal}"]`);
+    const box = (await button.boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(0); expect(box.y + box.height).toBeLessThanOrEqual(568);
+    expect(await button.evaluate(element => {
+      const box = element.getBoundingClientRect();
+      return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)?.closest('button') === element;
+    })).toBe(true);
+  }
+  await page.locator('[data-pedal="gas"]').evaluate(target => {
+    const event = new Event('touchstart', { bubbles: true, cancelable: true });
+    Object.defineProperty(event, 'changedTouches', { value: [{ identifier: 61, target }] });
+    target.dispatchEvent(event);
+  });
+  await page.locator('[data-pedal="gas"]').focus();
+  await page.locator('[data-pedal="brake"]').focus();
+  await expect(page.locator('[data-pedal="gas"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('p');
 });

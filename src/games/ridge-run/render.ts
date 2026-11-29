@@ -147,6 +147,7 @@ export function drawScene(canvas: HTMLCanvasElement, sim: Simulation, camera: Ca
   if (!ctx) return;
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
+  if (!width || !height) return;
   const ratio = Math.min(devicePixelRatio || 1, 2);
   if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
     canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);

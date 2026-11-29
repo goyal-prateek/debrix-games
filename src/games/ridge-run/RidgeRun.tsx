@@ -4,7 +4,7 @@ import { awardLabel, AIRTIME_RATE, FLIP_POINTS, STUNT_POPUP_SECONDS } from './sc
 import { createAmbientMusic } from './music';
 import { drawScene, readPalette } from './render';
 import { usePlayScreen } from './usePlayScreen';
-import { ScoreShare } from './ScoreShare';
+import { ScoreShare, type ScoreShareHandle } from './ScoreShare';
 import './ridge-run.tokens.css';
 import './ridge-run.css';
 
@@ -23,6 +23,8 @@ export default function RidgeRun() {
   const [musicEnabled, setMusicEnabled] = useState(true);
   const [audioUnavailable, setAudioUnavailable] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const pedalsElement = useRef<HTMLDivElement>(null);
+  const share = useRef<ScoreShareHandle>(null);
   const simulation = useRef<Simulation | null>(null);
   const modeRef = useRef<Mode>('ready');
   const held = useRef(new Map<string, Pedal>());
@@ -68,16 +70,47 @@ export default function RidgeRun() {
   }, [mode, loaded]);
 
   useEffect(() => {
+    const element = pedalsElement.current!;
+    function startTouch(event: TouchEvent) {
+      if (modeRef.current !== 'driving') return;
+      let handled = false;
+      for (const touch of Array.from(event.changedTouches)) {
+        const button = (touch.target as Element).closest<HTMLButtonElement>('button[data-pedal]');
+        if (!button || !element.contains(button)) continue;
+        pedal(`touch:${touch.identifier}`, button.dataset.pedal as Pedal); handled = true;
+      }
+      if (handled && event.cancelable) event.preventDefault();
+    }
+    function endTouch(event: TouchEvent) {
+      let handled = false;
+      for (const touch of Array.from(event.changedTouches)) {
+        const source = `touch:${touch.identifier}`;
+        if (held.current.has(source)) { pedal(source); handled = true; }
+      }
+      if (handled && event.cancelable) event.preventDefault();
+    }
+    const moveTouch = (event: TouchEvent) => { if (event.cancelable) event.preventDefault(); };
+    element.addEventListener('touchstart', startTouch, { passive: false });
+    element.addEventListener('touchmove', moveTouch, { passive: false });
+    window.addEventListener('touchend', endTouch, { passive: false });
+    window.addEventListener('touchcancel', endTouch, { passive: false });
+    return () => {
+      element.removeEventListener('touchstart', startTouch); element.removeEventListener('touchmove', moveTouch);
+      window.removeEventListener('touchend', endTouch); window.removeEventListener('touchcancel', endTouch);
+    };
+  }, []);
+
+  useEffect(() => {
     simulation.current = createSimulation();
     setLoaded(true);
     const palette = readPalette(canvas.current!);
     const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0; let last = 0; let accumulator = 0; let lastHud = 0;
     let currentSim = simulation.current;
-    const camera = { x: 3, y: 1, span: 10, widthSpan: canvas.current!.clientWidth < 600 ? 19 : 25 };
+    const camera = { x: 3, y: 1, span: 10, widthSpan: innerWidth < 600 ? 19 : 25 };
     function animate(now: number) {
       const sim = simulation.current!;
-      if (currentSim !== sim) { currentSim = sim; camera.x = 3; camera.y = 1; camera.span = 10; camera.widthSpan = canvas.current!.clientWidth < 600 ? 19 : 25; accumulator = 0; }
+      if (currentSim !== sim) { currentSim = sim; camera.x = 3; camera.y = 1; camera.span = 10; camera.widthSpan = innerWidth < 600 ? 19 : 25; accumulator = 0; }
       const elapsed = last ? (now - last) / 1000 : 0;
       last = now;
       if (modeRef.current === 'driving') {
@@ -137,15 +170,25 @@ export default function RidgeRun() {
 
   const heading = { ready: 'Take it for a drive.', paused: 'Brakes on. Take a breath.', crashed: 'A rough landing.',
     fuelout: 'Out of fuel. A good little run.', error: 'The simulation stopped.', driving: '' }[mode];
-  return <main ref={playScreen.container} id="main" className="ridge-prototype" data-expanded={playScreen.expanded}>
+  return <main ref={playScreen.container} id="main" className="ridge-prototype" data-expanded={playScreen.expanded} data-mode={mode}>
     <header className="ridge-heading"><a href="/">DEBRIX GAMES</a><span>COUNTRYSIDE / ENDLESS</span>
       <h1>Ridge Run</h1><p>A little buggy. A big sky. One more hill.</p></header>
-    <div className="ridge-screen-tools">
-      <p className="ridge-expand-hint">Expand the game and rotate your phone sideways for a wider view.</p>
-      <p className="ridge-rotate-hint">Rotate your phone sideways for a wider view.</p>
+    {mode === 'ready' && <section className="ridge-launch" aria-label="Get ready to drive">
+      <div className="ridge-launch-panel"><h2>Get ready for the hills.</h2>
+        {!playScreen.expanded ? <>
+          <p>Expand the game and rotate your phone sideways for a wider view.</p>
+          <button disabled={!loaded} onClick={() => void playScreen.toggle()}>Expand game</button>
+        </> : <p className="ridge-launch-rotate">Rotate your phone sideways for a wider view.</p>}
+        <p>Hold Gas to drive. Hold Brake to slow down. In the air, use them to balance your landing.</p>
+        <button ref={overlayButton} disabled={!loaded} className="ridge-primary" onClick={() => changeMode('driving')}>Start driving</button>
+      </div>
+    </section>}
+    {(mode !== 'ready' || playScreen.expanded) && <div className="ridge-screen-tools">
+      {mode !== 'ready' && <><p className="ridge-expand-hint">Expand the game and rotate your phone sideways for a wider view.</p>
+      <p className="ridge-rotate-hint">Rotate your phone sideways for a wider view.</p></>}
       <button disabled={!loaded} onClick={() => void playScreen.toggle()}>{playScreen.expanded ? 'Exit expanded view' : 'Expand game'}</button>
-    </div>
-    <section className="ridge-player" aria-label="Ridge Run endless drive" data-mode={mode}>
+    </div>}
+    <section className="ridge-player" aria-label="Ridge Run endless drive" data-mode={mode} hidden={mode === 'ready'}>
       <div className="ridge-hud">
         <div><span>Distance</span><strong data-testid="ridge-distance">{hud.distance < 10000 ? `${hud.distance} m` : `${(hud.distance / 1000).toFixed(1)} km`}</strong></div>
         <div className="ridge-score" data-boost={!!hud.award}><span title="Current run: distance plus landed stunt bonuses">Score</span><strong data-testid="ridge-score">{hud.score.toLocaleString()}</strong></div>
@@ -161,28 +204,30 @@ export default function RidgeRun() {
           style={{ animationDuration: `${STUNT_POPUP_SECONDS}s` }}>
           <span className="ridge-stunt-title">Landed!</span><strong>+{hud.award.points.toLocaleString()}</strong><span>{awardLabel(hud.award)}</span>
         </div>}
-        {mode !== 'driving' && <div className="ridge-overlay"><div className="ridge-overlay-panel"><div role="status"><h2>{heading}</h2>
-          <p>{mode === 'ready' ? 'Find your rhythm. Grab fuel. Keep rolling.'
-            : mode === 'paused' ? 'Your current run is paused. Resume when you’re ready.'
+        {mode !== 'driving' && mode !== 'ready' && <div className="ridge-overlay"><div className="ridge-overlay-panel"><div role="status"><h2>{heading}</h2>
+          <p>{mode === 'paused' ? 'Your current run is paused. Resume when you’re ready.'
             : mode === 'error' ? 'Start a fresh run to try again.' : `${hud.score.toLocaleString()} points · ${hud.distance} m this run. Try a different pace on the next attempt.`}</p></div>
-          <button ref={overlayButton} disabled={!loaded} className="ridge-primary" onClick={() => {
-            if (mode === 'paused' || mode === 'ready') changeMode('driving');
+          <div className="ridge-result-actions"><button ref={overlayButton} disabled={!loaded} className="ridge-primary" onClick={() => {
+            if (mode === 'paused') changeMode('driving');
             else { reset(); changeMode('driving'); }
-          }}>{mode === 'ready' ? 'Start driving' : mode === 'paused' ? 'Resume driving' : 'Try again'}</button>
+          }}>{mode === 'paused' ? 'Resume driving' : 'Try again'}</button>
+          <button disabled={!loaded} onClick={() => share.current?.open()}>Share score</button></div>
         </div></div>}
       </div>
-      <div className="ridge-pedals">{(['brake', 'gas'] as const).map(value => <button key={value}
+      <div ref={pedalsElement} className="ridge-pedals">{(['brake', 'gas'] as const).map(value => <button key={value}
         data-pedal={value} aria-pressed={pedals[value]} disabled={mode !== 'driving'}
         onClick={event => { if (event.detail === 0) {
           const source = `assist:${value}`;
           pedal(source, held.current.has(source) ? undefined : value);
         } }}
         onContextMenu={event => event.preventDefault()}
-        onPointerDown={event => { if (event.button !== 0) return; event.currentTarget.setPointerCapture(event.pointerId); pedal(`pointer:${event.pointerId}`, value); }}
+        onPointerDown={event => {
+          if ((event.pointerType === 'touch' && 'ontouchstart' in window) || event.button !== 0) return;
+          event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); pedal(`pointer:${event.pointerId}`, value); }}
         onPointerUp={event => pedal(`pointer:${event.pointerId}`)}
         onPointerCancel={event => pedal(`pointer:${event.pointerId}`)}
         onLostPointerCapture={event => pedal(`pointer:${event.pointerId}`)}
-        onBlur={() => { for (const [source, active] of held.current) if (active === value && !source.startsWith('pointer:')) held.current.delete(source); setPedals(input()); }}>
+        onBlur={() => { for (const [source, active] of held.current) if (active === value && !source.startsWith('pointer:') && !source.startsWith('touch:')) held.current.delete(source); setPedals(input()); }}>
         <strong>{value === 'gas' ? 'Gas' : 'Brake'}</strong><span>{value === 'gas' ? '→ / D · nose up in air' : '← / A · nose down in air'}</span>
       </button>)}</div>
     </section>
@@ -193,7 +238,7 @@ export default function RidgeRun() {
       Music {musicEnabled ? 'on' : 'off'}</button><button disabled={mode === 'ready'} onClick={() => {
       if (mode === 'driving' || mode === 'paused') { pause(); dialog.current?.showModal(); }
       else reset();
-    }}>Restart run</button><ScoreShare disabled={!loaded || mode === 'ready'} pause={pause} scene={canvas}
+    }}>Restart run</button><ScoreShare ref={share} hideTrigger={mode !== 'driving' && mode !== 'ready'} disabled={!loaded || mode === 'ready'} pause={pause} scene={canvas}
       getRun={() => ({ score: simulation.current?.score ?? 0, distance: simulation.current?.distance ?? 0 })} /></div></div>
     {audioUnavailable && <p role="status">Music is unavailable right now. You can keep driving.</p>}
     <section className="ridge-instructions"><h2>How to play</h2><ul>

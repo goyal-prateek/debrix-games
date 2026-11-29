@@ -41,10 +41,6 @@
 .ridge-overlay-panel { display: grid; justify-items: center; gap: var(--space-4); max-width: 28rem; padding: var(--space-6); background: var(--color-background); border: 1px solid var(--color-border); border-radius: var(--radius-panel); }
 .ridge-overlay h2 { font: 700 clamp(1.5rem, 4vw, 2rem)/1.1 var(--font-display); margin: 0 0 var(--space-3); }
 .ridge-overlay p { max-width: 28rem; margin: 0; }
-.ridge-player[data-mode='ready'] .ridge-overlay { align-items: flex-start; justify-content: flex-start; background: transparent; text-align: left; }
-.ridge-player[data-mode='ready'] .ridge-overlay-panel { justify-items: start; padding: var(--space-3); gap: var(--space-3); }
-.ridge-player[data-mode='ready'] .ridge-overlay h2 { font-size: 1.5rem; margin-bottom: var(--space-1); }
-.ridge-player[data-mode='ready'] .ridge-overlay p { font-size: .875rem; }
 .ridge-pedals { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); padding: var(--space-4); border-top: 1px solid var(--color-border); }
 .ridge-pedals button { display: grid; gap: var(--space-2); min-height: 80px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .ridge-pedals strong { font: 700 1.5rem var(--font-display); text-transform: uppercase; }
@@ -87,9 +83,6 @@
   .ridge-overlay-panel p { font-size: .875rem; }
   .ridge-stunt-popup { top: var(--space-2); padding: var(--space-2) var(--space-4); grid-template-columns: auto auto; column-gap: var(--space-3); }
   .ridge-stunt-popup > span:last-child { grid-column: 1 / -1; font-size: .75rem; }
-  .ridge-player[data-mode='ready'] .ridge-overlay-panel { display: flex; align-items: center; max-width: 100%; padding: var(--space-2) var(--space-3); gap: var(--space-4); }
-  .ridge-player[data-mode='ready'] .ridge-overlay h2 { font-size: 1.25rem; }
-  .ridge-player[data-mode='ready'] .ridge-primary { flex-shrink: 0; }
 }
 
 .ridge-screen-tools { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-3); margin-bottom: var(--space-2); }
@@ -137,3 +130,34 @@
 .ridge-share-help { font-size: .875rem; color: var(--color-muted); line-height: 1.5; }
 .ridge-share-status { min-height: 1.5em; font-size: .875rem; }
 .ridge-run-tools { flex-wrap: wrap; }
+
+.ridge-player[hidden] { display: none; }
+.ridge-launch { display: grid; place-items: center; padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--ridge-sky); }
+.ridge-launch-panel { display: grid; justify-items: stretch; gap: var(--space-4); width: min(100%, 28rem); }
+.ridge-launch h2 { margin: 0; font: 800 2rem/1.1 var(--font-display); }
+.ridge-launch p { margin: 0; line-height: 1.5; }
+.ridge-launch button { width: 100%; min-height: 48px; }
+.ridge-prototype[data-mode='ready'] .ridge-footer { display: none; }
+.ridge-prototype[data-expanded='true'] .ridge-launch { flex: 1; min-height: 0; overflow: auto; order: 1; }
+.ridge-prototype[data-expanded='true'] .ridge-player[hidden] { display: none; }
+.ridge-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.ridge-pedals { touch-action: none; overscroll-behavior: contain; -webkit-user-select: none; user-select: none; }
+.ridge-pedals button > * { pointer-events: none; }
+@media (orientation: landscape) {
+  .ridge-launch-rotate { display: none; }
+  .ridge-prototype[data-expanded='true'][data-mode='ready'] .ridge-screen-tools { position: static; }
+  .ridge-launch { padding: var(--space-4); }
+  .ridge-launch-panel { gap: var(--space-2); }
+}
+@media (max-width: 480px) {
+  .ridge-overlay { padding: var(--space-2); }
+  .ridge-overlay-panel { padding: var(--space-3); }
+  .ridge-result-actions button { padding-inline: var(--space-3); }
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .ridge-prototype:not([data-mode='ready']) .ridge-heading { display: flex; align-items: center; justify-content: space-between; }
+  .ridge-prototype:not([data-mode='ready']) .ridge-heading h1 { order: -1; margin: 0; font-size: 1.75rem; }
+  .ridge-prototype:not([data-mode='ready']) .ridge-heading > span,
+  .ridge-prototype:not([data-mode='ready']) .ridge-heading > p { display: none; }
+  .ridge-prototype[data-expanded='false']:not([data-mode='ready']) .ridge-stage { height: clamp(10rem, 30dvh, 17rem); }
+}
