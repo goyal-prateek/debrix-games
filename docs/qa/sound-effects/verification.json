@@ -1,0 +1,191 @@
+{
+  "origin": "https://games.debrix.io",
+  "reviewedOn": "2026-11-29",
+  "status": "passed",
+  "sourceCommit": "632e33f",
+  "method": "Native browser touch input; actual waveform sampling through an analyser, audio-context states and oscillator-start checks. Chromium uses 4x CPU slowdown.",
+  "engines": {
+    "chromium": {
+      "games": [
+        {
+          "slug": "merge-2048",
+          "contextsAfterInteraction": 1,
+          "peak": 0.02550467848777771,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [
+            "docs/qa/sound-effects/merge-2048-chromium.png"
+          ],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "perfect-stack",
+          "contextsAfterInteraction": 1,
+          "peak": 0.035795506089925766,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "pocket-snake",
+          "contextsAfterInteraction": 1,
+          "peak": 0.026020528748631477,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "pair-garden",
+          "contextsAfterInteraction": 1,
+          "peak": 0.009242394007742405,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "arrow-garden",
+          "contextsAfterInteraction": 1,
+          "peak": 0.026117708534002304,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "pocket-hoops",
+          "contextsAfterInteraction": 1,
+          "peak": 0.026020528748631477,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "orbit-dodge",
+          "contextsAfterInteraction": 1,
+          "peak": 0.019294295459985733,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "block-grove",
+          "contextsAfterInteraction": 1,
+          "peak": 0.022660953924059868,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "ridge-run",
+          "contextsAfterInteraction": 1,
+          "peak": 0.02274276688694954,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio.",
+          "screenshots": [
+            "docs/qa/sound-effects/ridge-run-chromium.png"
+          ],
+          "layout": "Direct play page"
+        }
+      ],
+      "pageErrors": []
+    },
+    "webkit": {
+      "games": [
+        {
+          "slug": "merge-2048",
+          "contextsAfterInteraction": 1,
+          "peak": 0.027211103588342667,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [
+            "docs/qa/sound-effects/merge-2048-webkit.png"
+          ],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "perfect-stack",
+          "contextsAfterInteraction": 1,
+          "peak": 0.04041820764541626,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "pocket-snake",
+          "contextsAfterInteraction": 1,
+          "peak": 0.02539018541574478,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "pair-garden",
+          "contextsAfterInteraction": 1,
+          "peak": 0.02380206249654293,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "arrow-garden",
+          "contextsAfterInteraction": 1,
+          "peak": 0.026878342032432556,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "pocket-hoops",
+          "contextsAfterInteraction": 1,
+          "peak": 0.026020530611276627,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "orbit-dodge",
+          "contextsAfterInteraction": 1,
+          "peak": 0.02113655023276806,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "block-grove",
+          "contextsAfterInteraction": 1,
+          "peak": 0.022660953924059868,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio; no iframe scrolling.",
+          "screenshots": [],
+          "layout": "Public iframe fit without internal scrolling"
+        },
+        {
+          "slug": "ridge-run",
+          "contextsAfterInteraction": 1,
+          "peak": 0.02539018541574478,
+          "checks": "No autoplay/context before interaction; rendered sound from actual gameplay; 44px mute toggle silenced the context and suppressed new cues; unmute resumed; pause suspended audio.",
+          "screenshots": [
+            "docs/qa/sound-effects/ridge-run-webkit.png"
+          ],
+          "layout": "Direct play page"
+        }
+      ],
+      "pageErrors": []
+    }
+  },
+  "limits": "Browser emulation, not physical iPhone/Android verification. Hardware volume, silent-switch behavior, prolonged thermal/battery behavior and subjective speaker/headphone listening remain unverified.",
+  "release": {
+    "audioImplementationCommit": "d2426dd",
+    "deployedCommit": "632e33f",
+    "workflow": "https://github.com/goyal-prateek/debrix-games/actions/runs/46255494772",
+    "result": "success",
+    "unitChecksPassed": 73,
+    "browserChecksPassed": 172,
+    "existingPlatformChecksSkipped": 2,
+    "focusedLiveAudioChecksPassed": 22,
+    "newAudioChecksSkipped": 0
+  },
+  "behavior": {
+    "autoplay": "No audio context or playback until a trusted game interaction. No music added to the eight games without it.",
+    "controls": "44px speaker toggle in each game. Ridge Run master mute includes its existing music; Music controls only the background track.",
+    "lifecycle": "One audio context per game, at most 12 short SFX voices, voices disconnected on completion. Mute and pause stop effects; leaving closes audio. No delayed muted-input cues on unmute.",
+    "progress": "Mute setting lives in memory for the open game. No storage, cookies or backend added. Gameplay rules modules unchanged."
+  },
+  "regressionCommand": "PLAYWRIGHT_BASE_URL=https://games.debrix.io npm run test:browser -- tests/browser/sound.spec.ts",
+  "testNotes": "Finished-run sharing fixture starts a fresh document after installing its clock so all animation frames share that clock. Audio pending-resume race and muted queued 2048 inputs have regression coverage."
+}
