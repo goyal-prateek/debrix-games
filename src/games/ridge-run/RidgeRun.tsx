@@ -119,8 +119,9 @@ export default function RidgeRun() {
       if (currentSim !== sim) { currentSim = sim; camera.x = 3; camera.y = 1; camera.span = 10; camera.widthSpan = innerWidth < 600 ? 19 : 25; accumulator = 0; }
       const elapsed = last ? (now - last) / 1000 : 0;
       last = now;
+      const starting = modeRef.current === 'driving' && freshDrive.current;
       if (modeRef.current === 'driving') {
-        const starting = freshDrive.current; freshDrive.current = false;
+        freshDrive.current = false;
         if (elapsed > 0.25) { if (!starting) pause(); accumulator = 0; }
         else {
           accumulator += Math.min(elapsed, STEP * 5);
@@ -145,6 +146,8 @@ export default function RidgeRun() {
         setHud(readHud(sim));
         lastHud = now;
       }
+      // Canvas allocation and first-paint warmup belong to startup, not elapsed driving time.
+      if (starting) last = performance.now();
       frame = requestAnimationFrame(animate);
     }
     function keydown(event: KeyboardEvent) {

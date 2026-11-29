@@ -8,7 +8,10 @@ test('drives with keyboard, pauses deliberately, confirms restart and loses prog
   await page.goto('/originals/ridge-run/');
   await page.getByRole('button', { name: 'Start driving', exact: true }).click();
   await page.keyboard.down('ArrowRight');
-  await expect.poll(async () => parseInt(await page.getByTestId('ridge-distance').innerText())).toBeGreaterThan(5);
+  await expect.poll(async () => ({
+    mode: await page.locator('.ridge-player').getAttribute('data-mode'),
+    moving: parseInt(await page.getByTestId('ridge-distance').innerText()) > 5,
+  })).toEqual({ mode: 'driving', moving: true });
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   await page.keyboard.up('ArrowRight');
   const stopped = await page.getByTestId('ridge-distance').innerText();
@@ -569,4 +572,24 @@ test('a slow first driving frame is a fresh start, while a later stall pauses de
   await page.clock.runFor(100);
   await page.clock.fastForward(500);
   await expect(page.getByRole('button', { name: 'Resume driving', exact: true })).toBeVisible();
+});
+
+test('initial canvas warmup does not pause the run before mobile controls can move the car', async ({ page }) => {
+  await page.addInitScript(() => {
+    const fill = CanvasRenderingContext2D.prototype.fillRect;
+    let delayed = false;
+    CanvasRenderingContext2D.prototype.fillRect = function (...args) {
+      if (!delayed && this.canvas.closest('.ridge-player')?.getAttribute('data-mode') === 'driving') {
+        delayed = true;
+        const until = performance.now() + 400;
+        while (performance.now() < until) { /* Simulate a slow first mobile canvas render. */ }
+      }
+      return fill.apply(this, args);
+    };
+  });
+  await page.goto('/originals/ridge-run/');
+  await page.getByRole('button', { name: 'Start driving', exact: true }).click();
+  await page.keyboard.down('ArrowRight');
+  await expect.poll(async () => parseInt(await page.getByTestId('ridge-distance').innerText())).toBeGreaterThan(2);
+  await page.keyboard.up('ArrowRight');
 });
