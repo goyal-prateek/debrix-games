@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useTouchSwipe, swipeDirection } from "./useTouchSwipe";
+import "./touch.css";
 import { GameShell, DirectionButtons, usePause } from "../shared/GameShell";
 import {
   canMove,
@@ -19,6 +21,7 @@ export default function Merge2048() {
   const queued = useRef<Direction | null>(null);
   const [paused, setPaused] = usePause();
   const [announcement, setAnnouncement] = useState("");
+  const board = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => {
     updateRun(newGame());
@@ -122,6 +125,12 @@ export default function Merge2048() {
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   });
+  const nativeTouchSeen = useTouchSwipe(
+    board,
+    state !== null,
+    paused || won || over,
+    move,
+  );
   if (!state)
     return <p className="original-save-note">Preparing your board…</p>;
   const reset = () => {
@@ -152,31 +161,41 @@ export default function Merge2048() {
     >
       <div
         className="merge-board"
+        ref={board}
         role="group"
         aria-label="2048 board"
         data-testid="merge-board"
         data-sliding={Boolean(slide)}
         style={{ "--slide-duration": `${SLIDE_MS}ms` } as CSSProperties}
         onPointerDown={(e) => {
+          if (
+            e.button !== 0 ||
+            (e.pointerType === "touch" && nativeTouchSeen.current)
+          )
+            return;
           pointer.current = { x: e.clientX, y: e.clientY };
-          e.currentTarget.setPointerCapture(e.pointerId);
+          if (e.pointerType !== "touch") {
+            try {
+              e.currentTarget.setPointerCapture(e.pointerId);
+            } catch {
+              /* Mouse release on the board still works without capture. */
+            }
+          }
         }}
-        onPointerCancel={() => (pointer.current = null)}
+        onPointerCancel={() => {
+          pointer.current = null;
+        }}
         onPointerUp={(e) => {
+          if (e.pointerType === "touch" && nativeTouchSeen.current) {
+            pointer.current = null;
+            return;
+          }
           if (!pointer.current) return;
           const dx = e.clientX - pointer.current.x,
             dy = e.clientY - pointer.current.y;
           pointer.current = null;
-          if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
-          move(
-            Math.abs(dx) > Math.abs(dy)
-              ? dx > 0
-                ? "right"
-                : "left"
-              : dy > 0
-                ? "down"
-                : "up",
-          );
+          const direction = swipeDirection(dx, dy);
+          if (direction) move(direction);
         }}
       >
         {state.board.map((value, i) => (
