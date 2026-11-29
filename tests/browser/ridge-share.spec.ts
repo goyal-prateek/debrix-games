@@ -82,6 +82,9 @@ test('text-only native sharing still opens on the first tap with score and link'
 
 test('the finished-run Share button opens native sharing directly beside retry', async ({ page }) => {
   await page.clock.install();
+  // Start a fresh document so every animation frame uses the installed clock.
+  await page.reload();
+  await page.getByRole('button', { name: 'Start driving', exact: true }).click();
   await page.getByRole('button', { name: 'Mute music' }).click();
   await page.clock.runFor(80000);
   const result = page.locator('.ridge-overlay-panel');
