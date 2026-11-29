@@ -23,6 +23,7 @@ export default function RidgeRun() {
   const [musicEnabled, setMusicEnabled] = useState(true);
   const [audioUnavailable, setAudioUnavailable] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const captureScene = useRef<() => HTMLCanvasElement | null>(() => null);
   const pedalsElement = useRef<HTMLDivElement>(null);
   const share = useRef<ScoreShareHandle>(null);
   const simulation = useRef<Simulation | null>(null);
@@ -114,6 +115,11 @@ export default function RidgeRun() {
     let frame = 0; let last = 0; let accumulator = 0; let lastHud = 0;
     let currentSim = simulation.current;
     const camera = { x: 3, y: 1, span: 10, widthSpan: innerWidth < 600 ? 19 : 25 };
+    captureScene.current = () => {
+      const frame = document.createElement('canvas');
+      drawScene(frame, simulation.current!, camera, 1, palette, motionPreference.matches, { width: 984, height: 432 });
+      return frame;
+    };
     function animate(now: number) {
       const sim = simulation.current!;
       if (currentSim !== sim) { currentSim = sim; camera.x = 3; camera.y = 1; camera.span = 10; camera.widthSpan = innerWidth < 600 ? 19 : 25; accumulator = 0; }
@@ -251,7 +257,7 @@ export default function RidgeRun() {
       Music {musicEnabled ? 'on' : 'off'}</button><button disabled={mode === 'ready'} onClick={() => {
       if (mode === 'driving' || mode === 'paused') { pause(); dialog.current?.showModal(); }
       else reset();
-    }}>Restart run</button><ScoreShare ref={share} hideTrigger={mode !== 'driving' && mode !== 'ready'} disabled={!loaded || mode === 'ready'} pause={pause} scene={canvas}
+    }}>Restart run</button><ScoreShare ref={share} hideTrigger={mode !== 'driving' && mode !== 'ready'} disabled={!loaded || mode === 'ready'} pause={pause} scene={canvas} captureScene={() => captureScene.current()}
       getRun={() => ({ score: simulation.current?.score ?? 0, distance: simulation.current?.distance ?? 0 })} /></div></div>
     {audioUnavailable && <p role="status">Music is unavailable right now. You can keep driving.</p>}
     <section className="ridge-instructions"><h2>How to play</h2><ul>

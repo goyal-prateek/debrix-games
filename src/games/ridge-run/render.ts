@@ -142,13 +142,13 @@ function drawBridge(ctx: CanvasRenderingContext2D, span: BridgeSpan, planks: Pla
   }
 }
 
-export function drawScene(canvas: HTMLCanvasElement, sim: Simulation, camera: Camera, alpha: number, colors: Palette, reducedMotion = false) {
+export function drawScene(canvas: HTMLCanvasElement, sim: Simulation, camera: Camera, alpha: number, colors: Palette, reducedMotion = false, exportSize?: { width: number; height: number }) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
+  const width = exportSize?.width ?? canvas.clientWidth;
+  const height = exportSize?.height ?? canvas.clientHeight;
   if (!width || !height) return;
-  const ratio = Math.min(devicePixelRatio || 1, 2);
+  const ratio = exportSize ? 1 : Math.min(devicePixelRatio || 1, 2);
   if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
     canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
   }

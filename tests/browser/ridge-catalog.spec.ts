@@ -19,6 +19,7 @@ test('Ridge Run appears on home and all games with a loaded actual-game cover', 
 });
 
 test('catalog play page keeps mobile setup, driving, sharing and fresh runs', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined }));
   await page.setViewportSize({ width: 320, height: 568 });
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('/games/');

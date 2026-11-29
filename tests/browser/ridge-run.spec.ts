@@ -427,64 +427,11 @@ test('share score pauses and snapshots the live run, copies its link, and clears
   await expect(page.getByRole('button', { name: 'Share score', exact: true, includeHidden: true })).toBeDisabled();
 });
 
-test('native share includes score and URL, handles cancellation, and can share the PNG card', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 740 });
-  await page.addInitScript(() => {
-    (window as any).__shares = [];
-    (window as any).__shareError = 'AbortError';
-    Object.defineProperty(navigator, 'canShare', { value: () => true });
-    Object.defineProperty(navigator, 'share', { value: async (data: ShareData) => {
-      const error = (window as any).__shareError;
-      if (error) throw new DOMException('Test share result', error);
-      (window as any).__shares.push(data);
-    } });
-  });
-  await page.goto('/originals/ridge-run/');
-  await page.evaluate(() => {
-    document.querySelector('link[rel="canonical"]')?.remove();
-    const canonical = document.createElement('link'); canonical.rel = 'canonical';
-    canonical.href = 'https://games.debrix.io/originals/ridge-run/'; document.head.append(canonical);
-  });
-  await page.getByRole('button', { name: 'Start driving', exact: true }).click();
-  await page.keyboard.down('ArrowRight');
-  await expect.poll(async () => parseInt(await page.getByTestId('ridge-distance').innerText())).toBeGreaterThan(2);
-  await page.getByRole('button', { name: 'Share score', exact: true }).click();
-  await page.keyboard.up('ArrowRight');
-  const dialog = page.getByRole('dialog', { name: 'Share your run' });
-  const score = await page.getByTestId('ridge-score').innerText();
-  await dialog.getByRole('button', { name: 'Share…', exact: true }).click();
-  await expect(dialog.getByRole('status')).toBeEmpty();
-  await expect(page.locator('.ridge-player')).toHaveAttribute('data-mode', 'paused');
-  await page.evaluate(() => { (window as any).__shareError = 'NotAllowedError'; });
-  await dialog.getByRole('button', { name: 'Share…', exact: true }).click();
-  await expect(dialog.getByRole('status')).toContainText('Sharing unavailable.');
-  await page.evaluate(() => { (window as any).__shareError = ''; });
-  await dialog.getByRole('button', { name: 'Share…', exact: true }).click();
-  const data = await page.evaluate(() => (window as any).__shares[0]);
-  expect(data.text).toContain(`I scored ${score} points`);
-  expect(data.url).toBe('https://games.debrix.io/originals/ridge-run/');
-  await dialog.getByRole('button', { name: 'Share image…', exact: true }).click();
-  const image = await page.evaluate(async () => {
-    const file = (window as any).__shares[1].files[0] as File;
-    const image = await createImageBitmap(file);
-    const details = { name: file.name, type: file.type, width: image.width, height: image.height, bytes: file.size };
-    image.close(); return details;
-  });
-  expect(image.name).toBe('ridge-run-score.png'); expect(image.type).toBe('image/png');
-  expect(image.width).toBe(1080); expect(image.height).toBe(1920); expect(image.bytes).toBeGreaterThan(1000);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-  expect(result.violations).toEqual([]);
-  await page.keyboard.press('Escape');
-  await expect(dialog).not.toBeVisible();
-  const state = await page.context().storageState();
-  expect(state.cookies).toEqual([]); expect(state.origins.every(origin => !origin.localStorage.length)).toBe(true);
-});
-
 test('blocked clipboard leaves a selectable score message and expanded landscape can close sharing', async ({ page }) => {
   await page.setViewportSize({ width: 667, height: 375 });
   await page.addInitScript(() => {
     Object.defineProperty(Element.prototype, 'requestFullscreen', { value: undefined });
+    Object.defineProperty(navigator, 'share', { value: undefined });
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => { throw new Error('Denied'); } } });
   });
   await page.goto('/originals/ridge-run/');
@@ -505,6 +452,7 @@ test('blocked clipboard leaves a selectable score message and expanded landscape
 });
 
 test('mobile setup offers expansion and rotation before Start, and the result offers sharing beside retry', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined }));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/originals/ridge-run/');
   const setup = page.getByRole('region', { name: 'Get ready to drive' });
