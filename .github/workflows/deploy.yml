@@ -49,8 +49,20 @@ jobs:
       - name: Install browser test runtimes
         run: npx playwright install --with-deps chromium webkit
 
+      - name: Check mobile driving startup before the full suite
+        run: npx playwright test tests/browser/ridge-run.spec.ts --project=webkit-mobile --grep 'drives with keyboard' --workers=1
+
       - name: Test desktop and mobile browsing and player behavior
         run: npm run test:browser
+
+      - name: Preserve failed browser diagnostics
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: browser-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload verified build
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

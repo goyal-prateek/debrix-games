@@ -5,13 +5,32 @@ import sharp from 'sharp';
 test('drives with keyboard, pauses deliberately, confirms restart and loses progress on reload', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    const trace: unknown[] = []; (window as any).__ridgeStartTrace = trace;
+    const record = (event: string, detail?: unknown) => trace.push({ event, detail, at: performance.now(),
+      mode: document.querySelector('.ridge-player')?.getAttribute('data-mode'), focused: document.hasFocus(), visibility: document.visibilityState });
+    for (const event of ['focus', 'blur', 'resize']) window.addEventListener(event, () => record(event));
+    document.addEventListener('visibilitychange', () => record('visibility'));
+    window.addEventListener('keydown', event => record('key', event.code));
+    const orientation = matchMedia('(orientation: portrait)');
+    orientation.addEventListener('change', () => record('orientation', orientation.matches));
+    const raf = requestAnimationFrame; let last = 0; let mode: string | null | undefined;
+    window.requestAnimationFrame = callback => raf(time => {
+      const next = document.querySelector('.ridge-player')?.getAttribute('data-mode');
+      if ((last && time - last > 250) || next !== mode) record('frame', { gap: time - last, next });
+      last = time; mode = next; callback(time);
+    });
+  });
   await page.goto('/originals/ridge-run/');
   await page.getByRole('button', { name: 'Start driving', exact: true }).click();
   await page.keyboard.down('ArrowRight');
-  await expect.poll(async () => ({
+  try { await expect.poll(async () => ({
     mode: await page.locator('.ridge-player').getAttribute('data-mode'),
     moving: parseInt(await page.getByTestId('ridge-distance').innerText()) > 5,
-  })).toEqual({ mode: 'driving', moving: true });
+  })).toEqual({ mode: 'driving', moving: true }); } catch (error) {
+    console.log('Ridge startup trace:', JSON.stringify(await page.evaluate(() => (window as any).__ridgeStartTrace)));
+    throw error;
+  }
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   await page.keyboard.up('ArrowRight');
   const stopped = await page.getByTestId('ridge-distance').innerText();
