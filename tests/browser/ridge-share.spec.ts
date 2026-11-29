@@ -4,6 +4,10 @@ import { writeFile } from 'node:fs/promises';
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.route('**/play/ridge-run/', async route => {
+    const response = await route.fetch();
+    await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': "img-src 'self' data:;" } });
+  });
   await page.addInitScript(() => {
     (window as any).__shares = [];
     (window as any).__shareError = '';
@@ -56,6 +60,7 @@ test('cancelling stays paused; denied sharing offers image preview, retry and co
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('status')).toContainText('Sharing unavailable');
   await expect(dialog.getByRole('img', { name: 'Your Ridge Run score card' })).toBeVisible();
+  await expect.poll(() => dialog.getByRole('img', { name: 'Your Ridge Run score card' }).evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1080);
   await expect(dialog.getByRole('button', { name: 'Save image', exact: true })).toBeEnabled();
   const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(accessibility.violations).toEqual([]);

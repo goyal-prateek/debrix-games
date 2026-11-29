@@ -18,8 +18,10 @@ export function ScoreShare({ disabled, pause, getRun, scene, captureScene, ref, 
   const [preview, setPreview] = useState('');
   useEffect(() => {
     if (!image) { setPreview(''); return; }
-    const url = URL.createObjectURL(image); setPreview(url);
-    return () => URL.revokeObjectURL(url);
+    const reader = new FileReader();
+    reader.onload = () => setPreview(typeof reader.result === 'string' ? reader.result : '');
+    reader.readAsDataURL(image);
+    return () => reader.abort();
   }, [image]);
   const message = snapshot ? `${snapshot.text}\n${snapshot.url}` : '';
   async function share(run: Snapshot, file: File | null) {
