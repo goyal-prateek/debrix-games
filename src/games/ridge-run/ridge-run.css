@@ -1,4 +1,4 @@
-.ridge-prototype { max-width: 64rem; margin: auto; padding: var(--space-6) var(--space-4); }
+.ridge-prototype { overflow-anchor: none; max-width: 64rem; margin: auto; padding: var(--space-6) var(--space-4); }
 .ridge-heading { margin-bottom: var(--space-6); }
 .ridge-heading > a, .ridge-heading > span { font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
 .ridge-heading > span { float: right; color: var(--color-muted); }

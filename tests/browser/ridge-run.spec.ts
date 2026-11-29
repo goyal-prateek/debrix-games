@@ -534,7 +534,9 @@ test('small portrait gameplay keeps both mobile pedals visible and touch focus d
   await page.goto('/originals/ridge-run/');
   const start = (await page.getByRole('button', { name: 'Start driving', exact: true }).boundingBox())!;
   expect(start.y + start.height).toBeLessThanOrEqual(568);
+  await page.evaluate(() => scrollTo(0, 450));
   await page.getByRole('button', { name: 'Start driving', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   for (const pedal of ['gas', 'brake']) {
     const button = page.locator(`[data-pedal="${pedal}"]`);
     const box = (await button.boundingBox())!;
@@ -553,4 +555,18 @@ test('small portrait gameplay keeps both mobile pedals visible and touch focus d
   await page.locator('[data-pedal="brake"]').focus();
   await expect(page.locator('[data-pedal="gas"]')).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('p');
+});
+
+
+test('a slow first driving frame is a fresh start, while a later stall pauses deliberately', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-11-29T00:00:00Z') });
+  await page.goto('/originals/ridge-run/');
+  await expect(page.getByRole('button', { name: 'Start driving', exact: true })).toBeEnabled();
+  await page.clock.pauseAt(new Date('2026-11-29T00:00:10Z'));
+  await page.getByRole('button', { name: 'Start driving', exact: true }).click();
+  await page.clock.fastForward(500);
+  await expect(page.locator('.ridge-player')).toHaveAttribute('data-mode', 'driving');
+  await page.clock.runFor(100);
+  await page.clock.fastForward(500);
+  await expect(page.getByRole('button', { name: 'Resume driving', exact: true })).toBeVisible();
 });
