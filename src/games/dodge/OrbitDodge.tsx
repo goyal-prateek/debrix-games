@@ -1,3 +1,4 @@
+import { useGameSound } from "../shared/useGameSound";
 import { useEffect, useRef, useState } from "react";
 import { DirectionButtons, GameShell, usePause } from "../shared/GameShell";
 import { advanceDodge, clampPlayer, createDodge, type Point } from "./rules";
@@ -11,12 +12,14 @@ export default function OrbitDodge() {
   const [phase, setPhase] = useState<"ready" | "running" | "over">("ready"),
     [seconds, setSeconds] = useState(0);
   const [paused, setPaused] = usePause();
+  const sound = useGameSound(paused);
   function clearInput() {
     target.current = null;
     keys.current.clear();
     dragging.current = false;
   }
   function reset(start = false) {
+    if (start) sound.play("start");
     model.current = createDodge();
     clearInput();
     setSeconds(0);
@@ -122,6 +125,7 @@ export default function OrbitDodge() {
           y: model.current.player.y + (y / length) * 240 * elapsed,
         };
       }
+      const previousWave = model.current.wave;
       model.current = advanceDodge(model.current, elapsed, destination);
       draw();
       if (
@@ -138,7 +142,10 @@ export default function OrbitDodge() {
         lastSecond = second;
         setSeconds(second);
       }
+      if (model.current.wave !== previousWave && model.current.wave % 3 === 1)
+        sound.play("warning");
       if (model.current.over) {
+        sound.play("end");
         clearInput();
         setPhase("over");
       } else frame = requestAnimationFrame(tick);
@@ -175,6 +182,7 @@ export default function OrbitDodge() {
   }
   return (
     <GameShell
+      sound={sound}
       title="Orbit Dodge"
       number="07"
       subtitle="A little room to keep moving."

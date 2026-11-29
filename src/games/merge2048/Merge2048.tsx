@@ -1,3 +1,4 @@
+import { useGameSound } from "../shared/useGameSound";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTouchSwipe, swipeDirection } from "./useTouchSwipe";
 import "./touch.css";
@@ -12,14 +13,21 @@ import {
 } from "./rules";
 const SLIDE_MS = 120;
 type ViewRun = Run & { merged?: number[]; turn?: number };
-type Slide = { moves: ReturnType<typeof moveBoard>["moves"]; next: ViewRun };
+type Slide = {
+  moves: ReturnType<typeof moveBoard>["moves"];
+  next: ViewRun;
+  audible: boolean;
+};
 export default function Merge2048() {
   const [state, setState] = useState<ViewRun | null>(null);
   const [slide, setSlide] = useState<Slide | null>(null);
   const current = useRef<ViewRun | null>(null);
   const active = useRef<Slide | null>(null);
-  const queued = useRef<Direction | null>(null);
+  const queued = useRef<{ direction: Direction; audible: boolean } | null>(
+    null,
+  );
   const [paused, setPaused] = usePause();
+  const sound = useGameSound(paused);
   const [announcement, setAnnouncement] = useState("");
   const board = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
@@ -43,12 +51,23 @@ export default function Merge2048() {
     if (active.current !== transaction) return;
     active.current = null;
     setSlide(null);
+    if (transaction.audible)
+      sound.play(
+        !canMove(transaction.next.board)
+          ? "end"
+          : !transaction.next.continued &&
+              transaction.next.board.some((n) => n >= 2048)
+            ? "success"
+            : transaction.next.merged?.length
+              ? "merge"
+              : "move",
+      );
     updateRun(transaction.next);
     const direction = queued.current;
     queued.current = null;
-    if (direction) move(direction);
+    if (direction) move(direction.direction, direction.audible);
   }
-  function move(direction: Direction) {
+  function move(direction: Direction, audible = !sound.isMuted()) {
     const previous = current.current;
     if (
       paused ||
@@ -59,7 +78,7 @@ export default function Merge2048() {
       return;
     if (active.current) {
       // Keep the latest swipe without building up a lagging queue of moves.
-      queued.current = direction;
+      queued.current = { direction, audible };
       return;
     }
     const result = moveBoard(previous.board, direction);
@@ -78,10 +97,20 @@ export default function Merge2048() {
         : `Moved ${direction}.`,
     );
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (audible)
+        sound.play(
+          !canMove(next.board)
+            ? "end"
+            : !next.continued && next.board.some((n) => n >= 2048)
+              ? "success"
+              : result.gained
+                ? "merge"
+                : "move",
+        );
       updateRun(next);
       return;
     }
-    const transaction = { moves: result.moves, next };
+    const transaction = { moves: result.moves, next, audible };
     active.current = transaction;
     setSlide(transaction);
   }
@@ -107,7 +136,10 @@ export default function Merge2048() {
   function undo() {
     const run = active.current?.next ?? current.current;
     cancelSlide();
-    if (run?.previous) updateRun({ ...run.previous, continued: run.continued });
+    if (run?.previous) {
+      sound.play("tap");
+      updateRun({ ...run.previous, continued: run.continued });
+    }
   }
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -140,6 +172,7 @@ export default function Merge2048() {
   };
   return (
     <GameShell
+      sound={sound}
       title="Merge 2048"
       number="01"
       subtitle="Small moves. Satisfying numbers."

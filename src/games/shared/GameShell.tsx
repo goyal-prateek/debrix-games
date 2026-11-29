@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import "./originals.css";
+import { SoundToggle } from "./SoundToggle";
+import type { GameSound } from "./useGameSound";
 export function usePause() {
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -13,6 +15,7 @@ export function usePause() {
 }
 export function GameShell({
   title,
+  sound,
   number,
   subtitle,
   score,
@@ -26,6 +29,7 @@ export function GameShell({
   scoreLabel = "Score",
   secondaryLabel = "Goal",
 }: {
+  sound: GameSound;
   title: string;
   number: string;
   subtitle: string;
@@ -40,6 +44,10 @@ export function GameShell({
   tools?: ReactNode;
   hint: string;
 }) {
+  const pause = (value: boolean) => {
+    sound.setPaused(value);
+    onPause(value);
+  };
   const [ready, setReady] = useState(false);
   const [embedded, setEmbedded] = useState(false);
   useEffect(() => {
@@ -58,15 +66,15 @@ export function GameShell({
       if (event.data === "debrix:new-game") {
         pausedBeforeParentDialog.current = null;
         onReset();
-        onPause(false);
+        pause(false);
       } else if (event.data === "debrix:confirm-restart") {
         pausedBeforeParentDialog.current = paused;
-        onPause(true);
+        pause(true);
       } else if (
         event.data === "debrix:cancel-restart" &&
         pausedBeforeParentDialog.current !== null
       ) {
-        onPause(pausedBeforeParentDialog.current);
+        pause(pausedBeforeParentDialog.current);
         pausedBeforeParentDialog.current = null;
       }
     };
@@ -93,7 +101,7 @@ export function GameShell({
           </div>
           <button
             className="original-icon-button"
-            onClick={() => onPause(!paused)}
+            onClick={() => pause(!paused)}
             aria-label={paused ? "Resume game" : "Pause game"}
           >
             {paused ? "▶" : "Ⅱ"}
@@ -107,7 +115,7 @@ export function GameShell({
               <p>Your game is paused.</p>
               <button
                 className="original-button primary"
-                onClick={() => onPause(false)}
+                onClick={() => pause(false)}
               >
                 Resume game
               </button>
@@ -117,10 +125,11 @@ export function GameShell({
         <p className="original-hint">{hint}</p>
         <div className="original-actions">
           {tools}
+          <SoundToggle sound={sound} />
           <button
             className="original-button"
             onClick={() => {
-              onPause(true);
+              pause(true);
               confirm.current?.showModal();
             }}
           >
@@ -130,7 +139,7 @@ export function GameShell({
         <dialog
           ref={confirm}
           className="original-dialog"
-          onCancel={() => onPause(false)}
+          onCancel={() => pause(false)}
         >
           <h2>Start a fresh game?</h2>
           <p>
@@ -142,7 +151,7 @@ export function GameShell({
               autoFocus
               onClick={() => {
                 confirm.current?.close();
-                onPause(false);
+                pause(false);
               }}
             >
               Keep playing
@@ -152,7 +161,7 @@ export function GameShell({
               onClick={() => {
                 confirm.current?.close();
                 onReset();
-                onPause(false);
+                pause(false);
               }}
             >
               Start new game

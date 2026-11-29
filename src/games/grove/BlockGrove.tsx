@@ -1,3 +1,4 @@
+import { useGameSound } from "../shared/useGameSound";
 import { useEffect, useRef, useState } from "react";
 import { GameShell, usePause } from "../shared/GameShell";
 import { useAnimationPause } from "../shared/useAnimationPause";
@@ -12,8 +13,9 @@ export default function BlockGrove() {
     [note, setNote] = useState(
       "Select a shape, tap an anchor, then Place piece.",
     );
-  const [paused, setPaused] = usePause(),
-    scene = useAnimationPause(paused),
+  const [paused, setPaused] = usePause();
+  const sound = useGameSound(paused);
+  const scene = useAnimationPause(paused),
     board = useRef<HTMLDivElement>(null);
   const drag = useRef<{
       slot: number;
@@ -54,9 +56,13 @@ export default function BlockGrove() {
     if (!current || paused || !at) return;
     const next = placePiece(current, slot, at.col, at.row);
     if (next === current) {
+      sound.play("miss");
       setNote("That shape does not fit here. Try another anchor.");
       return;
     }
+    sound.play(
+      next.over ? "end" : next.lines > current.lines ? "clear" : "land",
+    );
     model.current = next;
     setState(next);
     setAnchor(null);
@@ -102,6 +108,7 @@ export default function BlockGrove() {
     : note;
   return (
     <GameShell
+      sound={sound}
       title="Block Grove"
       number="08"
       subtitle="A little space. A satisfying clear."

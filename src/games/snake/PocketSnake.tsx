@@ -1,3 +1,4 @@
+import { useGameSound } from "../shared/useGameSound";
 import { useEffect, useRef, useState } from "react";
 import { DirectionButtons, GameShell, usePause } from "../shared/GameShell";
 import { useAnimationPause } from "../shared/useAnimationPause";
@@ -12,6 +13,7 @@ export default function PocketSnake() {
   const [state, setState] = useState(startSnake);
   const [started, setStarted] = useState(false);
   const [paused, setPaused] = usePause();
+  const sound = useGameSound(paused);
   const scene = useAnimationPause(paused);
   const [bite, setBite] = useState<Cell | null>(null);
   const queued = useRef<Direction | null>(null);
@@ -34,6 +36,9 @@ export default function PocketSnake() {
       const direction = queued.current || state.direction;
       queued.current = null;
       const next = stepSnake(state, direction);
+      if (next.over) sound.play("end");
+      else if (next.won) sound.play("success");
+      else if (next.score > state.score) sound.play("collect");
       if (next.score > state.score) setBite(next.body[0]);
       setState(next);
     }, 180);
@@ -63,6 +68,7 @@ export default function PocketSnake() {
   }
   return (
     <GameShell
+      sound={sound}
       title="Pocket Snake"
       number="03"
       subtitle="A little room to grow."
@@ -145,7 +151,10 @@ export default function PocketSnake() {
           <p>Find the fruit. Leave room to turn.</p>
           <button
             className="original-button primary"
-            onClick={() => setStarted(true)}
+            onClick={() => {
+              sound.play("start");
+              setStarted(true);
+            }}
           >
             Start game
           </button>

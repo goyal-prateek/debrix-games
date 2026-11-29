@@ -1,3 +1,4 @@
+import { useGameSound } from "../shared/useGameSound";
 import { useEffect, useRef, useState } from "react";
 import { GameShell, usePause } from "../shared/GameShell";
 import { useAnimationPause } from "../shared/useAnimationPause";
@@ -8,6 +9,7 @@ export default function PerfectStack() {
   const [over, setOver] = useState(false);
   const [feedback, setFeedback] = useState("Find your rhythm.");
   const [paused, setPaused] = usePause();
+  const sound = useGameSound(paused);
   const scene = useAnimationPause(paused);
   const [offcut, setOffcut] = useState<(Block & { level: number }) | null>(
     null,
@@ -54,15 +56,18 @@ export default function PerfectStack() {
   function drop() {
     if (paused || over) return;
     if (!started) {
+      sound.play("start");
       setStarted(true);
       return;
     }
     const result = placeBlock(top, x.current);
     if (result.missed) {
+      sound.play("end");
       setOver(true);
       setFeedback("A little off the edge.");
       return;
     }
+    sound.play(result.perfect ? "merge" : "land");
     setOffcut(
       result.offcut ? { ...result.offcut, level: blocks.length } : null,
     );
@@ -96,6 +101,7 @@ export default function PerfectStack() {
   }
   return (
     <GameShell
+      sound={sound}
       title="Perfect Stack"
       number="02"
       subtitle="A little timing. A taller tomorrow."

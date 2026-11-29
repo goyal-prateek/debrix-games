@@ -1,3 +1,4 @@
+import { useGameSound } from "../shared/useGameSound";
 import { useEffect, useRef, useState } from "react";
 import { GameShell, usePause } from "../shared/GameShell";
 import { useAnimationPause } from "../shared/useAnimationPause";
@@ -21,8 +22,9 @@ export default function PocketHoops() {
     [angle, setAngle] = useState(75),
     [aim, setAim] = useState<Velocity>(() => shotForAim(75)),
     [phase, setPhase] = useState<Phase>("ready");
-  const [paused, setPaused] = usePause(),
-    scene = useAnimationPause(paused);
+  const [paused, setPaused] = usePause();
+  const sound = useGameSound(paused);
+  const scene = useAnimationPause(paused);
   const court = useRef<SVGSVGElement>(null),
     ball = useRef<SVGGElement>(null),
     flight = useRef<Shot | null>(null),
@@ -39,6 +41,7 @@ export default function PocketHoops() {
   function shoot(velocity = aim) {
     if (paused || phase !== "ready" || flight.current?.status === "flying")
       return;
+    sound.play("launch");
     flight.current = launch(velocity);
     draw(flight.current);
     setPhase("flying");
@@ -59,11 +62,13 @@ export default function PocketHoops() {
       flight.current = next;
       draw(next);
       if (next.status === "basket") {
+        sound.play("collect");
         setScore((value) => value + 1);
         setPhase("basket");
         setNote("Lovely swish! Next shot moves the hoop.");
       } else if (next.status === "miss") {
         const count = misses + 1;
+        sound.play(count >= 3 ? "end" : "miss");
         setMisses(count);
         setPhase(count >= 3 ? "over" : "miss");
         setNote(
@@ -117,6 +122,7 @@ export default function PocketHoops() {
   };
   return (
     <GameShell
+      sound={sound}
       title="Pocket Hoops"
       number="06"
       subtitle="A little arc. A lovely swish."

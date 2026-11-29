@@ -23,8 +23,8 @@ export function scheduleBar(context: BaseAudioContext, output: AudioNode, bar: n
   MELODY[bar % MELODY.length].forEach((midi, index) => note(context, output, midi, start + (index ? 2.35 : 0.85), 1.8, false));
 }
 
-export function createAmbientMusic() {
-  const context = new AudioContext();
+export function createAmbientMusic(sharedContext?: AudioContext) {
+  const context = sharedContext ?? new AudioContext();
   const filter = context.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 1400;
   const master = context.createGain(); master.gain.value = 0;
   filter.connect(master); master.connect(context.destination);
@@ -48,7 +48,7 @@ export function createAmbientMusic() {
       if (disposed) return;
       playing = true;
       clearTimeout(suspendTimer);
-      await context.resume();
+      if (!sharedContext) await context.resume();
       if (!playing || disposed) return;
       master.gain.cancelScheduledValues(context.currentTime);
       master.gain.setTargetAtTime(0.35, context.currentTime, 0.15);
@@ -61,13 +61,16 @@ export function createAmbientMusic() {
       master.gain.cancelScheduledValues(context.currentTime);
       master.gain.setTargetAtTime(0, context.currentTime, 0.012);
       clearTimeout(suspendTimer);
-      if (immediate) void context.suspend().catch(() => {});
-      else suspendTimer = setTimeout(() => { if (!playing && !disposed) void context.suspend().catch(() => {}); }, 80);
+      if (!sharedContext) {
+        if (immediate) void context.suspend().catch(() => {});
+        else suspendTimer = setTimeout(() => { if (!playing && !disposed) void context.suspend().catch(() => {}); }, 80);
+      }
     },
     dispose() {
       disposed = true; playing = false;
       clearInterval(timer); clearTimeout(suspendTimer);
-      void context.close().catch(() => {});
+      master.disconnect(); filter.disconnect();
+      if (!sharedContext) void context.close().catch(() => {});
     },
   };
 }

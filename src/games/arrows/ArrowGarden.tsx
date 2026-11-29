@@ -1,3 +1,4 @@
+import { useGameSound } from "../shared/useGameSound";
 import { useEffect, useState, type CSSProperties } from "react";
 import { GameShell, usePause } from "../shared/GameShell";
 import { useAnimationPause } from "../shared/useAnimationPause";
@@ -14,6 +15,7 @@ export default function ArrowGarden() {
     "Tap a tip with a clear path to the edge.",
   );
   const [paused, setPaused] = usePause();
+  const sound = useGameSound(paused);
   const scene = useAnimationPause(paused);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -36,10 +38,14 @@ export default function ArrowGarden() {
   function clear(id: number) {
     if (paused || state.cleared.includes(id)) return;
     if (!canExit(state, id)) {
+      sound.play("miss");
       setBlocked((previous) => ({ id, attempt: previous.attempt + 1 }));
       setMessage("That path is blocked. Try another tip.");
       return;
     }
+    sound.play(
+      state.cleared.length + 1 === state.arrows.length ? "success" : "clear",
+    );
     setState((previous) => clearArrow(previous, id));
     setSuggested(null);
     setBlocked({ id: -1, attempt: 0 });
@@ -49,6 +55,7 @@ export default function ArrowGarden() {
   }
   return (
     <GameShell
+      sound={sound}
       title="Arrow Garden"
       number="05"
       subtitle="A little room to leave."

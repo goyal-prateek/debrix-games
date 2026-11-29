@@ -1,3 +1,4 @@
+import { useGameSound } from "../shared/useGameSound";
 import { useEffect, useState } from "react";
 import { useAnimationPause } from "../shared/useAnimationPause";
 import { GameShell, usePause } from "../shared/GameShell";
@@ -76,6 +77,7 @@ function Botanical({ name }: { name: SymbolName }) {
 export default function PairGarden() {
   const [state, setState] = useState<PairsState | null>(null);
   const [paused, setPaused] = usePause();
+  const sound = useGameSound(paused);
   const scene = useAnimationPause(paused);
   const [deal, setDeal] = useState(0);
   const complete = state?.matched.length === 12;
@@ -98,6 +100,7 @@ export default function PairGarden() {
     return <p className="original-save-note">Planting your garden…</p>;
   return (
     <GameShell
+      sound={sound}
       title="Pair Garden"
       number="04"
       subtitle="A little attention goes a long way."
@@ -130,11 +133,20 @@ export default function PairGarden() {
                 state.open.includes(i) ||
                 state.open.length === 2
               }
-              onClick={() =>
-                setState((previous) =>
-                  previous ? flipCard(previous, i) : previous,
-                )
-              }
+              onClick={() => {
+                const next = flipCard(state, i);
+                if (next === state) return;
+                sound.play(
+                  next.matched.length === 12
+                    ? "success"
+                    : next.matched.length > state.matched.length
+                      ? "collect"
+                      : next.open.length === 2
+                        ? "miss"
+                        : "tap",
+                );
+                setState(next);
+              }}
             >
               <span className="garden-card-turner" aria-hidden="true">
                 <span className="garden-card-back">

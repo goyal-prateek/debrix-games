@@ -1,3 +1,5 @@
+import { useGameSound } from "../shared/useGameSound";
+import { SoundToggle } from "../shared/SoundToggle";
 import { useEffect, useRef, useState } from 'react';
 import { createSimulation, stepSimulation, roadHeightAt, STEP, type DriveInput, type Simulation } from './physics';
 import { awardLabel, AIRTIME_RATE, FLIP_POINTS, STUNT_POPUP_SECONDS } from './scoring';
@@ -33,15 +35,18 @@ export default function RidgeRun() {
   const dialog = useRef<HTMLDialogElement>(null);
   const overlayButton = useRef<HTMLButtonElement>(null);
   const [mode, setMode] = useState<Mode>('ready');
+  const sound = useGameSound(mode === 'paused' || mode === 'ready' || mode === 'error');
   const [loaded, setLoaded] = useState(false);
   const [pedals, setPedals] = useState<DriveInput>({ gas: false, brake: false });
   const [hud, setHud] = useState(() => readHud(null));
   const input = (): DriveInput => ({ gas: [...held.current.values()].includes('gas'), brake: [...held.current.values()].includes('brake') });
   function clearInputs() { held.current.clear(); setPedals(input()); }
   function syncMusic(playing: boolean) {
-    if (!playing || !musicEnabledRef.current) { music.current?.pause(); return; }
+    if (!playing || !musicEnabledRef.current || sound.isMuted()) { music.current?.pause(sound.isMuted()); return; }
     try {
-      music.current ??= createAmbientMusic();
+      const context = sound.getContext();
+      if (!context) throw new Error("Audio unavailable");
+      music.current ??= createAmbientMusic(context);
       void music.current.play().catch(() => {
         musicEnabledRef.current = false; setMusicEnabled(false); setAudioUnavailable(true); music.current?.pause();
       });
@@ -50,6 +55,9 @@ export default function RidgeRun() {
     }
   }
   function changeMode(next: Mode) {
+    sound.setPaused(next === 'paused' || next === 'ready' || next === 'error');
+    if (next === 'driving' && modeRef.current !== 'paused') sound.play('start');
+    if (next === 'crashed' || next === 'fuelout') sound.play('end');
     if (next === 'driving') driveStartup.current = 'paint';
     syncMusic(next === 'driving');
     modeRef.current = next; setMode(next); clearInputs();
@@ -135,7 +143,10 @@ export default function RidgeRun() {
         else {
           accumulator += Math.min(elapsed, STEP * 5);
           while (accumulator >= STEP && modeRef.current === 'driving') {
+            const pickups = sim.pickupCount, award = sim.stunts.award?.id;
             stepSimulation(sim, input()); accumulator -= STEP;
+            if (sim.pickupCount > pickups) sound.play('collect');
+            else if (sim.stunts.award && sim.stunts.award.id !== award) sound.play('success');
             if (sim.status !== 'driving') changeMode(sim.status);
           }
           const p = { x: sim.chassis.getPosition().x + sim.origin, y: sim.chassis.getPosition().y };
@@ -254,7 +265,7 @@ export default function RidgeRun() {
       : hud.pickupFlash ? '+24 fuel. Keep rolling.' : hud.fuel <= 25 && mode === 'driving' ? 'Fuel is running low. Look for the fuel cans.' : ''}</div>
     <div className="ridge-footer"><p>Live run only. Refresh or leave to start fresh.</p><div className="ridge-run-tools"><button disabled={!loaded} aria-label={musicEnabled ? 'Mute music' : 'Enable music'} aria-pressed={musicEnabled}
       onClick={() => { musicEnabledRef.current = !musicEnabledRef.current; setMusicEnabled(musicEnabledRef.current); setAudioUnavailable(false); syncMusic(modeRef.current === 'driving'); }}>
-      Music {musicEnabled ? 'on' : 'off'}</button><button disabled={mode === 'ready'} onClick={() => {
+      Music {musicEnabled ? 'on' : 'off'}</button><SoundToggle sound={sound} onToggle={() => syncMusic(modeRef.current === 'driving')} /><button disabled={mode === 'ready'} onClick={() => {
       if (mode === 'driving' || mode === 'paused') { pause(); dialog.current?.showModal(); }
       else reset();
     }}>Restart run</button><ScoreShare ref={share} hideTrigger={mode !== 'driving' && mode !== 'ready'} disabled={!loaded || mode === 'ready'} pause={pause} scene={canvas} captureScene={() => captureScene.current()}
@@ -266,7 +277,7 @@ export default function RidgeRun() {
       <li>Each metre earns 1 point. Land on both wheels to bank {AIRTIME_RATE} points per second airborne and {FLIP_POINTS} per full flip.</li>
       <li>Drive through fuel cans to refill. An empty tank cuts the engine; you can still coast and brake.</li>
       <li>Release Gas before a crest. Use the pedals in the air to rotate and land on your wheels.</li><li>Slow down for hanging bridges. An upside-down landing or a fall into the ravine ends the run.</li><li>Press P or Escape to pause. Select Resume to continue.</li>
-    </ul><p>Ramps, rolling hills and suspended bridges reward pacing and airborne balance. Soft music starts with your drive; use Music to mute it.</p></section>
+    </ul><p>Ramps, rolling hills and suspended bridges reward pacing and airborne balance. Soft music starts with your drive. Music controls the background track; the speaker button mutes all sound.</p></section>
     <dialog ref={dialog} onCancel={() => changeMode('paused')}><h2>Start a fresh run?</h2><p>Your current distance will be cleared.</p>
       <div className="ridge-dialog-actions"><button autoFocus onClick={() => { dialog.current?.close(); changeMode('paused'); }}>Keep paused</button>
         <button className="ridge-primary" onClick={() => { dialog.current?.close(); reset(); }}>Start fresh</button></div></dialog>
