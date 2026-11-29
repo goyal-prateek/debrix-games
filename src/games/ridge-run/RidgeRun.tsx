@@ -27,7 +27,7 @@ export default function RidgeRun() {
   const share = useRef<ScoreShareHandle>(null);
   const simulation = useRef<Simulation | null>(null);
   const modeRef = useRef<Mode>('ready');
-  const freshDrive = useRef(false);
+  const driveStartup = useRef<'paint' | 'clock' | null>(null);
   const held = useRef(new Map<string, Pedal>());
   const dialog = useRef<HTMLDialogElement>(null);
   const overlayButton = useRef<HTMLButtonElement>(null);
@@ -49,7 +49,7 @@ export default function RidgeRun() {
     }
   }
   function changeMode(next: Mode) {
-    if (next === 'driving') freshDrive.current = true;
+    if (next === 'driving') driveStartup.current = 'paint';
     syncMusic(next === 'driving');
     modeRef.current = next; setMode(next); clearInputs();
     const sim = simulation.current;
@@ -119,10 +119,13 @@ export default function RidgeRun() {
       if (currentSim !== sim) { currentSim = sim; camera.x = 3; camera.y = 1; camera.span = 10; camera.widthSpan = innerWidth < 600 ? 19 : 25; accumulator = 0; }
       const elapsed = last ? (now - last) / 1000 : 0;
       last = now;
-      const starting = modeRef.current === 'driving' && freshDrive.current;
+      const starting = modeRef.current === 'driving' && driveStartup.current !== null;
       if (modeRef.current === 'driving') {
-        freshDrive.current = false;
-        if (elapsed > 0.25) { if (!starting) pause(); accumulator = 0; }
+        // Present the initial canvas before arming the clock; its compositor work can finish after JS returns.
+        if (starting) {
+          driveStartup.current = driveStartup.current === 'paint' ? 'clock' : null;
+          accumulator = 0;
+        } else if (elapsed > 0.25) { pause(); accumulator = 0; }
         else {
           accumulator += Math.min(elapsed, STEP * 5);
           while (accumulator >= STEP && modeRef.current === 'driving') {
@@ -146,7 +149,7 @@ export default function RidgeRun() {
         setHud(readHud(sim));
         lastHud = now;
       }
-      // Canvas allocation and first-paint warmup belong to startup, not elapsed driving time.
+      // Startup work is excluded from the next simulation interval.
       if (starting) last = performance.now();
       frame = requestAnimationFrame(animate);
     }

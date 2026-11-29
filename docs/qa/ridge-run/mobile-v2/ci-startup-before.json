@@ -1,0 +1,62 @@
+[
+  {
+    "event": "orientation",
+    "detail": true,
+    "at": 300,
+    "mode": "ready",
+    "focused": true,
+    "visibility": "visible"
+  },
+  {
+    "event": "frame",
+    "detail": {
+      "gap": 565,
+      "next": "ready"
+    },
+    "at": 566,
+    "mode": "ready",
+    "focused": true,
+    "visibility": "visible"
+  },
+  {
+    "event": "frame",
+    "detail": {
+      "gap": 25,
+      "next": "driving"
+    },
+    "at": 605,
+    "mode": "driving",
+    "focused": true,
+    "visibility": "visible"
+  },
+  {
+    "event": "frame",
+    "detail": {
+      "gap": 424,
+      "next": "driving"
+    },
+    "at": 1029,
+    "mode": "driving",
+    "focused": true,
+    "visibility": "visible"
+  },
+  {
+    "event": "key",
+    "detail": "ArrowRight",
+    "at": 1033,
+    "mode": "driving",
+    "focused": true,
+    "visibility": "visible"
+  },
+  {
+    "event": "frame",
+    "detail": {
+      "gap": 9,
+      "next": "paused"
+    },
+    "at": 1038,
+    "mode": "paused",
+    "focused": true,
+    "visibility": "visible"
+  }
+]

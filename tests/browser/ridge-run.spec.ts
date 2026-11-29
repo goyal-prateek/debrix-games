@@ -612,3 +612,20 @@ test('initial canvas warmup does not pause the run before mobile controls can mo
   await expect.poll(async () => parseInt(await page.getByTestId('ridge-distance').innerText())).toBeGreaterThan(2);
   await page.keyboard.up('ArrowRight');
 });
+
+test('slow initial frame presentation preserves held input before the driving clock starts', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-11-29T00:00:00Z') });
+  await page.goto('/originals/ridge-run/');
+  await expect(page.getByRole('button', { name: 'Start driving', exact: true })).toBeEnabled();
+  await page.clock.pauseAt(new Date('2026-11-29T00:00:10Z'));
+  await page.getByRole('button', { name: 'Start driving', exact: true }).click();
+  await page.keyboard.down('ArrowRight');
+  await page.clock.runFor(16);
+  await page.clock.fastForward(500);
+  await expect(page.locator('.ridge-player')).toHaveAttribute('data-mode', 'driving');
+  await page.clock.runFor(1600);
+  expect(parseInt(await page.getByTestId('ridge-distance').innerText())).toBeGreaterThan(2);
+  await page.keyboard.up('ArrowRight');
+  await page.clock.fastForward(500);
+  await expect(page.getByRole('button', { name: 'Resume driving', exact: true })).toBeVisible();
+});
