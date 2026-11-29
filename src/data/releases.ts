@@ -1,5 +1,6 @@
 // Add a title only after its deployed HTTPS gameplay and mobile review pass.
 export const releasedOriginalIds = [
+  "ridge-run",
   "merge-2048",
   "perfect-stack",
   "pocket-snake",

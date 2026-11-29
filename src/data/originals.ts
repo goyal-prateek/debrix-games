@@ -1,6 +1,28 @@
 import type { Game } from "./games";
 export const originalGames: Game[] = [
   {
+    slug: "ridge-run",
+    title: "Ridge Run",
+    categories: ["racing", "arcade"],
+    developer: "Debrix Games",
+    provider: "original",
+    providerGameId: "ridge-run",
+    orientation: "landscape",
+    width: 960,
+    height: 640,
+    summary: "A little buggy. One more hill.",
+    description: "Drive an endless countryside in a little off-road buggy. Balance over hills, cross hanging bridges and collect fuel to keep rolling. Land full flips and airtime on your wheels to earn bonus points. Your score lasts for this run only.",
+    controls: [
+      "Get ready: expand the game and turn your phone sideways for a wider view, then tap Start driving.",
+      "Accelerate: hold Gas or the right arrow / D. Release to coast.",
+      "Brake: hold Brake or the left arrow / A. Both pedals together brake.",
+      "Balance in the air: Gas lifts the nose; Brake lowers it. Land on your wheels to bank stunt bonuses.",
+      "Keep going: collect fuel cans and slow down for hanging bridges.",
+      "Pause or retry: use Pause for a break, or Try again after the run ends. Share score is beside Try again.",
+    ],
+    tip: "Release Gas before a crest and use small airborne corrections for a safe landing.",
+  },
+  {
     slug: "block-grove",
     title: "Block Grove",
     categories: ["puzzle"],

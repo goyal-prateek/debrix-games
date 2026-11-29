@@ -161,6 +161,27 @@
         "screenshot": "docs/qa/originals/block-grove-webkit.png"
       },
       "browserChecks": "Six focused HTTPS Chromium/WebKit checks passed: actual row clear, exact score, dealing, no-moves game over/retry, drag/cancel, narrow/expanded/landscape fit, accessibility, keyboard, restart, pause and reduced motion. Candidate was absent from public catalog and /play/block-grove/ returned 404 before release."
+    },
+    {
+      "slug": "ridge-run",
+      "provider": "original",
+      "providerGameId": "ridge-run",
+      "origin": "https://games.debrix.io",
+      "status": "passed",
+      "reviewedOn": "2026-11-29",
+      "source": "src/games/ridge-run/physics.ts",
+      "verifiedCommit": "1b51e7a",
+      "chromium": {
+        "input": "Keyboard driving and native CDP two-finger pedals; mobile emulation including 4x CPU checks",
+        "observation": "Live HTTPS driving, bridge crossing, landed bonuses, fuel/crash/retry, setup/expansion, independent touch release, share/export and reload reset passed. This cover capture completed a real seeded run to 79m and 179 points (100-point airtime bonus), with no page errors. Native two-finger hold/cancel and fresh empty storage were verified in the mobile-v2 release review.",
+        "screenshot": "docs/qa/originals/ridge-run-chromium.png"
+      },
+      "webkit": {
+        "input": "Keyboard driving, native mobile taps and simulated independent Touch Event holds",
+        "observation": "Live HTTPS gameplay and mobile setup, viewport, startup warmup, pause/retry, sharing and reset checks passed. This cover capture reached 79m and 179 points, with no page errors. Physical iPhone and native two-finger device testing remain unverified; see mobile-v2 evidence.",
+        "screenshot": "docs/qa/originals/ridge-run-webkit.png"
+      },
+      "browserChecks": "45 Ridge Run checks passed on HTTPS in Chromium/WebKit mobile emulation, with one Chromium-only multi-touch skip on WebKit. Catalog play route uses the same full-page game to preserve mobile expansion and controls."
     }
   ],
   "catalogRelease": {

@@ -3,7 +3,8 @@ import PlayLayout from '../../layouts/PlayLayout.astro';
 import GamePlayer from '../../components/GamePlayer';
 import GameCard from '../../components/GameCard.astro';
 import { games, categoryTitle, providerSource } from '../../data/games';
-export function getStaticPaths() { return games.map(game => ({ params: { slug: game.slug }, props: { game } })); }
+// Ridge Run uses its own full-page controls at the static /play/ridge-run/ route.
+export function getStaticPaths() { return games.filter(game => game.slug !== 'ridge-run').map(game => ({ params: { slug: game.slug }, props: { game } })); }
 const { game } = Astro.props;
 const related = games.filter(other => other.slug !== game.slug).sort((a,b) => Number(b.categories.some(c => game.categories.includes(c))) - Number(a.categories.some(c => game.categories.includes(c)))).slice(0,4);
 ---

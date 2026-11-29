@@ -1,4 +1,5 @@
 const ids = new Set([
+  "ridge-run",
   "merge-2048",
   "perfect-stack",
   "pocket-snake",
