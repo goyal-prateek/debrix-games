@@ -2,6 +2,8 @@
 
 Live URL: https://games.debrix.io/originals/ridge-run/
 
+Latest mobile correction and HTTPS verification: [`../mobile-v2/README.md`](../mobile-v2/README.md). The original release checkpoint below is retained for history.
+
 Release: 2026-11-29 (Asia/Kolkata). Game commit `1ed7630`; test stabilization `4439839`. [GitHub Actions deployment](https://github.com/goyal-prateek/debrix-games/actions/runs/46194935376) succeeded: type checks, 61 unit/infrastructure tests, zero production dependency vulnerabilities, production build, full browser suite and S3/CloudFront publication. The isolated release build passed 97 browser checks with one expected WebKit skip for Chromium-only CDP multi-touch. The initial CI attempt was stopped by an offscreen screenshot-coordinate bug and a default timeout in the twelve-level stack test; corrected tests capture canvas pixels directly, reduce layout-query round trips and allow the longer test 60 seconds. No gameplay checks were removed.
 
 Post-deploy HTTPS checks: game and license return 200, the existing homepage remains available, and a missing route returns a real 404. The game has the correct canonical URL and the expected CSP, nosniff and HSTS headers. Details are in `http-checks.json`.

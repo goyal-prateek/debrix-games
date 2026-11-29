@@ -1,0 +1,21 @@
+[
+  {
+    "browser": "chromium",
+    "url": "https://games.debrix.io/originals/ridge-run/",
+    "scroll": 0,
+    "tapStart": true,
+    "tapRelease": true,
+    "errors": [],
+    "bothHeld": true,
+    "cancelled": true,
+    "distance": "9 m"
+  },
+  {
+    "browser": "webkit",
+    "url": "https://games.debrix.io/originals/ridge-run/",
+    "scroll": 0,
+    "tapStart": true,
+    "tapRelease": true,
+    "errors": []
+  }
+]
