@@ -212,6 +212,9 @@ test("trusted Chromium touch gestures move all four directions without scrolling
       inner.getByRole("button", { name: "Move left", exact: true }),
     ).toBeEnabled();
     const board = inner.getByTestId("merge-board");
+    // CDP touch coordinates do not auto-scroll like Playwright's pointer actions.
+    await board.scrollIntoViewIfNeeded();
+    await expect(board).toBeInViewport({ ratio: 1 });
     const before = await cells(board);
     const box = (await board.boundingBox())!;
     const start = {
