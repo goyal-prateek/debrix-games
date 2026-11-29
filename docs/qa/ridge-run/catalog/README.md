@@ -8,4 +8,8 @@ The cover is actual rendered gameplay captured from https://games.debrix.io/orig
 
 Local checks: type check, 69 unit/catalog tests and production build pass. Twelve static-preview browser checks pass across Chromium and mobile WebKit: homepage/list/category/search cover discovery, standalone catalog driving/sharing/reset, and 320/390/768/1440px portal/player fit. No game rules or control behavior changed.
 
-Deployment and public catalog verification are recorded after release. All mobile checks use emulation; physical-device and actual WhatsApp/Instagram app handoff remain unverified.
+Release `7b99969` deployed successfully on 2026-11-29 through [GitHub Actions run 46238479494](https://github.com/goyal-prateek/debrix-games/actions/runs/46238479494), including the full browser suite and S3/CloudFront publication.
+
+Public HTTPS verification: all four catalog browser checks passed against https://games.debrix.io in Chromium and mobile WebKit. Homepage, games list and Racing category expose the cover/play link; search finds the game. The public play route preserves setup/expansion, driving, current-run sharing and reset. Live homepage/list captures are `live-{home,card}-{chromium,webkit}.png`; no page errors were observed. Both WebP assets return 200 with image/webp and byte-for-byte match the committed images. The play route has the public canonical, the old originals route remains available with noindex, the sitemap includes the public game and Racing category while excluding originals, and an unknown route returns 404.
+
+All mobile checks use emulation; physical-device and actual WhatsApp/Instagram app handoff remain unverified.
